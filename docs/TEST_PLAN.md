@@ -10,7 +10,7 @@
 | Technology | GlobalFoundries GF180MCU Variant D (180 nm, 3.3 V CMOS, 5LM, MIM-B 2.0 fF/µm²) |
 | Project Tile Area | `605 µm × 1110 µm` (`PR_bndry` layer `0/0` rectangle at `(0, 0)` to `(605, 1110)`) |
 | Final Handoff GDS | [`layout/sar_adc/sar_adc_top.gds`](../layout/sar_adc/sar_adc_top.gds) (top cell `sar_adc_top`) |
-| Final GDS SHA-256 | `65a3fc540f6d61cff200960ef1d2098b872fb05319da3ef66eb130f4c018491e` |
+| Final GDS SHA-256 | `5041bbc38f0f876ea9a396d758df7d997b3cf3d3f23d2dc9d58fa2cb65f1300f` |
 | CDL Netlist | [`cdl/sar_adc_top.spice`](../cdl/sar_adc_top.spice) |
 
 ### Pin Plan (`info.yaml` Order)

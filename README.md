@@ -15,7 +15,7 @@ This repository contains the schematics, physical layout, golden netlists, and v
 ## Project Overview
 
 The converter (`sar_adc_top`) is a single-ended, self-timed 8-bit charge-redistribution SAR ADC inside the 605 µm × 1110 µm `A49_BV` project slot:
-- Top-level integration (`sar_adc_top`): Combines all sub-blocks inside a P+ substrate guard ring with 5-layer staggered dummy metal fill (`dummy_metal_fill`) and 14 perimeter pins (`W12–W22`, `N01–N03`).
+- Top-level integration (`sar_adc_top`): Combines all sub-blocks inside a P+ substrate guard ring with analog fill-blocking layers (`Metal1_BLK` to `Metal5_BLK`, datatype `*/5` over `(106, 339)` to `(461, 568)` µm; no local `*/4` dummy metal fill) and 14 perimeter pins (`W12–W22`, `N01–N03`).
 - Asynchronous SAR controller (`async_sar`): Self-timed domino loop, TSPC flip-flops (`dff_cell`, `dff_cell_set`), 8-bit shift register (`shift_reg_8bit`), bit registers (`bit_reg`), and delay chains (`async_start_delay`, `async_delay_chain`).
 - Dynamic StrongARM comparator (`strongarm_comp`): Regenerative latch (`strongarm_comp_core`) with output buffers and completion detection (`comp_xor_fast`, `comp_nand2`).
 - Bootstrapped sample-and-hold (`sample_hold`): Constant-$V_{\text{GS}}$ sampling switch driving a 380 fF sampling capacitor ($C_{\text{hold}}$).
@@ -44,7 +44,7 @@ The converter (`sar_adc_top`) is a single-ended, self-timed 8-bit charge-redistr
 | Integral non-linearity (RMS INL) | 0.49 to 0.59 | LSB |
 | Core active power ($P_{\text{core}}$ at 10 MS/s) | 0.285 (total with 16 mA I/O pads: 1.19 to 2.44) | mW |
 | Core Walden figure of merit ($\text{FoM}_W$) | 117.7 | fJ/conv-step |
-| Physical verification (DRC / LVS) | 0 DRC violations / 100% LVS match | - |
+| Physical verification (DRC / Antenna / LVS) | 0 DRC violations / 0 Antenna violations / 100% LVS match | - |
 
 ---
 
@@ -55,7 +55,7 @@ The converter (`sar_adc_top`) is a single-ended, self-timed 8-bit charge-redistr
 | Project configuration | [`info.yaml`](info.yaml) | Chipathon 2026 metadata, 14-pin `A49_BV` pad mapping, and sign-off flags |
 | Export control certification | [`documents/Export_Control_GF_Rev2.docx`](documents/Export_Control_GF_Rev2.docx) | Completed GlobalFoundries Export Control form (`EAR99`, HTS `8542.39.0030`) |
 | Silicon bring-up and test plan | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Pinout, timing protocol, PCB filtering, lab instruments, and pass criteria |
-| Final handoff GDSII | [`layout/sar_adc/sar_adc_top.gds`](layout/sar_adc/sar_adc_top.gds) | Top-level layout (`605 µm × 1110 µm`, SHA-256 `65a3fc540f6d61cff200960ef1d2098b872fb05319da3ef66eb130f4c018491e`) |
+| Final handoff GDSII | [`layout/sar_adc/sar_adc_top.gds`](layout/sar_adc/sar_adc_top.gds) | Top-level layout (`605 µm × 1110 µm`, SHA-256 `5041bbc38f0f876ea9a396d758df7d997b3cf3d3f23d2dc9d58fa2cb65f1300f`) |
 
 ---
 
@@ -163,7 +163,6 @@ Circuits match uniquely.
 | `cdac_8bit` | 8-bit MIM-B capacitor DAC array | `layout/sar_adc/blocks/cdac/cdac_8bit.gds` | `cdl/cdac_8bit.spice` | 0 violations | Match |
 | `strongarm_comp` | Dynamic StrongARM comparator | `layout/sar_adc/blocks/comparator/strongarm_comp.gds` | `cdl/strongarm_comp.spice` | 0 violations | Match |
 | `sample_hold` | Bootstrapped track-and-hold switch | `layout/sar_adc/blocks/sample_hold/sample_hold.gds` | `cdl/sample_hold.spice` | 0 violations | Match |
-| `dummy_metal_fill` | 5-layer staggered dummy metal fill | `layout/sar_adc/blocks/dummy_metal_fill/dummy_metal_fill.gds` | Floating fill | 0 violations | N/A |
 
 ---
 
