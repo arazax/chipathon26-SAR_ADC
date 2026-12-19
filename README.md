@@ -15,7 +15,7 @@ This repository contains the schematics, physical layout, golden netlists, and v
 ## Project Overview
 
 The converter (`sar_adc_top`) is a single-ended, self-timed 8-bit charge-redistribution SAR ADC inside the 605 µm × 1110 µm `A49_BV` project slot:
-- Top-level integration (`sar_adc_top`): Combines all sub-blocks inside a P+ substrate guard ring with analog fill-blocking layers (`Metal1_BLK` to `Metal5_BLK`, datatype `*/5` over `(106, 339)` to `(461, 568)` µm; no local `*/4` dummy metal fill) and 14 perimeter pins (`W12–W22`, `N01–N03`).
+- Top-level integration (`sar_adc_top`): Combines all sub-blocks inside a P+ substrate guard ring with analog fill-blocking layers (`Metal1_BLK` to `Metal5_BLK`, datatype `*/5` over `(106, 339)` to `(461, 568)` µm; no local `*/4` dummy metal fill), 14 functional pins (`W12–W22`, `N01–N03`), and 83 digital I/O control pins tied to `vdd` (27) or `vss` (56) through `rm2` (`Metal2_Res` `110/12` + `RES_MK` `110/5`) resistors for 97-port LVS compliance.
 - Asynchronous SAR controller (`async_sar`): Self-timed domino loop, TSPC flip-flops (`dff_cell`, `dff_cell_set`), 8-bit shift register (`shift_reg_8bit`), bit registers (`bit_reg`), and delay chains (`async_start_delay`, `async_delay_chain`).
 - Dynamic StrongARM comparator (`strongarm_comp`): Regenerative latch (`strongarm_comp_core`) with output buffers and completion detection (`comp_xor_fast`, `comp_nand2`).
 - Bootstrapped sample-and-hold (`sample_hold`): Constant-$V_{\text{GS}}$ sampling switch driving a 380 fF sampling capacitor ($C_{\text{hold}}$).
@@ -55,7 +55,7 @@ The converter (`sar_adc_top`) is a single-ended, self-timed 8-bit charge-redistr
 | Project configuration | [`info.yaml`](info.yaml) | Chipathon 2026 metadata, 14-pin `A49_BV` pad mapping, and sign-off flags |
 | Export control certification | [`documents/Export_Control_GF_Rev2.docx`](documents/Export_Control_GF_Rev2.docx) | Completed GlobalFoundries Export Control form (`EAR99`, HTS `8542.39.0030`) |
 | Silicon bring-up and test plan | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Pinout, timing protocol, PCB filtering, lab instruments, and pass criteria |
-| Final handoff GDSII | [`layout/sar_adc/sar_adc_top.gds`](layout/sar_adc/sar_adc_top.gds) | Top-level layout (`605 µm × 1110 µm`, SHA-256 `5041bbc38f0f876ea9a396d758df7d997b3cf3d3f23d2dc9d58fa2cb65f1300f`) |
+| Final handoff GDSII | [`layout/sar_adc/sar_adc_top.gds`](layout/sar_adc/sar_adc_top.gds) | Top-level layout (`605 µm × 1110 µm`, 97 DEF `v8-8` ports, SHA-256 `3550d5f6b3e3190cd88826e0e46f73633b7b2e1166a90551d8dfef161129393e`) |
 
 ---
 
