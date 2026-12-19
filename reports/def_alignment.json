@@ -17,7 +17,7 @@
     "total_logical_count": 97,
     "total_def_shapes": 121,
     "total_matched_shapes": 121,
-    "functional_pins_verified": 14,
+    "functional_pins_verified": 97,
     "side_counts": {
       "NORTH": 12,
       "WEST": 85

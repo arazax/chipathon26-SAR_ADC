@@ -523,14 +523,14 @@ flatten class "-circuit1 sample_hold"
 flatten class "-circuit2 sample_hold"
 
 
-# Flatten transistor wrapper subcells from extracted layout
+# Keep primitive devices (nfet_03v3, pfet_03v3, cap_mim_*) intact for exact device-count LVS
 foreach cell $cells1 {
-    if {[regexp {(pfet|nfet|cap_mim)} $cell match]} {
+    if {[regexp {^gf180mcu\.} $cell match]} {
         flatten class "-circuit1 $cell"
     }
 }
 foreach cell $cells2 {
-    if {[regexp {(pfet|nfet|cap_mim)} $cell match]} {
+    if {[regexp {^gf180mcu\.} $cell match]} {
         flatten class "-circuit2 $cell"
     }
 }

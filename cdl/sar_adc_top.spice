@@ -1,5 +1,18 @@
 ** sch_path: /foss/designs/chipathon26-SAR_ADC/xschem/sar_adc/sar_adc_top.sch
-.subckt sar_adc_top vin vref start vdd vss done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0]
+.subckt sar_adc_top
++ done done_CS done_IE done_IN done_OE done_PD done_PDRV0 done_PDRV1
++ done_PU done_SL dout[7] dout[6] dout[5] dout[4] dout[3] dout[2]
++ dout[1] dout[0] dout_CS[7] dout_CS[6] dout_CS[5] dout_CS[4] dout_CS[3] dout_CS[2]
++ dout_CS[1] dout_CS[0] dout_IE[7] dout_IE[6] dout_IE[5] dout_IE[4] dout_IE[3] dout_IE[2]
++ dout_IE[1] dout_IE[0] dout_IN[7] dout_IN[6] dout_IN[5] dout_IN[4] dout_IN[3] dout_IN[2]
++ dout_IN[1] dout_IN[0] dout_OE[7] dout_OE[6] dout_OE[5] dout_OE[4] dout_OE[3] dout_OE[2]
++ dout_OE[1] dout_OE[0] dout_PD[7] dout_PD[6] dout_PD[5] dout_PD[4] dout_PD[3] dout_PD[2]
++ dout_PD[1] dout_PD[0] dout_PDRV0[7] dout_PDRV0[6] dout_PDRV0[5] dout_PDRV0[4] dout_PDRV0[3] dout_PDRV0[2]
++ dout_PDRV0[1] dout_PDRV0[0] dout_PDRV1[7] dout_PDRV1[6] dout_PDRV1[5] dout_PDRV1[4] dout_PDRV1[3] dout_PDRV1[2]
++ dout_PDRV1[1] dout_PDRV1[0] dout_PU[7] dout_PU[6] dout_PU[5] dout_PU[4] dout_PU[3] dout_PU[2]
++ dout_PU[1] dout_PU[0] dout_SL[7] dout_SL[6] dout_SL[5] dout_SL[4] dout_SL[3] dout_SL[2]
++ dout_SL[1] dout_SL[0] start start_PD start_PU vdd vin vref
++ vss
 *.ipin vin
 *.ipin vref
 *.ipin start
@@ -21,6 +34,90 @@ x_sar start comp_out_p comp_done vdd vss sample_en rst_latch done dout[7] dout[6
 + dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0] async_sar
 x_dac_rst vdac sample_en vss dac_rst
 x_dec_vref vref vss dec_vref
+* Tie-off metal2 resistors for digital I/O control pins (LVS port isolation)
+X_tie_done_OE done_OE vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_done_PDRV0 done_PDRV0 vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_done_PDRV1 done_PDRV1 vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_0 dout_OE[0] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_1 dout_OE[1] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_2 dout_OE[2] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_3 dout_OE[3] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_4 dout_OE[4] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_5 dout_OE[5] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_6 dout_OE[6] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_OE_7 dout_OE[7] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_0 dout_PDRV0[0] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_1 dout_PDRV0[1] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_2 dout_PDRV0[2] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_3 dout_PDRV0[3] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_4 dout_PDRV0[4] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_5 dout_PDRV0[5] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_6 dout_PDRV0[6] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV0_7 dout_PDRV0[7] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_0 dout_PDRV1[0] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_1 dout_PDRV1[1] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_2 dout_PDRV1[2] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_3 dout_PDRV1[3] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_4 dout_PDRV1[4] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_5 dout_PDRV1[5] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_6 dout_PDRV1[6] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PDRV1_7 dout_PDRV1[7] vdd rm2 r_width=0.38u r_length=0.60u
+X_tie_done_CS done_CS vss rm2 r_width=0.38u r_length=0.60u
+X_tie_done_IE done_IE vss rm2 r_width=0.38u r_length=0.60u
+X_tie_done_IN done_IN vss rm2 r_width=0.38u r_length=0.60u
+X_tie_done_PD done_PD vss rm2 r_width=0.38u r_length=0.60u
+X_tie_done_PU done_PU vss rm2 r_width=0.38u r_length=0.60u
+X_tie_done_SL done_SL vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_0 dout_CS[0] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_1 dout_CS[1] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_2 dout_CS[2] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_3 dout_CS[3] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_4 dout_CS[4] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_5 dout_CS[5] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_6 dout_CS[6] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_CS_7 dout_CS[7] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_0 dout_IE[0] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_1 dout_IE[1] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_2 dout_IE[2] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_3 dout_IE[3] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_4 dout_IE[4] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_5 dout_IE[5] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_6 dout_IE[6] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IE_7 dout_IE[7] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_0 dout_IN[0] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_1 dout_IN[1] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_2 dout_IN[2] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_3 dout_IN[3] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_4 dout_IN[4] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_5 dout_IN[5] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_6 dout_IN[6] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_IN_7 dout_IN[7] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_0 dout_PD[0] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_1 dout_PD[1] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_2 dout_PD[2] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_3 dout_PD[3] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_4 dout_PD[4] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_5 dout_PD[5] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_6 dout_PD[6] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PD_7 dout_PD[7] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_0 dout_PU[0] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_1 dout_PU[1] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_2 dout_PU[2] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_3 dout_PU[3] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_4 dout_PU[4] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_5 dout_PU[5] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_6 dout_PU[6] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_PU_7 dout_PU[7] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_0 dout_SL[0] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_1 dout_SL[1] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_2 dout_SL[2] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_3 dout_SL[3] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_4 dout_SL[4] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_5 dout_SL[5] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_6 dout_SL[6] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_dout_SL_7 dout_SL[7] vss rm2 r_width=0.38u r_length=0.60u
+X_tie_start_PD start_PD vss rm2 r_width=0.38u r_length=0.60u
+X_tie_start_PU start_PU vss rm2 r_width=0.38u r_length=0.60u
 .ends
 
 * expanding   symbol:  sar_adc/blocks/sample_hold/sample_hold.sym # of pins=5
