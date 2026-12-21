@@ -158,22 +158,22 @@ XM4 clkb sample_en vss vss nfet_03v3 L=0.28u W=2.00u nf=1 ad='int((nf+1)/2) * W/
 *.iopin vdd
 *.iopin vss
 X0 dac_in[0] vref vdd vss bot0 cdac_switch_1b
-XC0 vdac bot0 cap_mim_2f0fF c_width=5e-6 c_length=5e-6
+XC0 bot0 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6
 X1 dac_in[1] vref vdd vss bot1 cdac_switch_1b
-XC1 vdac bot1 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=2
+XC1 bot1 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=2
 X2 dac_in[2] vref vdd vss bot2 cdac_switch_1b
-XC2 vdac bot2 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=4
+XC2 bot2 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=4
 X3 dac_in[3] vref vdd vss bot3 cdac_switch_1b
-XC3 vdac bot3 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=8
+XC3 bot3 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=8
 X4 dac_in[4] vref vdd vss bot4 cdac_switch_1b
-XC4 vdac bot4 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=16
+XC4 bot4 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=16
 X5 dac_in[5] vref vdd vss bot5 cdac_switch_1b
-XC5 vdac bot5 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=32
+XC5 bot5 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=32
 X6 dac_in[6] vref vdd vss bot6 cdac_switch_1b
-XC6 vdac bot6 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=64
+XC6 bot6 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=64
 X7 dac_in[7] vref vdd vss bot7 cdac_switch_1b
-XC7 vdac bot7 cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=128
-XC8 vdac vss cap_mim_2f0fF c_width=5e-6 c_length=5e-6
+XC7 bot7 vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6 m=128
+XC8 vss vdac cap_mim_2f0fF c_width=5e-6 c_length=5e-6
 .ends
 
 
