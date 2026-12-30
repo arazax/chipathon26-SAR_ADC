@@ -1,108 +1,82 @@
-* ==============================================================================
-* Golden CDL Netlist: Dynamic StrongARM Comparator with Completion XOR
-* PDK: GF180MCU (3.3V)
-* ==============================================================================
+* strongarm_comp generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt strongarm_comp_core vin_p vin_n rst_latch vdd vss out_p out_n
+X_M_XMclk_p rst_b rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMclk_n rst_b rst_latch vss vss nfet_03v3 w=1u l=0.28u
+X_M_XMtail_n net_tail_n rst_latch vss vss nfet_03v3 w=2u l=0.4u
+X_M_XM1_n_f0 fn_p vin_p net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM1_n_f1 fn_p vin_p net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM2_n_f0 fn_n vin_n net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM2_n_f1 fn_n vin_n net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM3_f0 out_p out_n fn_p vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM3_f1 out_p out_n fn_p vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM4_f0 out_n out_p fn_n vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM4_f1 out_n out_p fn_n vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM5_f0 out_p out_n vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM5_f1 out_p out_n vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM6_f0 out_n out_p vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM6_f1 out_n out_p vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM7 out_p rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM8 out_n rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM9 fn_p rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM10 fn_n rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMtail_p_f0 net_tail_p rst_b vdd vdd pfet_03v3 w=2.5u l=0.28u
+X_M_XMtail_p_f1 net_tail_p rst_b vdd vdd pfet_03v3 w=2.5u l=0.28u
+X_M_XM1_p_f0 mp_p vin_p net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM1_p_f1 mp_p vin_p net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM2_p_f0 mp_n vin_n net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM2_p_f1 mp_n vin_n net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM_rp mp_p rst_b vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XM_rn mp_n rst_b vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMm_p_f0 fn_p mp_n vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XMm_p_f1 fn_p mp_n vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XMm_n_f0 fn_n mp_p vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XMm_n_f1 fn_n mp_p vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XM_cn_p rst_latch vin_p rst_latch vss nfet_03v3 w=1.2u l=0.4u
+X_M_XM_cn_n rst_latch vin_n rst_latch vss nfet_03v3 w=1.2u l=0.4u
+X_M_XM_cp_p rst_b vin_p rst_b vdd pfet_03v3 w=1.68u l=0.4u
+X_M_XM_cp_n rst_b vin_n rst_b vdd pfet_03v3 w=1.68u l=0.4u
+.ends strongarm_comp_core
 
-.subckt pfet$1$1 a_28_n136# a_n92_0# w_n230_n138#
-X0 w_n230_n138# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=1.38p pd=4.76u as=0.65p ps=3.3u w=1u l=0.28u
-.ends
+.subckt comp_inv_3v3 vi vo vdd vss
+X_M_XM2 vo vi vdd vdd pfet_03v3 w=4u l=0.28u
+X_M_XM1 vo vi vss vss nfet_03v3 w=1.6u l=0.28u
+.ends comp_inv_3v3
 
-.subckt nfet$3 a_n84_0# a_94_0# a_30_160#
-X0 a_94_0# a_30_160# a_n84_0# a_94_0# nfet_03v3 ad=0.66p pd=3.64u as=0.305p ps=2.22u w=0.5u l=0.28u
-.ends
+.subckt comp_async_nand2 vdd vss input_A output input_B
+X_M_XM2 net1 input_B vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM3 output input_A vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM1 output input_B vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM4 output input_A net1 vss nfet_03v3 w=0.5u l=0.28u
+.ends comp_async_nand2
 
-.subckt pfet$5 a_n92_0# a_28_260# w_n230_n138#
-X0 w_n230_n138# a_28_260# a_n92_0# w_n230_n138# pfet_03v3 ad=1.38p pd=4.76u as=0.65p ps=3.3u w=1u l=0.28u
-.ends
+.subckt async_nand2_s2 vdd vss input_A output input_B
+X_M_XM2 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM3 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM4 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+.ends async_nand2_s2
 
-.subckt nfet$8 a_30_n132# a_n84_0# a_94_0#
-X0 a_94_0# a_30_n132# a_n84_0# a_94_0# nfet_03v3 ad=0.66p pd=3.64u as=0.305p ps=2.22u w=0.5u l=0.28u
-.ends
+.subckt async_nand2_s4_nf2 vdd vss input_A output input_B
+X_M_XM2_f0 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM2_f1 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM3_f0 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM3_f1 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1_f0 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1_f1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM4_f0 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+X_M_XM4_f1 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+.ends async_nand2_s4_nf2
 
-.subckt async_nand2 input_A input_B output vdd vss
-Xpfet$1$1_0 input_B output vdd pfet$1$1
-Xnfet$3_0 vss vss input_B nfet$3
-Xpfet$5_0 output input_A vdd pfet$5
-Xnfet$8_0 input_A output vss nfet$8
-.ends
+.subckt comp_xor_fast a b y vdd vss
+x1 vdd vss a nab b comp_async_nand2
+x2 vdd vss a a_nab nab async_nand2_s2
+x3 vdd vss b b_nab nab async_nand2_s2
+x4 vdd vss a_nab y b_nab async_nand2_s4_nf2
+.ends comp_xor_fast
 
-.subckt comp_nand_3v3 a b vdd y vss
-Xasync_nand2_0 a b y vdd vss async_nand2
-.ends
-
-.subckt comp_xor_fast a b vdd y vss
-Xcomp_nand_3v3_0 a comp_nand_3v3_2/b vdd comp_nand_3v3_3/a vss comp_nand_3v3
-Xcomp_nand_3v3_1 a b vdd comp_nand_3v3_2/b vss comp_nand_3v3
-Xcomp_nand_3v3_2 b comp_nand_3v3_2/b vdd comp_nand_3v3_3/b vss comp_nand_3v3
-Xcomp_nand_3v3_3 comp_nand_3v3_3/a comp_nand_3v3_3/b vdd y vss comp_nand_3v3
-.ends
-
-.subckt pfet a_28_n136# a_n92_0# w_n230_n138#
-X0 w_n230_n138# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=2.76p pd=6.76u as=1.3p ps=5.3u w=2u l=0.28u
-.ends
-
-.subckt pfet$2 a_28_460# a_n92_0# w_n230_n138#
-X0 w_n230_n138# a_28_460# a_n92_0# w_n230_n138# pfet_03v3 ad=2.76p pd=6.76u as=1.3p ps=5.3u w=2u l=0.28u
-.ends
-
-.subckt nfet$5 a_30_n132# a_n84_0# a_94_0#
-X0 a_94_0# a_30_n132# a_n84_0# a_94_0# nfet_03v3 ad=7.92p pd=14.64u as=3.66p ps=13.22u w=6u l=0.28u
-.ends
-
-.subckt nfet a_n84_0# a_94_0# a_30_760#
-X0 a_94_0# a_30_760# a_n84_0# a_94_0# nfet_03v3 ad=4.62p pd=9.64u as=2.135p ps=8.22u w=3.5u l=0.28u
-.ends
-
-.subckt pfet$3 a_28_n136# a_n92_0# w_n230_n138#
-X0 w_n230_n138# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=5.796p pd=11.16u as=2.73p ps=9.7u w=4.2u l=0.28u
-.ends
-
-.subckt nfet$6 a_n84_0# a_94_0# a_30_1660#
-X0 a_94_0# a_30_1660# a_n84_0# a_94_0# nfet_03v3 ad=10.56p pd=18.64u as=4.88p ps=17.22u w=8u l=0.28u
-.ends
-
-.subckt pfet$1 a_28_900# a_n92_0# w_n230_n138#
-X0 w_n230_n138# a_28_900# a_n92_0# w_n230_n138# pfet_03v3 ad=5.796p pd=11.16u as=2.73p ps=9.7u w=4.2u l=0.28u
-.ends
-
-.subckt nfet$4 a_30_1260# a_n84_0# a_94_0#
-X0 a_94_0# a_30_1260# a_n84_0# a_94_0# nfet_03v3 ad=7.92p pd=14.64u as=3.66p ps=13.22u w=6u l=0.28u
-.ends
-
-.subckt nfet$2 a_30_n132# a_n84_0# a_94_0#
-X0 a_94_0# a_30_n132# a_n84_0# a_94_0# nfet_03v3 ad=4.62p pd=9.64u as=2.135p ps=8.22u w=3.5u l=0.28u
-.ends
-
-.subckt strongarm_comp_core out_n out_p vin_p vin_n rst_latch vdd vss
-Xpfet_0 rst_latch out_p vdd pfet
-Xpfet_1 rst_latch vss vdd pfet
-Xpfet$2_0 rst_latch out_n vdd pfet$2
-Xpfet$2_1 rst_latch vss vdd pfet$2
-Xnfet$5_0 vin_n vss vss nfet$5
-Xnfet_0 out_n vss out_p nfet
-Xpfet$3_0 out_n out_p vdd pfet$3
-Xnfet$6_0 vss vss rst_latch nfet$6
-Xpfet$1_0 out_p out_n vdd pfet$1
-Xnfet$4_0 vin_p vss vss nfet$4
-Xnfet$2_0 out_n out_p vss nfet$2
-.ends
-
-.subckt nfet$9 a_30_380# a_n84_0# a_94_0#
-X0 a_94_0# a_30_380# a_n84_0# a_94_0# nfet_03v3 ad=2.112p pd=5.84u as=0.976p ps=4.42u w=1.6u l=0.28u
-.ends
-
-.subckt pfet$4 a_28_n136# a_n92_0# w_n230_n138#
-X0 w_n230_n138# a_28_n136# a_n92_0# w_n230_n138# pfet_03v3 ad=5.52p pd=10.76u as=2.6p ps=9.3u w=4u l=0.28u
-.ends
-
-.subckt comp_inv_3v3 vo vi vss vdd
-Xnfet$9_0 vi vo vss nfet$9
-Xpfet$4_0 vi vo vdd pfet$4
-.ends
-
-.subckt strongarm_comp vdd vss comp_done out_p out_n vin_p vin_n rst_latch
-Xcomp_xor_fast_0 out_p out_n vdd comp_done vss comp_xor_fast
-Xstrongarm_comp_core_0 comp_inv_3v3_1/vi comp_inv_3v3_0/vi vin_p vin_n rst_latch vdd vss strongarm_comp_core
-Xcomp_inv_3v3_0 out_p comp_inv_3v3_0/vi vss vdd comp_inv_3v3
-Xcomp_inv_3v3_1 out_n comp_inv_3v3_1/vi vss vdd comp_inv_3v3
-.ends
+.subckt strongarm_comp vin_p vin_n rst_latch vdd vss out_p out_n comp_done
+x_core vin_p vin_n rst_latch vdd vss raw_p raw_n strongarm_comp_core
+x_inv_p raw_p out_p vdd vss comp_inv_3v3
+x_inv_n raw_n out_n vdd vss comp_inv_3v3
+x_done_xor out_p out_n comp_done vdd vss comp_xor_fast
+.ends strongarm_comp

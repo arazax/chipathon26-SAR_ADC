@@ -1,0 +1,5 @@
+* dr_async_inverter generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt dr_async_inverter vdd input out vss
+X_M_XM5 out input vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM6 out input vss vss nfet_03v3 w=0.5u l=0.28u
+.ends dr_async_inverter

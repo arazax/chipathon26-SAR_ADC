@@ -1,0 +1,8 @@
+* sar_inv_8_4_3f generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt sar_inv_8_4_3f vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f2 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_inv_8_4_3f

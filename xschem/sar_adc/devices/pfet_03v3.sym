@@ -1,0 +1,24 @@
+v {xschem version=3.4.8RC file_version=1.3}
+K {type=pmos
+format="@name @pinlist @symname w=@w l=@l"
+template="name=X1 w=1u l=0.28u"}
+L 4 0 -25 0 25 {}
+L 4 -10 -20 -10 20 {}
+L 4 -40 0 -10 0 {}
+L 4 40 -40 20 -40 {}
+L 4 20 -40 20 -20 {}
+L 4 20 -20 0 -20 {}
+L 4 40 40 20 40 {}
+L 4 20 40 20 20 {}
+L 4 20 20 0 20 {}
+L 4 40 0 0 0 {}
+L 4 10 -6 20 0 {}
+L 4 20 0 10 6 {}
+B 5 37.5 37.5 42.5 42.5 {name=D dir=inout}
+B 5 -42.5 -2.5 -37.5 2.5 {name=G dir=in}
+B 5 37.5 -42.5 42.5 -37.5 {name=S dir=inout}
+B 5 37.5 -2.5 42.5 2.5 {name=B dir=inout}
+T {S} 30 -54 0 0 0.15 0.15 {hcenter=true layer=4}
+T {D} 30 26 0 0 0.15 0.15 {hcenter=true layer=4}
+T {@name} 0 -90 0 0 0.25 0.25 {hcenter=true layer=7}
+T {@symname   W @w   L @l} 0 60 0 0 0.22 0.22 {hcenter=true layer=4}

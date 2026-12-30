@@ -1,4 +1,5 @@
-.subckt async_inverter VDD VSS input out
-Mx_XM5 out input VDD VDD pfet_03v3 L=0.28u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-Mx_XM6 out input VSS VSS nfet_03v3 L=0.28u W=0.50u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
-.ends
+* async_inverter generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt async_inverter vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=0.5u l=0.28u
+.ends async_inverter

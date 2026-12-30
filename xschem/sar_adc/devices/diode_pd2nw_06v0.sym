@@ -1,0 +1,14 @@
+v {xschem version=3.4.8RC file_version=1.3}
+K {type=diode
+format="@name @pinlist @symname area=@area pj=@pj"
+template="name=D1 area=100p pj=40u"}
+L 4 -50 0 -12 0 {}
+L 4 12 0 50 0 {}
+L 4 -12 -16 -12 16 {}
+L 4 -12 16 12 0 {}
+L 4 12 0 -12 -16 {}
+L 4 12 -16 12 16 {}
+B 5 -52.5 -2.5 -47.5 2.5 {name=A dir=inout}
+B 5 47.5 -2.5 52.5 2.5 {name=K dir=inout}
+T {@name} 0 -60 0 0 0.25 0.25 {hcenter=true layer=7}
+T {@symname   A @area   PJ @pj} 0 30 0 0 0.22 0.22 {hcenter=true layer=4}

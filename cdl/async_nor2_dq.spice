@@ -1,0 +1,28 @@
+* async_nor2_dq_v2 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt async_inverter vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=0.5u l=0.28u
+.ends async_inverter
+
+.subckt sar_inv_6_3 vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=1.5u l=0.28u
+.ends sar_inv_6_3
+
+.subckt nand2_4_2 vdd vss input_A output input_B
+X_M_XMp1_f0 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp1_f1 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f0 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 output input_A net1 vss nfet_03v3 w=2u l=0.28u
+X_M_XMn2 net1 input_B vss vss nfet_03v3 w=2u l=0.28u
+.ends nand2_4_2
+
+.subckt async_nor2_dq_v2 A B Y vdd vss
+x1 vdd A A_b vss async_inverter
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b nand2_4_2
+x4 vdd net1 Y vss sar_inv_6_3
+.ends async_nor2_dq_v2

@@ -1,0 +1,23 @@
+* dec_vref generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt dec_vref vref vss
+X_C_XC1_m0 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m1 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m2 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m3 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m4 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m5 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m6 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m7 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m8 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m9 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m10 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m11 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m12 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m13 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m14 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m15 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m16 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m17 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m18 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+X_C_XC1_m19 vref vss cap_mim_2f0_m4m5_noshield c_width=10u c_length=10u
+.ends dec_vref

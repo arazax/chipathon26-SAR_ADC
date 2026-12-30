@@ -4,7 +4,7 @@
 # Usage:
 #   ./scripts/run_netgen_lvs.sh [GDS_PATH] [CELL_NAME] [SCHEMATIC_SPICE]
 # Example:
-#   ./scripts/run_netgen_lvs.sh layout/sar_adc/sar_adc_top.gds sar_adc_top xschem/sar_adc/sar_adc_top.spice
+#   ./scripts/run_netgen_lvs.sh layout/sar_adc/sar_adc_top.gds sar_adc_top cdl/sar_adc_top.spice
 # ==============================================================================
 
 set -e
@@ -14,7 +14,7 @@ PRJ_DIR="$(dirname "$SCRIPT_DIR")"
 
 GDS_PATH="$(realpath "${1:-$PRJ_DIR/layout/sar_adc/sar_adc_top.gds}")"
 CELL_NAME="${2:-sar_adc_top}"
-SCH_SPICE="$(realpath "${3:-$PRJ_DIR/netlist/sar_adc_top_golden.spice}")"
+SCH_SPICE="$(realpath "${3:-$PRJ_DIR/cdl/sar_adc_top.spice}")"
 
 OUT_DIR="$PRJ_DIR/lvs/reports"
 mkdir -p "$OUT_DIR"

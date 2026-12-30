@@ -1,0 +1,11 @@
+* nand2_6_3 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt nand2_6_3 vdd vss input_A output input_B
+X_M_XMp1_f0 output input_A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp1_f1 output input_A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f0 output input_B vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f1 output input_B vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1_f0 output input_A net1 vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn1_f1 output input_A net1 vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn2_f0 net1 input_B vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn2_f1 net1 input_B vss vss nfet_03v3 w=1.5u l=0.28u
+.ends nand2_6_3

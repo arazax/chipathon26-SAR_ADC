@@ -3,7 +3,7 @@
 Target PDK: GlobalFoundries 180 nm MCU (GF180MCU Variant D, 3.3 V, 5LM)  
 Container Image: `hpretl/iic-osic-tools:chipathon26`
 
-This document summarizes host configuration and tool commands for schematics, SPICE simulation, layout, and physical verification in the `chipathon26-SAR_ADC` repository.
+Host configuration and container commands for schematics, SPICE simulation, layout, and physical verification in `chipathon26-SAR_ADC`.
 
 ---
 
@@ -22,7 +22,7 @@ graph TD
 ```
 
 - Schematic capture: Xschem (`xschem/sar_adc/sar_adc_top.sch`)
-- Circuit simulation: Ngspice (`ngspice-42`)
+- Circuit simulation: Ngspice
 - Layout and DRC: KLayout and Magic VLSI (`layout/sar_adc/sar_adc_top.gds`)
 - LVS: Magic (`ext2spice lvs`) and Netgen (`lvs/gf180mcuD_setup.tcl`)
 
@@ -50,19 +50,19 @@ export DISPLAY=:0
 
 ### Method 1: Using the Wrapper Script (`scripts/run_docker_iic.sh`)
 ```bash
-cd ~/eda/designs/chipathon26-SAR_ADC
+cd <path-to-chipathon26-SAR_ADC>
 ./scripts/run_docker_iic.sh
 ```
 To run batch commands non-interactively:
 ```bash
-./scripts/run_docker_iic.sh ngspice -b xschem/sar_adc/tb_sar_adc_dynamic.spice
-./scripts/run_docker_iic.sh xschem xschem/sar_adc/sar_adc_top.sch
+./scripts/run_docker_iic.sh bash -c "cd xschem/sar_adc && ngspice -b tb_sar_adc_dynamic.spice"
+./scripts/run_docker_iic.sh xschem --rcfile xschem/xschemrc xschem/sar_adc/sar_adc_top.sch
 ```
 
 ### Method 2: Using `docker exec`
-If the container `iic-osic-tools_chipathon_xserver_uid_1000` is already running:
+If the container started by `scripts/run_docker_iic.sh` (`chipathon-2026-iic`) is already running:
 ```bash
-docker exec -it iic-osic-tools_chipathon_xserver_uid_1000 bash
+docker exec -it chipathon-2026-iic bash
 ```
 
 ---
@@ -70,13 +70,13 @@ docker exec -it iic-osic-tools_chipathon_xserver_uid_1000 bash
 ## 4. Primary Tool Commands
 
 ### A. Schematics and Simulation (Xschem + Ngspice)
-- Open top-level schematic:
+- Open top-level schematic from the repository root:
   ```bash
-  xschem xschem/sar_adc/sar_adc_top.sch
+  xschem --rcfile xschem/xschemrc xschem/sar_adc/sar_adc_top.sch
   ```
-- Run batch transient simulation:
+- Run batch transient simulation (run inside `xschem/sar_adc/` so `.include "sar_adc_top.spice"` resolves):
   ```bash
-  ngspice -b xschem/sar_adc/tb_sar_adc_dynamic.spice
+  (cd xschem/sar_adc && ngspice -b tb_sar_adc_dynamic.spice)
   ```
 
 ### B. Layout and Physical Verification (KLayout + Magic + Netgen)
@@ -99,9 +99,9 @@ docker exec -it iic-osic-tools_chipathon_xserver_uid_1000 bash
 ## 5. Practical Ngspice Simulation Notes
 
 - Run the container with the local user UID/GID (`--user $(id -u):$(id -g)`) to ensure output files have local write permissions.
-- Avoid using `.save all` in long transient simulations to keep `.raw` file sizes manageable. Save only analyzed nodes:
+- For long transient runs, replace `.save all` (used in `tb_sar_adc_dynamic.spice` for short previews) with an explicit `.save` directive for only the analyzed nodes to keep `.raw` file sizes manageable:
   ```spice
-  .save v(vin) v(vref) v(start) v(done) v(dout[7]) v(dout[6]) v(dout[5]) v(dout[4]) v(dout[3]) v(dout[2]) v(dout[1]) v(dout[0])
+  .save v(vin) v(vref) v(start) v(done) "v(dout[7])" "v(dout[6])" "v(dout[5])" "v(dout[4])" "v(dout[3])" "v(dout[2])" "v(dout[1])" "v(dout[0])"
   ```
 
 ---

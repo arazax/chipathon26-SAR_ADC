@@ -5,36 +5,41 @@ V {}
 S {}
 F {}
 E {}
-C {ipin.sym} -670 -60 0 0 {name=p_vp lab=vin_p}
-C {ipin.sym} -670 -20 0 0 {name=p_vn lab=vin_n}
-C {ipin.sym} -670 20 0 0 {name=p_rl lab=rst_latch}
-C {iopin.sym} -170 -250 0 0 {name=p_vdd lab=vdd}
-C {iopin.sym} -170 -210 0 0 {name=p_vss lab=vss}
-C {opin.sym} 750 -150 0 0 {name=p_op lab=out_p}
-C {opin.sym} 750 -110 0 0 {name=p_on lab=out_n}
-C {opin.sym} 750 -70 0 0 {name=p_cd lab=comp_done}
-C {sar_adc/blocks/comparator/strongarm_comp_core.sym} -300 0 0 0 {name=x_core}
-C {lab_wire.sym} -450 -30 0 0 {name=l_c_vp lab=vin_p}
-C {lab_wire.sym} -450 -10 0 0 {name=l_c_vn lab=vin_n}
-C {lab_wire.sym} -450 10 0 0 {name=l_c_rl lab=rst_latch}
-C {lab_wire.sym} -150 -30 2 0 {name=l_c_vdd lab=vdd}
-C {lab_wire.sym} -150 -10 2 0 {name=l_c_vss lab=vss}
-C {lab_wire.sym} -150 10 2 0 {name=l_c_op lab=raw_p}
-C {lab_wire.sym} -150 30 2 0 {name=l_c_on lab=raw_n}
-C {sar_adc/blocks/comparator/comp_inv_3v3.sym} 100 -100 0 0 {name=x_inv_p}
-C {lab_wire.sym} -50 -100 0 0 {name=l_ip_in lab=raw_p}
-C {lab_wire.sym} 250 -120 2 0 {name=l_ip_out lab=out_p}
-C {lab_wire.sym} 250 -100 2 0 {name=l_ip_vd lab=vdd}
-C {lab_wire.sym} 250 -80 2 0 {name=l_ip_vs lab=vss}
-C {sar_adc/blocks/comparator/comp_inv_3v3.sym} 100 100 0 0 {name=x_inv_n}
-C {lab_wire.sym} -50 100 0 0 {name=l_in_in lab=raw_n}
-C {lab_wire.sym} 250 80 2 0 {name=l_in_out lab=out_n}
-C {lab_wire.sym} 250 100 2 0 {name=l_in_vd lab=vdd}
-C {lab_wire.sym} 250 120 2 0 {name=l_in_vs lab=vss}
-C {sar_adc/blocks/comparator/comp_xor_fast.sym} 500 0 0 0 {name=x_done_xor}
-C {lab_wire.sym} 350 -20 0 0 {name=l_dx_a lab=out_p}
-C {lab_wire.sym} 350 20 0 0 {name=l_dx_b lab=out_n}
-C {lab_wire.sym} 650 -20 2 0 {name=l_dx_vd lab=vdd}
-C {lab_wire.sym} 650 0 2 0 {name=l_dx_out lab=comp_done}
-C {lab_wire.sym} 650 20 2 0 {name=l_dx_vs lab=vss}
-C {title.sym} -480 290 0 0 {name=l_title author="Berkah Saluyu"}
+L 4 0 -30 600 -30 {}
+T {strongarm_comp} 0 0 0 0 0.6 0.6 {}
+T {GF180MCU D   /   8 ports   /   4 instances} 0 60 0 0 0.32 0.32 {layer=7}
+C {ipin.sym} 160 160 0 0 {name=p0 lab=vin_p}
+C {ipin.sym} 160 200 0 0 {name=p1 lab=vin_n}
+C {ipin.sym} 160 240 0 0 {name=p2 lab=rst_latch}
+C {iopin.sym} 160 280 0 0 {name=p3 lab=vdd}
+C {iopin.sym} 160 320 0 0 {name=p4 lab=vss}
+C {opin.sym} 160 360 0 0 {name=p5 lab=out_p}
+C {opin.sym} 160 400 0 0 {name=p6 lab=out_n}
+C {opin.sym} 160 440 0 0 {name=p7 lab=comp_done}
+T {Logic} 0 540 0 0 0.4 0.4 {layer=7}
+L 4 0 580 1280 580 {}
+C {sar_adc/blocks/comparator/strongarm_comp_core.sym} 320 780 0 0 {name=x_core}
+C {lab_wire.sym} 160 740 0 0 {name=l1 lab=vin_p}
+C {lab_wire.sym} 160 780 0 0 {name=l2 lab=vin_n}
+C {lab_wire.sym} 160 820 0 0 {name=l3 lab=rst_latch}
+C {lab_wire.sym} 480 720 2 0 {name=l4 lab=vdd}
+C {lab_wire.sym} 480 760 2 0 {name=l5 lab=vss}
+C {lab_wire.sym} 480 800 2 0 {name=l6 lab=raw_p}
+C {lab_wire.sym} 480 840 2 0 {name=l7 lab=raw_n}
+C {sar_adc/blocks/comparator/comp_inv_3v3.sym} 960 780 0 0 {name=x_inv_p}
+C {lab_wire.sym} 800 780 0 0 {name=l8 lab=raw_p}
+C {lab_wire.sym} 1120 740 2 0 {name=l9 lab=out_p}
+C {lab_wire.sym} 1120 780 2 0 {name=l10 lab=vdd}
+C {lab_wire.sym} 1120 820 2 0 {name=l11 lab=vss}
+C {sar_adc/blocks/comparator/comp_inv_3v3.sym} 320 1080 0 0 {name=x_inv_n}
+C {lab_wire.sym} 160 1080 0 0 {name=l12 lab=raw_n}
+C {lab_wire.sym} 480 1040 2 0 {name=l13 lab=out_n}
+C {lab_wire.sym} 480 1080 2 0 {name=l14 lab=vdd}
+C {lab_wire.sym} 480 1120 2 0 {name=l15 lab=vss}
+C {sar_adc/blocks/comparator/comp_xor_fast.sym} 960 1080 0 0 {name=x_done_xor}
+C {lab_wire.sym} 800 1060 0 0 {name=l16 lab=out_p}
+C {lab_wire.sym} 800 1100 0 0 {name=l17 lab=out_n}
+C {lab_wire.sym} 1120 1040 2 0 {name=l18 lab=comp_done}
+C {lab_wire.sym} 1120 1080 2 0 {name=l19 lab=vdd}
+C {lab_wire.sym} 1120 1120 2 0 {name=l20 lab=vss}
+L 4 0 1260 400 1260 {}

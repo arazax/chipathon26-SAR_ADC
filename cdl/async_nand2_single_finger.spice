@@ -1,0 +1,7 @@
+* async_nand2_s2 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt async_nand2_s2 vdd vss input_A output input_B
+X_M_XM2 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM3 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM4 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+.ends async_nand2_s2

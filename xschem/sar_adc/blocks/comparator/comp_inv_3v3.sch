@@ -5,18 +5,25 @@ V {}
 S {}
 F {}
 E {}
-C {ipin.sym} -400 -60 0 0 {name=p_vi lab=vi}
-C {opin.sym} 360 -30 0 0 {name=p_vo lab=vo}
-C {iopin.sym} 0 -210 0 0 {name=p_vdd lab=vdd}
-C {iopin.sym} 0 -170 0 0 {name=p_vss lab=vss}
-C {symbols/pfet_03v3.sym} 0 -70 0 0 {name=M2 L=0.28u W=4.00u nf=1 m=1 model=pfet_03v3 spiceprefix=X}
-C {lab_wire.sym} -20 -70 0 0 {name=l_m2_g lab=vi}
-C {lab_wire.sym} 20 -100 0 0 {name=l_m2_s lab=vdd}
-C {lab_wire.sym} 20 -70 2 0 {name=l_m2_b lab=vdd}
-C {lab_wire.sym} 20 -40 2 0 {name=l_m2_d lab=vo}
-C {symbols/nfet_03v3.sym} 0 70 0 0 {name=M1 L=0.28u W=1.60u nf=1 m=1 model=nfet_03v3 spiceprefix=X}
-C {lab_wire.sym} -20 70 0 0 {name=l_m1_g lab=vi}
-C {lab_wire.sym} 20 40 2 0 {name=l_m1_d lab=vo}
-C {lab_wire.sym} 20 70 2 0 {name=l_m1_b lab=vss}
-C {lab_wire.sym} 20 100 0 0 {name=l_m1_s lab=vss}
-C {title.sym} -220 160 0 0 {name=l_title author="Berkah Saluyu"}
+L 4 0 -30 600 -30 {}
+T {comp_inv_3v3} 0 0 0 0 0.6 0.6 {}
+T {GF180MCU D   /   4 ports   /   2 instances} 0 60 0 0 0.32 0.32 {layer=7}
+C {ipin.sym} 160 160 0 0 {name=p0 lab=vi}
+C {opin.sym} 160 200 0 0 {name=p1 lab=vo}
+C {iopin.sym} 160 240 0 0 {name=p2 lab=vdd}
+C {iopin.sym} 160 280 0 0 {name=p3 lab=vss}
+T {PMOS} 0 380 0 0 0.4 0.4 {layer=7}
+L 4 0 420 400 420 {}
+C {sar_adc/devices/pfet_03v3.sym} 200 600 0 0 {name=X_M_XM2 w=4u l=0.28u}
+C {lab_wire.sym} 240 640 2 0 {name=l1 lab=vo}
+C {lab_wire.sym} 160 600 0 0 {name=l2 lab=vi}
+C {lab_wire.sym} 240 560 2 0 {name=l3 lab=vdd}
+C {lab_wire.sym} 240 600 2 0 {name=l4 lab=vdd}
+T {NMOS} 0 780 0 0 0.4 0.4 {layer=7}
+L 4 0 820 400 820 {}
+C {sar_adc/devices/nfet_03v3.sym} 200 1000 0 0 {name=X_M_XM1 w=1.6u l=0.28u}
+C {lab_wire.sym} 240 960 2 0 {name=l5 lab=vo}
+C {lab_wire.sym} 160 1000 0 0 {name=l6 lab=vi}
+C {lab_wire.sym} 240 1040 2 0 {name=l7 lab=vss}
+C {lab_wire.sym} 240 1000 2 0 {name=l8 lab=vss}
+L 4 0 1180 400 1180 {}

@@ -1,0 +1,20 @@
+v {xschem version=3.4.8RC file_version=1.3}
+K {type=resistor
+format="@name @pinlist @symname r_width=@r_width r_length=@r_length"
+template="name=X1 r_width=40u r_length=10u"}
+L 4 -50 0 -30 0 {}
+L 4 -30 0 -25 -10 {}
+L 4 -25 -10 -15 10 {}
+L 4 -15 10 -5 -10 {}
+L 4 -5 -10 5 10 {}
+L 4 5 10 15 -10 {}
+L 4 15 -10 25 10 {}
+L 4 25 10 30 0 {}
+L 4 30 0 50 0 {}
+B 5 -52.5 -2.5 -47.5 2.5 {name=P dir=inout}
+B 5 47.5 -2.5 52.5 2.5 {name=N dir=inout}
+L 7 0 5 0 40 {}
+L 7 0 40 50 40 {}
+B 5 47.5 37.5 52.5 42.5 {name=B dir=inout}
+T {@name} 0 -60 0 0 0.25 0.25 {hcenter=true layer=7}
+T {@symname   W @r_width   L @r_length} 0 60 0 0 0.22 0.22 {hcenter=true layer=4}

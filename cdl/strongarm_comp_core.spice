@@ -1,0 +1,38 @@
+* strongarm_comp_core generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt strongarm_comp_core vin_p vin_n rst_latch vdd vss out_p out_n
+X_M_XMclk_p rst_b rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMclk_n rst_b rst_latch vss vss nfet_03v3 w=1u l=0.28u
+X_M_XMtail_n net_tail_n rst_latch vss vss nfet_03v3 w=2u l=0.4u
+X_M_XM1_n_f0 fn_p vin_p net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM1_n_f1 fn_p vin_p net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM2_n_f0 fn_n vin_n net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM2_n_f1 fn_n vin_n net_tail_n vss nfet_03v3 w=1.65u l=0.4u
+X_M_XM3_f0 out_p out_n fn_p vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM3_f1 out_p out_n fn_p vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM4_f0 out_n out_p fn_n vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM4_f1 out_n out_p fn_n vss nfet_03v3 w=3.75u l=0.48u
+X_M_XM5_f0 out_p out_n vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM5_f1 out_p out_n vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM6_f0 out_n out_p vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM6_f1 out_n out_p vdd vdd pfet_03v3 w=3u l=0.4u
+X_M_XM7 out_p rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM8 out_n rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM9 fn_p rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM10 fn_n rst_latch vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMtail_p_f0 net_tail_p rst_b vdd vdd pfet_03v3 w=2.5u l=0.28u
+X_M_XMtail_p_f1 net_tail_p rst_b vdd vdd pfet_03v3 w=2.5u l=0.28u
+X_M_XM1_p_f0 mp_p vin_p net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM1_p_f1 mp_p vin_p net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM2_p_f0 mp_n vin_n net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM2_p_f1 mp_n vin_n net_tail_p vdd pfet_03v3 w=1.865u l=0.4u
+X_M_XM_rp mp_p rst_b vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XM_rn mp_n rst_b vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMm_p_f0 fn_p mp_n vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XMm_p_f1 fn_p mp_n vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XMm_n_f0 fn_n mp_p vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XMm_n_f1 fn_n mp_p vss vss nfet_03v3 w=3.425u l=0.48u
+X_M_XM_cn_p rst_latch vin_p rst_latch vss nfet_03v3 w=1.2u l=0.4u
+X_M_XM_cn_n rst_latch vin_n rst_latch vss nfet_03v3 w=1.2u l=0.4u
+X_M_XM_cp_p rst_b vin_p rst_b vdd pfet_03v3 w=1.68u l=0.4u
+X_M_XM_cp_n rst_b vin_n rst_b vdd pfet_03v3 w=1.68u l=0.4u
+.ends strongarm_comp_core

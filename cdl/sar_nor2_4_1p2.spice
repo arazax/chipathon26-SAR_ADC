@@ -1,0 +1,9 @@
+* sar_nor2_4_1p2 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt sar_nor2_4_1p2 A B Y vdd vss
+X_M_XMp1_f0 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp1_f1 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f0 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f1 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_nor2_4_1p2

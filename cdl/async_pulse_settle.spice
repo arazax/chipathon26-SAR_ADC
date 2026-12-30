@@ -1,9 +1,63 @@
-.include async_inverter.spice
-.include async_delay_chain.spice
-.include async_nand2.spice
+* async_pulse_settle_v3 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt sar_inv_8x vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f2 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f3 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_inv_8x
 
-.subckt async_pulse_settle VDD VSS in out
-x_inv VDD VSS in in_inv async_inverter
-x_del VDD VSS in in_del_n async_delay_chain
-x_nand VDD VSS in_inv in_del_n out async_nand2
-.ends
+.subckt dly_inv_v2 vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=0.42u l=0.55u
+X_M_XMn out input vss vss nfet_03v3 w=0.42u l=0.55u
+.ends dly_inv_v2
+
+.subckt sar_nor2_2_1p2 A B Y vdd vss
+X_M_XMp1 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_nor2_2_1p2
+
+.subckt sar_nor3_6_1p2 A B C Y vdd vss
+X_M_XMp1_f0 p1 A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp1_f1 p1 A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f0 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f1 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3_f0 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3_f1 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn3 Y C vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_nor3_6_1p2
+
+.subckt sar_nor3_rstn_v2 A B C Y vdd vss
+X_M_XMp1 p1 A vdd vdd pfet_03v3 w=1.5u l=0.28u
+X_M_XMp2 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn3 Y C vss vss nfet_03v3 w=0.5u l=0.28u
+.ends sar_nor3_rstn_v2
+
+.subckt dly_nor_v2 A B Y vdd vss
+X_M_XMp1 mid A vdd vdd pfet_03v3 w=0.5u l=0.55u
+X_M_XMp2 Y B mid vdd pfet_03v3 w=0.5u l=0.55u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.55u
+.ends dly_nor_v2
+
+.subckt async_pulse_settle_v3 vdd vss in start out out_b
+x_sr_qb in out out_b vdd vss sar_nor2_2_1p2
+x_sr_q t_done start out_b out vdd vss sar_nor3_6_1p2
+x_rst_n in start out_b rst_cb vdd vss sar_nor3_rstn_v2
+x_rst_i vdd rst_cb rst_c vss sar_inv_8x
+x_n1 rst_c vss n1 vdd vss dly_nor_v2
+x_i1 vdd n1 i1 vss dly_inv_v2
+x_n2 rst_c i1 n2 vdd vss dly_nor_v2
+x_i2 vdd n2 i2 vss dly_inv_v2
+x_n3 rst_c i2 n3 vdd vss dly_nor_v2
+x_i3 vdd n3 i3 vss dly_inv_v2
+x_n4 rst_c i3 t_done vdd vss dly_nor_v2
+.ends async_pulse_settle_v3

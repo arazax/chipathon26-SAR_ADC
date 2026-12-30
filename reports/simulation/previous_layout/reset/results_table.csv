@@ -1,0 +1,5 @@
+tag,variant,corner,bot_m,bot_m_min_V,vgox_dev,vgox_V,vgox_gt_3p90_ps,vgox_gt_4p00_ps,vds_dev,vds_V,vds_class,ib_n_aln_mA,ib_n_Q_pC,dr_pk_mA,g10_minus_b7m10_ns,Q_vref_net_pC,vref_int_min_V,vref_cdac_min_V,sing_cnt,real_warn
+C1_6e467e52_FFm40_typ_p223,typ,FF_3V63_m40C,bot5_m,-2.06677,x5.x12,5.18812,391.84,335.53,x5.x12,5.15374,off_state_field,0.75819,0.03485,0.0326,0.3667,0.3948,3.53326,3.52242,0,0
+C2_6e467e52_FF125_typ_p127,typ,FF_3V63_125C,bot7_m,-1.51737,x7.x10,5.05039,595.73,509.95,x7.x3,5.01639,off_state_field,2.2331,0.31255,0.0112,,0.3244,3.55312,3.54552,0,0
+C3_6e467e52_TT27_typ_p223,typ,TT_3V3_27C,bot5_m,-1.82407,x5.x12,4.72529,306.69,267.11,x5.x12,4.73339,off_state_field,0.85896,0.06661,0.0108,0.6993,0.1593,3.25316,3.24811,0,0
+C4_6e467e52_SS125_hrhc_p223_T128,hrhc,SS_2V97_125C,bot5_m,-1.75142,x5.x3,4.06912,181.11,107.43,x5.x3,4.08953,off_state_field,0.58893,0.08704,0.0051,1.3736,0.0146,2.95139,2.94745,0,0

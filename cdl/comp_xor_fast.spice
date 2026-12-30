@@ -1,0 +1,32 @@
+* comp_xor_fast generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt comp_async_nand2 vdd vss input_A output input_B
+X_M_XM2 net1 input_B vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM3 output input_A vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM1 output input_B vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM4 output input_A net1 vss nfet_03v3 w=0.5u l=0.28u
+.ends comp_async_nand2
+
+.subckt async_nand2_s2 vdd vss input_A output input_B
+X_M_XM2 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM3 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM4 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+.ends async_nand2_s2
+
+.subckt async_nand2_s4_nf2 vdd vss input_A output input_B
+X_M_XM2_f0 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM2_f1 net1 input_B vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM3_f0 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM3_f1 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1_f0 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1_f1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM4_f0 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+X_M_XM4_f1 output input_A net1 vss nfet_03v3 w=1u l=0.28u
+.ends async_nand2_s4_nf2
+
+.subckt comp_xor_fast a b y vdd vss
+x1 vdd vss a nab b comp_async_nand2
+x2 vdd vss a a_nab nab async_nand2_s2
+x3 vdd vss b b_nab nab async_nand2_s2
+x4 vdd vss a_nab y b_nab async_nand2_s4_nf2
+.ends comp_xor_fast

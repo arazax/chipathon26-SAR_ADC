@@ -1,33 +1,46 @@
 * Dynamic Top-Level Functional Testbench for 8-bit SAR ADC
-.param fnoicor=0
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0 sw_stat_global=0
 .param sw_stat_mismatch=0
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
-
-.include ../../xschem/sar_adc/sar_adc_top.spice
+.include "sar_adc_top.spice"
 
 V_vdd vdd 0 3.3
 V_vref vref 0 3.3
 V_vss vss 0 0.0
 V_vin vin 0 1.65
-V_start start 0 PULSE(0 3.3 0 0.1n 0.1n 5n 100n)
+V_start start 0 PULSE(3.3 0 5n 0.1n 0.1n 95n 1000n)
 
-X1 vin vref start vdd vss done d7 d6 d5 d4 d3 d2 d1 d0 sar_adc_top
+X1 done done_CS done_IE done_IN done_OE done_PD done_PDRV0 done_PDRV1 done_PU done_SL
++ d7 d6 d5 d4 d3 d2 d1 d0
++ dout_CS[7] dout_CS[6] dout_CS[5] dout_CS[4] dout_CS[3] dout_CS[2] dout_CS[1] dout_CS[0]
++ dout_IE[7] dout_IE[6] dout_IE[5] dout_IE[4] dout_IE[3] dout_IE[2] dout_IE[1] dout_IE[0]
++ dout_IN[7] dout_IN[6] dout_IN[5] dout_IN[4] dout_IN[3] dout_IN[2] dout_IN[1] dout_IN[0]
++ dout_OE[7] dout_OE[6] dout_OE[5] dout_OE[4] dout_OE[3] dout_OE[2] dout_OE[1] dout_OE[0]
++ dout_PD[7] dout_PD[6] dout_PD[5] dout_PD[4] dout_PD[3] dout_PD[2] dout_PD[1] dout_PD[0]
++ dout_PDRV0[7] dout_PDRV0[6] dout_PDRV0[5] dout_PDRV0[4] dout_PDRV0[3] dout_PDRV0[2] dout_PDRV0[1] dout_PDRV0[0]
++ dout_PDRV1[7] dout_PDRV1[6] dout_PDRV1[5] dout_PDRV1[4] dout_PDRV1[3] dout_PDRV1[2] dout_PDRV1[1] dout_PDRV1[0]
++ dout_PU[7] dout_PU[6] dout_PU[5] dout_PU[4] dout_PU[3] dout_PU[2] dout_PU[1] dout_PU[0]
++ dout_SL[7] dout_SL[6] dout_SL[5] dout_SL[4] dout_SL[3] dout_SL[2] dout_SL[1] dout_SL[0]
++ start start_PD start_PU vdd vin vref vss sar_adc_top
 
-.options method=gear reltol=1e-3 vntol=1e-4 abstol=1e-12
+.options klu method=gear reltol=1e-3 vntol=1e-4 abstol=1e-12
 .control
 set filetype=ascii
 tran 0.1n 100n
 echo "=== DYNAMIC SIMULATION RESULTS (VIN = 1.65 V) ==="
-let v_d7 = v(d7)[length(v(d7))-1] > 1.65 ? 1 : 0
-let v_d6 = v(d6)[length(v(d6))-1] > 1.65 ? 1 : 0
-let v_d5 = v(d5)[length(v(d5))-1] > 1.65 ? 1 : 0
-let v_d4 = v(d4)[length(v(d4))-1] > 1.65 ? 1 : 0
-let v_d3 = v(d3)[length(v(d3))-1] > 1.65 ? 1 : 0
-let v_d2 = v(d2)[length(v(d2))-1] > 1.65 ? 1 : 0
-let v_d1 = v(d1)[length(v(d1))-1] > 1.65 ? 1 : 0
-let v_d0 = v(d0)[length(v(d0))-1] > 1.65 ? 1 : 0
+let v_d7 = v(d7)[length(v(d7))-1] gt 1.65
+let v_d6 = v(d6)[length(v(d6))-1] gt 1.65
+let v_d5 = v(d5)[length(v(d5))-1] gt 1.65
+let v_d4 = v(d4)[length(v(d4))-1] gt 1.65
+let v_d3 = v(d3)[length(v(d3))-1] gt 1.65
+let v_d2 = v(d2)[length(v(d2))-1] gt 1.65
+let v_d1 = v(d1)[length(v(d1))-1] gt 1.65
+let v_d0 = v(d0)[length(v(d0))-1] gt 1.65
 let v_done = v(done)[length(v(done))-1]
 let code = v_d7*128 + v_d6*64 + v_d5*32 + v_d4*16 + v_d3*8 + v_d2*4 + v_d1*2 + v_d0
 print v_d7 v_d6 v_d5 v_d4 v_d3 v_d2 v_d1 v_d0 v_done code

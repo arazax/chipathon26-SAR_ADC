@@ -5,106 +5,36 @@ V {}
 S {}
 F {}
 E {}
-N -40 70 -40 100 {lab=#net1}
-N -40 -130 40 -130 {lab=vdd}
-N 40 -130 40 -100 {lab=vdd}
-N -120 -130 -40 -130 {lab=vdd}
-N -120 -130 -120 -100 {lab=vdd}
-N -120 -40 -120 -10 {lab=output}
-N -40 -10 40 -10 {lab=output}
-N 40 -40 40 -10 {lab=output}
-N -40 -160 -40 -130 {lab=vdd}
-N -40 -10 -40 10 {lab=output}
-N 40 -10 140 -10 {lab=output}
-N -120 -10 -40 -10 {lab=output}
-N -60 -130 -60 -70 {lab=vdd}
-N 40 -70 80 -70 {lab=vdd}
-N 40 -130 90 -130 {lab=vdd}
-N 90 -130 90 -70 {lab=vdd}
-N 80 -70 90 -70 {lab=vdd}
-N -120 -70 -60 -70 {lab=vdd}
-N -40 40 -10 40 {lab=vss}
-N -40 160 -10 160 {lab=vss}
-N -40 130 -10 130 {lab=vss}
-N -10 130 -10 160 {lab=vss}
-N 20 90 20 160 {lab=vss}
-N -10 160 20 160 {lab=vss}
-N -10 40 20 40 {lab=vss}
-N 20 40 20 90 {lab=vss}
-N -260 -60 -220 -60 {lab=input_A}
-N -260 10 -220 10 {lab=input_B}
-N -10 160 -10 200 {lab=vss}
-C {symbols/nfet_03v3.sym} -60 130 0 0 {name=M2
-L=0.28u
-W=0.50u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=nfet_03v3
-spiceprefix=X
-}
-C {symbols/pfet_03v3.sym} -140 -70 0 0 {name=M3
-L=0.28u
-W=1.0u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=pfet_03v3
-spiceprefix=X
-}
-C {symbols/pfet_03v3.sym} 20 -70 0 0 {name=M1
-L=0.28u
-W=1.0u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=pfet_03v3
-spiceprefix=X
-}
-C {symbols/nfet_03v3.sym} -60 40 0 0 {name=M4
-L=0.28u
-W=0.50u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=nfet_03v3
-spiceprefix=X
-}
-C {ipin.sym} -260 -60 0 0 {name=p1 lab=input_A}
-C {ipin.sym} -260 10 0 0 {name=p2 lab=input_B}
-C {lab_wire.sym} -160 -70 0 0 {name=p6 sig_type=std_logic lab=input_A}
-C {lab_wire.sym} -80 40 0 0 {name=p7 sig_type=std_logic lab=input_A}
-C {lab_wire.sym} -80 130 0 0 {name=p8 sig_type=std_logic lab=input_B}
-C {lab_wire.sym} 0 -70 0 0 {name=p10 sig_type=std_logic lab=input_B}
-C {opin.sym} 140 -10 0 0 {name=p9 lab=output}
-C {iopin.sym} 180 -200 0 0 {name=p3 lab=vdd
-
-}
-C {iopin.sym} 180 -170 0 0 {name=p4 lab=vss
-
-
-}
-C {lab_wire.sym} -220 -60 2 0 {name=p5 sig_type=std_logic lab=input_A}
-C {lab_wire.sym} -220 10 2 0 {name=p11 sig_type=std_logic lab=input_B}
-C {lab_wire.sym} -40 -160 0 0 {name=p12 sig_type=std_logic lab=vdd}
-C {lab_wire.sym} -10 200 0 0 {name=p13 sig_type=std_logic lab=vss}
+L 4 0 -30 600 -30 {}
+T {async_nand2} 0 0 0 0 0.6 0.6 {}
+T {GF180MCU D   /   5 ports   /   4 instances} 0 60 0 0 0.32 0.32 {layer=7}
+C {iopin.sym} 160 160 0 0 {name=p0 lab=vdd}
+C {iopin.sym} 160 200 0 0 {name=p1 lab=vss}
+C {ipin.sym} 160 240 0 0 {name=p2 lab=input_A}
+C {opin.sym} 160 280 0 0 {name=p3 lab=output}
+C {ipin.sym} 160 320 0 0 {name=p4 lab=input_B}
+T {PMOS} 0 420 0 0 0.4 0.4 {layer=7}
+L 4 0 460 800 460 {}
+C {sar_adc/devices/pfet_03v3.sym} 200 640 0 0 {name=X_M_XMp1 w=1u l=0.28u}
+C {lab_wire.sym} 240 680 2 0 {name=l1 lab=output}
+C {lab_wire.sym} 160 640 0 0 {name=l2 lab=input_A}
+C {lab_wire.sym} 240 600 2 0 {name=l3 lab=vdd}
+C {lab_wire.sym} 240 640 2 0 {name=l4 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 600 640 0 0 {name=X_M_XMp2 w=1u l=0.28u}
+C {lab_wire.sym} 640 680 2 0 {name=l5 lab=output}
+C {lab_wire.sym} 560 640 0 0 {name=l6 lab=input_B}
+C {lab_wire.sym} 640 600 2 0 {name=l7 lab=vdd}
+C {lab_wire.sym} 640 640 2 0 {name=l8 lab=vdd}
+T {NMOS} 0 820 0 0 0.4 0.4 {layer=7}
+L 4 0 860 800 860 {}
+C {sar_adc/devices/nfet_03v3.sym} 200 1040 0 0 {name=X_M_XMn1 w=0.5u l=0.28u}
+C {lab_wire.sym} 240 1000 2 0 {name=l9 lab=output}
+C {lab_wire.sym} 160 1040 0 0 {name=l10 lab=input_A}
+C {lab_wire.sym} 240 1080 2 0 {name=l11 lab=net1}
+C {lab_wire.sym} 240 1040 2 0 {name=l12 lab=vss}
+C {sar_adc/devices/nfet_03v3.sym} 600 1040 0 0 {name=X_M_XMn2 w=0.5u l=0.28u}
+C {lab_wire.sym} 640 1000 2 0 {name=l13 lab=net1}
+C {lab_wire.sym} 560 1040 0 0 {name=l14 lab=input_B}
+C {lab_wire.sym} 640 1080 2 0 {name=l15 lab=vss}
+C {lab_wire.sym} 640 1040 2 0 {name=l16 lab=vss}
+L 4 0 1220 400 1220 {}

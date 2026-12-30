@@ -1,11 +1,27 @@
-.include async_inverter.spice
-.include async_nand2.spice
-.include async_nor2.spice
+* bit_reg generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt async_inverter vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=0.5u l=0.28u
+.ends async_inverter
 
-.subckt bit_reg VDD VSS comp_out en rst_n bit_out
-x_nand_set VDD VSS comp_out en set_n async_nand2
-x_inv_set VDD VSS set_n set async_inverter
-x_inv_rst VDD VSS rst_n rst async_inverter
-x_nor_q VDD VSS rst bit_out_bar bit_out async_nor2
-x_nor_qb VDD VSS set bit_out bit_out_bar async_nor2
-.ends
+.subckt async_nand2 vdd vss input_A output input_B
+X_M_XMp1 output input_A vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMp2 output input_B vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMn1 output input_A net1 vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 net1 input_B vss vss nfet_03v3 w=0.5u l=0.28u
+.ends async_nand2
+
+.subckt async_nor2 A B Y vdd vss
+x1 vdd A A_b vss async_inverter
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b async_nand2
+x4 vdd net1 Y vss async_inverter
+.ends async_nor2
+
+.subckt bit_reg vdd vss bit_out comp_out en rst_n
+x_nand_set vdd vss comp_out set_n en async_nand2
+x_inv_set vdd set_n set vss async_inverter
+x_inv_rst vdd rst_n rst vss async_inverter
+x_nor_q rst bit_out_bar bit_out vdd vss async_nor2
+x_nor_qb set bit_out bit_out_bar vdd vss async_nor2
+.ends bit_reg

@@ -1,51 +1,298 @@
 v {xschem version=3.4.8RC file_version=1.3}
 K {type=subcircuit
 format="@name @pinlist @symname"
-spectre_format="@name ( @pinlist ) @symname"
-template="name=x1"
-}
-T {@symname} -67.5 -6 0 0 0.3 0.3 {}
-T {@name} 135 -122 0 0 0.2 0.2 {}
-P 4 5 130 -110 -130 -110 -130 110 130 110 130 -110 {}
-B 5 -152.5 -102.5 -147.5 -97.5 {name=vin dir=in}
-L 4 -150 -100 -130 -100 {}
-T {vin} -125 -104 0 0 0.2 0.2 {}
-B 5 -152.5 -82.5 -147.5 -77.5 {name=vref dir=in}
-L 4 -150 -80 -130 -80 {}
-T {vref} -125 -84 0 0 0.2 0.2 {}
-B 5 -152.5 -62.5 -147.5 -57.5 {name=start dir=in}
-L 4 -150 -60 -130 -60 {}
-T {start} -125 -64 0 0 0.2 0.2 {}
-B 5 147.5 57.5 152.5 62.5 {name=vdd dir=inout}
-L 7 130 60 150 60 {}
-T {vdd} 125 56 0 1 0.2 0.2 {}
-B 5 147.5 97.5 152.5 102.5 {name=vss dir=inout}
-L 7 130 100 150 100 {}
-T {vss} 125 96 0 1 0.2 0.2 {}
-B 5 147.5 -102.5 152.5 -97.5 {name=done dir=out}
-L 4 130 -100 150 -100 {}
-T {done} 125 -104 0 1 0.2 0.2 {}
-B 5 147.5 -82.5 152.5 -77.5 {name=dout[7] dir=out}
-L 4 130 -80 150 -80 {}
-T {dout[7]} 125 -84 0 1 0.2 0.2 {}
-B 5 147.5 -62.5 152.5 -57.5 {name=dout[6] dir=out}
-L 4 130 -60 150 -60 {}
-T {dout[6]} 125 -64 0 1 0.2 0.2 {}
-B 5 147.5 -42.5 152.5 -37.5 {name=dout[5] dir=out}
-L 4 130 -40 150 -40 {}
-T {dout[5]} 125 -44 0 1 0.2 0.2 {}
-B 5 147.5 -22.5 152.5 -17.5 {name=dout[4] dir=out}
-L 4 130 -20 150 -20 {}
-T {dout[4]} 125 -24 0 1 0.2 0.2 {}
-B 5 147.5 -2.5 152.5 2.5 {name=dout[3] dir=out}
-L 4 130 0 150 0 {}
-T {dout[3]} 125 -4 0 1 0.2 0.2 {}
-B 5 147.5 17.5 152.5 22.5 {name=dout[2] dir=out}
-L 4 130 20 150 20 {}
-T {dout[2]} 125 16 0 1 0.2 0.2 {}
-B 5 147.5 37.5 152.5 42.5 {name=dout[1] dir=out}
-L 4 130 40 150 40 {}
-T {dout[1]} 125 36 0 1 0.2 0.2 {}
-B 5 147.5 77.5 152.5 82.5 {name=dout[0] dir=out}
-L 4 130 80 150 80 {}
-T {dout[0]} 125 76 0 1 0.2 0.2 {}
+template="name=x1"}
+P 4 5 -200 -990 200 -990 200 990 -200 990 -200 -990 {}
+T {@symname} 0 -1030 0 0 0.32 0.32 {hcenter=true}
+T {@name} 0 1000 0 0 0.25 0.25 {hcenter=true layer=7}
+B 5 -222.5 -962.5 -217.5 -957.5 {name=done dir=out}
+L 4 -220 -960 -200 -960 {}
+T {done} -192 -960 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -922.5 -217.5 -917.5 {name=done_CS dir=out}
+L 4 -220 -920 -200 -920 {}
+T {done_CS} -192 -920 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -882.5 -217.5 -877.5 {name=done_IE dir=out}
+L 4 -220 -880 -200 -880 {}
+T {done_IE} -192 -880 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -842.5 -217.5 -837.5 {name=done_IN dir=in}
+L 4 -220 -840 -200 -840 {}
+T {done_IN} -192 -840 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -802.5 -217.5 -797.5 {name=done_OE dir=out}
+L 4 -220 -800 -200 -800 {}
+T {done_OE} -192 -800 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -762.5 -217.5 -757.5 {name=done_PD dir=out}
+L 4 -220 -760 -200 -760 {}
+T {done_PD} -192 -760 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -722.5 -217.5 -717.5 {name=done_PDRV0 dir=out}
+L 4 -220 -720 -200 -720 {}
+T {done_PDRV0} -192 -720 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -682.5 -217.5 -677.5 {name=done_PDRV1 dir=out}
+L 4 -220 -680 -200 -680 {}
+T {done_PDRV1} -192 -680 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -642.5 -217.5 -637.5 {name=done_PU dir=out}
+L 4 -220 -640 -200 -640 {}
+T {done_PU} -192 -640 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -602.5 -217.5 -597.5 {name=done_SL dir=out}
+L 4 -220 -600 -200 -600 {}
+T {done_SL} -192 -600 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -562.5 -217.5 -557.5 {name=dout[7] dir=out}
+L 4 -220 -560 -200 -560 {}
+T {dout[7]} -192 -560 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -522.5 -217.5 -517.5 {name=dout[6] dir=out}
+L 4 -220 -520 -200 -520 {}
+T {dout[6]} -192 -520 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -482.5 -217.5 -477.5 {name=dout[5] dir=out}
+L 4 -220 -480 -200 -480 {}
+T {dout[5]} -192 -480 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -442.5 -217.5 -437.5 {name=dout[4] dir=out}
+L 4 -220 -440 -200 -440 {}
+T {dout[4]} -192 -440 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -402.5 -217.5 -397.5 {name=dout[3] dir=out}
+L 4 -220 -400 -200 -400 {}
+T {dout[3]} -192 -400 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -362.5 -217.5 -357.5 {name=dout[2] dir=out}
+L 4 -220 -360 -200 -360 {}
+T {dout[2]} -192 -360 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -322.5 -217.5 -317.5 {name=dout[1] dir=out}
+L 4 -220 -320 -200 -320 {}
+T {dout[1]} -192 -320 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -282.5 -217.5 -277.5 {name=dout[0] dir=out}
+L 4 -220 -280 -200 -280 {}
+T {dout[0]} -192 -280 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -242.5 -217.5 -237.5 {name=dout_CS[7] dir=out}
+L 4 -220 -240 -200 -240 {}
+T {dout_CS[7]} -192 -240 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -202.5 -217.5 -197.5 {name=dout_CS[6] dir=out}
+L 4 -220 -200 -200 -200 {}
+T {dout_CS[6]} -192 -200 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -162.5 -217.5 -157.5 {name=dout_CS[5] dir=out}
+L 4 -220 -160 -200 -160 {}
+T {dout_CS[5]} -192 -160 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -122.5 -217.5 -117.5 {name=dout_CS[4] dir=out}
+L 4 -220 -120 -200 -120 {}
+T {dout_CS[4]} -192 -120 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -82.5 -217.5 -77.5 {name=dout_CS[3] dir=out}
+L 4 -220 -80 -200 -80 {}
+T {dout_CS[3]} -192 -80 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -42.5 -217.5 -37.5 {name=dout_CS[2] dir=out}
+L 4 -220 -40 -200 -40 {}
+T {dout_CS[2]} -192 -40 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 -2.5 -217.5 2.5 {name=dout_CS[1] dir=out}
+L 4 -220 0 -200 0 {}
+T {dout_CS[1]} -192 0 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 37.5 -217.5 42.5 {name=dout_CS[0] dir=out}
+L 4 -220 40 -200 40 {}
+T {dout_CS[0]} -192 40 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 77.5 -217.5 82.5 {name=dout_IE[7] dir=out}
+L 4 -220 80 -200 80 {}
+T {dout_IE[7]} -192 80 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 117.5 -217.5 122.5 {name=dout_IE[6] dir=out}
+L 4 -220 120 -200 120 {}
+T {dout_IE[6]} -192 120 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 157.5 -217.5 162.5 {name=dout_IE[5] dir=out}
+L 4 -220 160 -200 160 {}
+T {dout_IE[5]} -192 160 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 197.5 -217.5 202.5 {name=dout_IE[4] dir=out}
+L 4 -220 200 -200 200 {}
+T {dout_IE[4]} -192 200 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 237.5 -217.5 242.5 {name=dout_IE[3] dir=out}
+L 4 -220 240 -200 240 {}
+T {dout_IE[3]} -192 240 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 277.5 -217.5 282.5 {name=dout_IE[2] dir=out}
+L 4 -220 280 -200 280 {}
+T {dout_IE[2]} -192 280 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 317.5 -217.5 322.5 {name=dout_IE[1] dir=out}
+L 4 -220 320 -200 320 {}
+T {dout_IE[1]} -192 320 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 357.5 -217.5 362.5 {name=dout_IE[0] dir=out}
+L 4 -220 360 -200 360 {}
+T {dout_IE[0]} -192 360 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 397.5 -217.5 402.5 {name=dout_IN[7] dir=in}
+L 4 -220 400 -200 400 {}
+T {dout_IN[7]} -192 400 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 437.5 -217.5 442.5 {name=dout_IN[6] dir=in}
+L 4 -220 440 -200 440 {}
+T {dout_IN[6]} -192 440 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 477.5 -217.5 482.5 {name=dout_IN[5] dir=in}
+L 4 -220 480 -200 480 {}
+T {dout_IN[5]} -192 480 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 517.5 -217.5 522.5 {name=dout_IN[4] dir=in}
+L 4 -220 520 -200 520 {}
+T {dout_IN[4]} -192 520 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 557.5 -217.5 562.5 {name=dout_IN[3] dir=in}
+L 4 -220 560 -200 560 {}
+T {dout_IN[3]} -192 560 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 597.5 -217.5 602.5 {name=dout_IN[2] dir=in}
+L 4 -220 600 -200 600 {}
+T {dout_IN[2]} -192 600 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 637.5 -217.5 642.5 {name=dout_IN[1] dir=in}
+L 4 -220 640 -200 640 {}
+T {dout_IN[1]} -192 640 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 677.5 -217.5 682.5 {name=dout_IN[0] dir=in}
+L 4 -220 680 -200 680 {}
+T {dout_IN[0]} -192 680 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 717.5 -217.5 722.5 {name=dout_OE[7] dir=out}
+L 4 -220 720 -200 720 {}
+T {dout_OE[7]} -192 720 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 757.5 -217.5 762.5 {name=dout_OE[6] dir=out}
+L 4 -220 760 -200 760 {}
+T {dout_OE[6]} -192 760 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 797.5 -217.5 802.5 {name=dout_OE[5] dir=out}
+L 4 -220 800 -200 800 {}
+T {dout_OE[5]} -192 800 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 837.5 -217.5 842.5 {name=dout_OE[4] dir=out}
+L 4 -220 840 -200 840 {}
+T {dout_OE[4]} -192 840 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 877.5 -217.5 882.5 {name=dout_OE[3] dir=out}
+L 4 -220 880 -200 880 {}
+T {dout_OE[3]} -192 880 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 917.5 -217.5 922.5 {name=dout_OE[2] dir=out}
+L 4 -220 920 -200 920 {}
+T {dout_OE[2]} -192 920 0 0 0.25 0.25 {vcenter=true}
+B 5 -222.5 957.5 -217.5 962.5 {name=dout_OE[1] dir=out}
+L 4 -220 960 -200 960 {}
+T {dout_OE[1]} -192 960 0 0 0.25 0.25 {vcenter=true}
+B 5 217.5 -942.5 222.5 -937.5 {name=dout_OE[0] dir=out}
+L 4 220 -940 200 -940 {}
+T {dout_OE[0]} 192 -940 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -902.5 222.5 -897.5 {name=dout_PD[7] dir=out}
+L 4 220 -900 200 -900 {}
+T {dout_PD[7]} 192 -900 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -862.5 222.5 -857.5 {name=dout_PD[6] dir=out}
+L 4 220 -860 200 -860 {}
+T {dout_PD[6]} 192 -860 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -822.5 222.5 -817.5 {name=dout_PD[5] dir=out}
+L 4 220 -820 200 -820 {}
+T {dout_PD[5]} 192 -820 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -782.5 222.5 -777.5 {name=dout_PD[4] dir=out}
+L 4 220 -780 200 -780 {}
+T {dout_PD[4]} 192 -780 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -742.5 222.5 -737.5 {name=dout_PD[3] dir=out}
+L 4 220 -740 200 -740 {}
+T {dout_PD[3]} 192 -740 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -702.5 222.5 -697.5 {name=dout_PD[2] dir=out}
+L 4 220 -700 200 -700 {}
+T {dout_PD[2]} 192 -700 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -662.5 222.5 -657.5 {name=dout_PD[1] dir=out}
+L 4 220 -660 200 -660 {}
+T {dout_PD[1]} 192 -660 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -622.5 222.5 -617.5 {name=dout_PD[0] dir=out}
+L 4 220 -620 200 -620 {}
+T {dout_PD[0]} 192 -620 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -582.5 222.5 -577.5 {name=dout_PDRV0[7] dir=out}
+L 4 220 -580 200 -580 {}
+T {dout_PDRV0[7]} 192 -580 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -542.5 222.5 -537.5 {name=dout_PDRV0[6] dir=out}
+L 4 220 -540 200 -540 {}
+T {dout_PDRV0[6]} 192 -540 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -502.5 222.5 -497.5 {name=dout_PDRV0[5] dir=out}
+L 4 220 -500 200 -500 {}
+T {dout_PDRV0[5]} 192 -500 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -462.5 222.5 -457.5 {name=dout_PDRV0[4] dir=out}
+L 4 220 -460 200 -460 {}
+T {dout_PDRV0[4]} 192 -460 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -422.5 222.5 -417.5 {name=dout_PDRV0[3] dir=out}
+L 4 220 -420 200 -420 {}
+T {dout_PDRV0[3]} 192 -420 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -382.5 222.5 -377.5 {name=dout_PDRV0[2] dir=out}
+L 4 220 -380 200 -380 {}
+T {dout_PDRV0[2]} 192 -380 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -342.5 222.5 -337.5 {name=dout_PDRV0[1] dir=out}
+L 4 220 -340 200 -340 {}
+T {dout_PDRV0[1]} 192 -340 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -302.5 222.5 -297.5 {name=dout_PDRV0[0] dir=out}
+L 4 220 -300 200 -300 {}
+T {dout_PDRV0[0]} 192 -300 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -262.5 222.5 -257.5 {name=dout_PDRV1[7] dir=out}
+L 4 220 -260 200 -260 {}
+T {dout_PDRV1[7]} 192 -260 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -222.5 222.5 -217.5 {name=dout_PDRV1[6] dir=out}
+L 4 220 -220 200 -220 {}
+T {dout_PDRV1[6]} 192 -220 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -182.5 222.5 -177.5 {name=dout_PDRV1[5] dir=out}
+L 4 220 -180 200 -180 {}
+T {dout_PDRV1[5]} 192 -180 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -142.5 222.5 -137.5 {name=dout_PDRV1[4] dir=out}
+L 4 220 -140 200 -140 {}
+T {dout_PDRV1[4]} 192 -140 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -102.5 222.5 -97.5 {name=dout_PDRV1[3] dir=out}
+L 4 220 -100 200 -100 {}
+T {dout_PDRV1[3]} 192 -100 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -62.5 222.5 -57.5 {name=dout_PDRV1[2] dir=out}
+L 4 220 -60 200 -60 {}
+T {dout_PDRV1[2]} 192 -60 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 -22.5 222.5 -17.5 {name=dout_PDRV1[1] dir=out}
+L 4 220 -20 200 -20 {}
+T {dout_PDRV1[1]} 192 -20 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 17.5 222.5 22.5 {name=dout_PDRV1[0] dir=out}
+L 4 220 20 200 20 {}
+T {dout_PDRV1[0]} 192 20 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 57.5 222.5 62.5 {name=dout_PU[7] dir=out}
+L 4 220 60 200 60 {}
+T {dout_PU[7]} 192 60 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 97.5 222.5 102.5 {name=dout_PU[6] dir=out}
+L 4 220 100 200 100 {}
+T {dout_PU[6]} 192 100 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 137.5 222.5 142.5 {name=dout_PU[5] dir=out}
+L 4 220 140 200 140 {}
+T {dout_PU[5]} 192 140 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 177.5 222.5 182.5 {name=dout_PU[4] dir=out}
+L 4 220 180 200 180 {}
+T {dout_PU[4]} 192 180 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 217.5 222.5 222.5 {name=dout_PU[3] dir=out}
+L 4 220 220 200 220 {}
+T {dout_PU[3]} 192 220 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 257.5 222.5 262.5 {name=dout_PU[2] dir=out}
+L 4 220 260 200 260 {}
+T {dout_PU[2]} 192 260 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 297.5 222.5 302.5 {name=dout_PU[1] dir=out}
+L 4 220 300 200 300 {}
+T {dout_PU[1]} 192 300 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 337.5 222.5 342.5 {name=dout_PU[0] dir=out}
+L 4 220 340 200 340 {}
+T {dout_PU[0]} 192 340 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 377.5 222.5 382.5 {name=dout_SL[7] dir=out}
+L 4 220 380 200 380 {}
+T {dout_SL[7]} 192 380 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 417.5 222.5 422.5 {name=dout_SL[6] dir=out}
+L 4 220 420 200 420 {}
+T {dout_SL[6]} 192 420 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 457.5 222.5 462.5 {name=dout_SL[5] dir=out}
+L 4 220 460 200 460 {}
+T {dout_SL[5]} 192 460 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 497.5 222.5 502.5 {name=dout_SL[4] dir=out}
+L 4 220 500 200 500 {}
+T {dout_SL[4]} 192 500 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 537.5 222.5 542.5 {name=dout_SL[3] dir=out}
+L 4 220 540 200 540 {}
+T {dout_SL[3]} 192 540 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 577.5 222.5 582.5 {name=dout_SL[2] dir=out}
+L 4 220 580 200 580 {}
+T {dout_SL[2]} 192 580 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 617.5 222.5 622.5 {name=dout_SL[1] dir=out}
+L 4 220 620 200 620 {}
+T {dout_SL[1]} 192 620 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 657.5 222.5 662.5 {name=dout_SL[0] dir=out}
+L 4 220 660 200 660 {}
+T {dout_SL[0]} 192 660 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 697.5 222.5 702.5 {name=start dir=in}
+L 4 220 700 200 700 {}
+T {start} 192 700 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 737.5 222.5 742.5 {name=start_PD dir=out}
+L 4 220 740 200 740 {}
+T {start_PD} 192 740 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 777.5 222.5 782.5 {name=start_PU dir=out}
+L 4 220 780 200 780 {}
+T {start_PU} 192 780 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 817.5 222.5 822.5 {name=vdd dir=inout}
+L 7 220 820 200 820 {}
+T {vdd} 192 820 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 857.5 222.5 862.5 {name=vin dir=inout}
+L 7 220 860 200 860 {}
+T {vin} 192 860 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 897.5 222.5 902.5 {name=vref dir=inout}
+L 7 220 900 200 900 {}
+T {vref} 192 900 0 1 0.25 0.25 {vcenter=true}
+B 5 217.5 937.5 222.5 942.5 {name=vss dir=inout}
+L 7 220 940 200 940 {}
+T {vss} 192 940 0 1 0.25 0.25 {vcenter=true}

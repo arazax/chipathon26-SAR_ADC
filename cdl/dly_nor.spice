@@ -1,0 +1,7 @@
+* dly_nor_v2 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt dly_nor_v2 A B Y vdd vss
+X_M_XMp1 mid A vdd vdd pfet_03v3 w=0.5u l=0.55u
+X_M_XMp2 Y B mid vdd pfet_03v3 w=0.5u l=0.55u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.55u
+.ends dly_nor_v2

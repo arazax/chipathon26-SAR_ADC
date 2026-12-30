@@ -5,53 +5,25 @@ V {}
 S {}
 F {}
 E {}
-N -90 -170 -70 -170 {lab=input}
-N -90 -110 -90 -60 {lab=input}
-N -90 -60 -70 -60 {lab=input}
-N -30 -140 -30 -90 {lab=out}
-N -90 -170 -90 -110 {lab=input}
-N -30 -170 0 -170 {lab=vdd}
-N -30 -200 0 -200 {lab=vdd}
-N 0 -200 0 -170 {lab=vdd}
-N -30 -60 0 -60 {lab=vss}
-N 0 -60 0 -30 {lab=vss}
-N -30 -30 0 -30 {lab=vss}
-N -30 -110 30 -110 {lab=out}
-C {symbols/pfet_03v3.sym} -50 -170 0 0 {name=M5
-L=0.28u
-W=1.00u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=pfet_03v3
-spiceprefix=X
-}
-C {symbols/nfet_03v3.sym} -50 -60 0 0 {name=M6
-L=0.28u
-W=0.50u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=nfet_03v3
-spiceprefix=X
-}
-C {ipin.sym} -90 -110 0 0 {name=p1 lab=input
-}
-C {opin.sym} 30 -110 0 0 {name=p2 lab=out
-
-}
-C {lab_wire.sym} 0 -200 0 0 {name=l1 lab=vdd
-}
-C {lab_wire.sym} 0 -30 0 0 {name=l2 lab=vss}
-C {iopin.sym} 170 -250 0 0 {name=p3 lab=vdd}
-C {iopin.sym} 170 -50 0 0 {name=p4 lab=vss}
+L 4 0 -30 600 -30 {}
+T {async_inverter} 0 0 0 0 0.6 0.6 {}
+T {GF180MCU D   /   4 ports   /   2 instances} 0 60 0 0 0.32 0.32 {layer=7}
+C {iopin.sym} 160 160 0 0 {name=p0 lab=vdd}
+C {ipin.sym} 160 200 0 0 {name=p1 lab=input}
+C {opin.sym} 160 240 0 0 {name=p2 lab=out}
+C {iopin.sym} 160 280 0 0 {name=p3 lab=vss}
+T {PMOS} 0 380 0 0 0.4 0.4 {layer=7}
+L 4 0 420 400 420 {}
+C {sar_adc/devices/pfet_03v3.sym} 200 600 0 0 {name=X_M_XMp w=1u l=0.28u}
+C {lab_wire.sym} 240 640 2 0 {name=l1 lab=out}
+C {lab_wire.sym} 160 600 0 0 {name=l2 lab=input}
+C {lab_wire.sym} 240 560 2 0 {name=l3 lab=vdd}
+C {lab_wire.sym} 240 600 2 0 {name=l4 lab=vdd}
+T {NMOS} 0 780 0 0 0.4 0.4 {layer=7}
+L 4 0 820 400 820 {}
+C {sar_adc/devices/nfet_03v3.sym} 200 1000 0 0 {name=X_M_XMn w=0.5u l=0.28u}
+C {lab_wire.sym} 240 960 2 0 {name=l5 lab=out}
+C {lab_wire.sym} 160 1000 0 0 {name=l6 lab=input}
+C {lab_wire.sym} 240 1040 2 0 {name=l7 lab=vss}
+C {lab_wire.sym} 240 1000 2 0 {name=l8 lab=vss}
+L 4 0 1180 400 1180 {}

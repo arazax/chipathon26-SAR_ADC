@@ -1,0 +1,12 @@
+v {xschem version=3.4.8RC file_version=1.3}
+K {type=capacitor
+format="@name @pinlist @symname c_width=@c_width c_length=@c_length"
+template="name=X1 c_width=5u c_length=5u"}
+L 4 -50 0 -6 0 {}
+L 4 6 0 50 0 {}
+L 4 -6 -20 -6 20 {}
+L 4 6 -20 6 20 {}
+B 5 -52.5 -2.5 -47.5 2.5 {name=P dir=inout}
+B 5 47.5 -2.5 52.5 2.5 {name=N dir=inout}
+T {@name} 0 -60 0 0 0.25 0.25 {hcenter=true layer=7}
+T {MIM 2f   W @c_width   L @c_length} 0 30 0 0 0.22 0.22 {hcenter=true layer=4}

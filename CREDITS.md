@@ -1,6 +1,6 @@
 # Credits
 
-Per-artifact attribution for this fork.
+Per-artifact attribution for the upstream `gf180mcu-project-template` and `workshop` slot scaffold inherited by this repository. Team A49's custom analog `A49_BV` SAR ADC macro (`layout/sar_adc/sar_adc_top.gds`) is documented in [`README.md`](README.md) and [`AUTHORS.md`](AUTHORS.md).
 
 ## Template, flow, Nix flake, Makefile skeleton, cocotb scaffolding
 
@@ -20,7 +20,7 @@ The wafer-space fork of the GF180MCU PDK
 (https://github.com/wafer-space/gf180mcu), pinned at tag `1.8.0`, is
 cloned at build time by `make clone-pdk`.
 
-## Workshop padring — pad count, cell selection, index mapping, die size
+## Workshop padring: pad count, cell selection, index mapping, die size
 
 **Juan Moya**, from the standalone padring config:
 
@@ -55,7 +55,7 @@ Changes this fork introduces relative to Juan Moya's config:
 
 ## Workshop-slot commit (fork-specific)
 
-**Mauricio Montanares** — `git log upstream/main..main`:
+**Mauricio Montanares** (`git log upstream/main..main`):
 
 - `src/slot_defines.svh`, `src/chip_core.sv`
 - `librelane/config.yaml`, `librelane/pdn_cfg.tcl`, `librelane/slots/slot_workshop.yaml`

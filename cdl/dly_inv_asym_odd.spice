@@ -1,0 +1,5 @@
+* dly_inv_asym_odd generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt dly_inv_asym_odd vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=0.42u l=1.1u
+X_M_XMn out input vss vss nfet_03v3 w=2u l=0.28u
+.ends dly_inv_asym_odd

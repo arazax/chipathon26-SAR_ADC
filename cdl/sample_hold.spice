@@ -1,17 +1,19 @@
-* ==============================================================================
-* Golden CDL Netlist: CMOS Transmission Gate Sample & Hold Circuit
-* PDK: GF180MCU (3.3V)
-* ==============================================================================
-
+* sample_hold generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
 .subckt sample_hold vin sample_en vhold vdd vss
-* Sampling Switch PMOS (W=8u, L=0.28u)
-X_tg_p vin clkb vhold vdd pfet_03v3 w=8.0u l=0.28u
-* Sampling Switch NMOS (W=4u, L=0.28u)
-X_tg_n vin sample_en vhold vss nfet_03v3 w=4.0u l=0.28u
-* Clock Inverter PMOS (W=2u, L=0.28u)
-X_inv_p clkb sample_en vdd vdd pfet_03v3 w=2.0u l=0.28u
-* Clock Inverter NMOS (W=1u, L=0.28u)
-X_inv_n clkb sample_en vss vss nfet_03v3 w=1.0u l=0.28u
-* Hold Capacitor (15u x 10u MIM Cap)
-X_cap vhold vss cap_mim_2f0_m4m5_noshield c_width=15u c_length=10u
-.ends
+X_M_XM_i0p se_b sample_en vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM_i0n se_b sample_en vss vss nfet_03v3 w=1u l=0.28u
+X_M_XM_i1p clk_int se_b vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM_i1n clk_int se_b vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XM_tgp clkb_int vss se_b vdd pfet_03v3 w=2u l=0.28u
+X_M_XM_tgn clkb_int vdd se_b vss nfet_03v3 w=1u l=0.28u
+X_M_XM1_f0 vhold clk_int vin vss nfet_03v3 w=2u l=0.28u
+X_M_XM1_f1 vhold clk_int vin vss nfet_03v3 w=2u l=0.28u
+X_M_XM2_f0 vin clkb_int vhold vdd pfet_03v3 w=2u l=0.28u
+X_M_XM2_f1 vin clkb_int vhold vdd pfet_03v3 w=2u l=0.28u
+X_M_XM2_f2 vin clkb_int vhold vdd pfet_03v3 w=2u l=0.28u
+X_M_XM2_f3 vin clkb_int vhold vdd pfet_03v3 w=2u l=0.28u
+X_M_XM1d vhold clkb_int vhold vss nfet_03v3 w=2u l=0.28u
+X_M_XM2d_f0 vhold clk_int vhold vdd pfet_03v3 w=2u l=0.28u
+X_M_XM2d_f1 vhold clk_int vhold vdd pfet_03v3 w=2u l=0.28u
+X_C_XC2 vhold vss cap_mim_2f0_m4m5_noshield c_width=30u c_length=25u
+.ends sample_hold

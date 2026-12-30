@@ -1,5 +1,7 @@
 # Reproducing - native (nix-shell)
 
+> **Scope note:** This guide covers the inherited upstream `workshop` LibreLane digital/padring template (`final/gds/chip_top.gds`, `2935 × 2935 µm`). To verify Team A49's full-custom analog `A49_BV` SAR ADC macro (`layout/sar_adc/sar_adc_top.gds`, `605 × 1110 µm`), follow [`docs/VERIFICATION.md`](VERIFICATION.md) instead.
+
 The upstream template uses Nix to pin LibreLane, OpenROAD, and their
 dependencies. This is the path the upstream README documents and the
 one the reference build used.

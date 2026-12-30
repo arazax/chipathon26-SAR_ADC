@@ -22,6 +22,7 @@ lvs/reports/
 # Temporary and scratch script directories
 scripts/*
 !scripts/run_netgen_lvs.sh
+!scripts/sync_block_cdl.py
 !scripts/run_drc.py
 !scripts/run_docker_iic.sh
 
@@ -61,3 +62,6 @@ cdl/async_sar_*.spice
 netlist/tb_*.spice
 netlist/*_tune_delay.spice
 xschem/extracted_golden/
+
+# Preserved simulation results (JSON/CSV tables only; binary .npz waveforms stay ignored)
+!reports/simulation/

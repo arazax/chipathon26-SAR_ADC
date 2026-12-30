@@ -1,9 +1,12 @@
+# Local project symbols and Xschem's standard ports are sufficient for netlisting.
+set sar_lib [file dirname [file normalize [info script]]]
 set PDK_ROOT /foss/pdks
+if {[info exists env(PDK_ROOT)]} {set PDK_ROOT $env(PDK_ROOT)}
 set PDK gf180mcuD
-
-if { [file exists $PDK_ROOT/$PDK/libs.tech/xschem/xschemrc] } {
+if {[file exists $PDK_ROOT/$PDK/libs.tech/xschem/xschemrc]} {
     source $PDK_ROOT/$PDK/libs.tech/xschem/xschemrc
+} elseif {![info exists XSCHEM_LIBRARY_PATH]} {
+    source $XSCHEM_SHAREDIR/xschemrc
 }
-
-append XSCHEM_LIBRARY_PATH :/foss/designs/chipathon26-SAR_ADC/xschem
-append XSCHEM_LIBRARY_PATH :/foss/designs/chipathon26-SAR_ADC/xschem/sar_adc
+append XSCHEM_LIBRARY_PATH :$XSCHEM_SHAREDIR/xschem_library/devices
+append XSCHEM_LIBRARY_PATH :$sar_lib:$sar_lib/sar_adc

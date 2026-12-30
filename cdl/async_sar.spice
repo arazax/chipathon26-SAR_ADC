@@ -1,65 +1,336 @@
-* ==============================================================================
-* Golden Full-Hierarchy Netlist: async_sar (Asynchronous SAR Logic Controller)
-* PDK: GlobalFoundries GF180MCU (gf180mcuD, 3.3V)
-* ==============================================================================
+* async_sar generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt async_inverter vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=0.5u l=0.28u
+.ends async_inverter
 
-.include async_inverter.spice
-.include async_nand2.spice
-.include async_nor2.spice
-.include dff_cell.spice
-.include dff_cell_set.spice
-.include shift_reg_8bit.spice
-.include bit_reg.spice
-.include async_delay_chain.spice
-.include async_start_delay.spice
-.include async_pulse_settle.spice
+.subckt sar_inv_2x vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=1u l=0.28u
+.ends sar_inv_2x
 
-.subckt async_sar comp_out_p dout[0] dac_in[0] dout[1] dac_in[1] dout[2] dac_in[2] dout[3] dac_in[3] dout[4] dac_in[4] dout[5] dac_in[5] dout[6] dac_in[6] dout[7] dac_in[7] start comp_done done sample_en rst_latch vdd vss
+.subckt sar_inv_8x vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f2 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f3 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_inv_8x
 
-* Control & Handshake Logic
-X_isrc  vdd vss comp_done comp_done_b async_inverter
-X_irst  vdd vss start rst_n_int async_inverter
-X_ise1  vdd vss start se_n async_inverter
-X_ise2  vdd vss se_n sample_en async_inverter
-X_idn   vdd vss done_n_int done async_inverter
-X_idnv  vdd vss done done_n async_inverter
-X_psettle vdd vss comp_done gate_settle async_pulse_settle
-X_stdel vdd vss start start_n async_start_delay
-X_ndn   vdd vss Q7 comp_done done_n_int async_nand2
-X_nctl  vdd vss start_n done_n gate_ctrl async_nand2
-X_nrst  vdd vss gate_settle gate_ctrl rst_latch async_nor2
+.subckt sar_inv_2_1p2 vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_inv_2_1p2
 
-* 8-Bit Shift Register Ring Counter
-X_sr8 vss Q1 Q2 Q3 Q4 Q5 Q6 Q7 open_done comp_done_b rst_n_int vdd vss Q0 shift_reg_8bit
+.subckt sar_inv_4_2 vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_inv_4_2
 
-* 8x Bit Registers (SR-Latch SAR Data Registers)
-X_bit0 vdd vss comp_out_p Q7 rst_n_int dout[0] bit_reg
-X_bit1 vdd vss comp_out_p Q6 rst_n_int dout[1] bit_reg
-X_bit2 vdd vss comp_out_p Q5 rst_n_int dout[2] bit_reg
-X_bit3 vdd vss comp_out_p Q4 rst_n_int dout[3] bit_reg
-X_bit4 vdd vss comp_out_p Q3 rst_n_int dout[4] bit_reg
-X_bit5 vdd vss comp_out_p Q2 rst_n_int dout[5] bit_reg
-X_bit6 vdd vss comp_out_p Q1 rst_n_int dout[6] bit_reg
-X_bit7 vdd vss comp_out_p Q0 rst_n_int dout[7] bit_reg
+.subckt sar_inv_6_3 vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=1.5u l=0.28u
+.ends sar_inv_6_3
 
-* First Stage DAC NORs (nor_dq)
-X_nor_dq0 vdd vss dout[0] Q7 dac_n0 async_nor2
-X_nor_dq1 vdd vss dout[1] Q6 dac_n1 async_nor2
-X_nor_dq2 vdd vss dout[2] Q5 dac_n2 async_nor2
-X_nor_dq3 vdd vss dout[3] Q4 dac_n3 async_nor2
-X_nor_dq4 vdd vss dout[4] Q3 dac_n4 async_nor2
-X_nor_dq5 vdd vss dout[5] Q2 dac_n5 async_nor2
-X_nor_dq6 vdd vss dout[6] Q1 dac_n6 async_nor2
-X_nor_dq7 vdd vss dout[7] Q0 dac_n7 async_nor2
+.subckt sar_inv_8_4_3f vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f2 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_inv_8_4_3f
 
-* Second Stage DAC NORs (nor_st)
-X_nor_st0 vdd vss dac_n0 start dac_in[0] async_nor2
-X_nor_st1 vdd vss dac_n1 start dac_in[1] async_nor2
-X_nor_st2 vdd vss dac_n2 start dac_in[2] async_nor2
-X_nor_st3 vdd vss dac_n3 start dac_in[3] async_nor2
-X_nor_st4 vdd vss dac_n4 start dac_in[4] async_nor2
-X_nor_st5 vdd vss dac_n5 start dac_in[5] async_nor2
-X_nor_st6 vdd vss dac_n6 start dac_in[6] async_nor2
-X_nor_st7 vdd vss dac_n7 start dac_in[7] async_nor2
+.subckt sar_inv_16_8_6f vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f2 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f3 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f4 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp_f5 out input vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMn_f0 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f1 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f2 out input vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn_f3 out input vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_inv_16_8_6f
 
-.ends
+.subckt dly_inv_v2 vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=0.42u l=0.55u
+X_M_XMn out input vss vss nfet_03v3 w=0.42u l=0.55u
+.ends dly_inv_v2
+
+.subckt dly_inv_asym_odd vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=0.42u l=1.1u
+X_M_XMn out input vss vss nfet_03v3 w=2u l=0.28u
+.ends dly_inv_asym_odd
+
+.subckt dly_inv_asym_even vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=0.42u l=1.1u
+.ends dly_inv_asym_even
+
+.subckt async_nand2 vdd vss input_A output input_B
+X_M_XMp1 output input_A vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMp2 output input_B vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XMn1 output input_A net1 vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 net1 input_B vss vss nfet_03v3 w=0.5u l=0.28u
+.ends async_nand2
+
+.subckt nand2_2_1p2 vdd vss input_A output input_B
+X_M_XMp1 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 output input_A net1 vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 net1 input_B vss vss nfet_03v3 w=1.2u l=0.28u
+.ends nand2_2_1p2
+
+.subckt nand2_4_2 vdd vss input_A output input_B
+X_M_XMp1_f0 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp1_f1 output input_A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f0 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f1 output input_B vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 output input_A net1 vss nfet_03v3 w=2u l=0.28u
+X_M_XMn2 net1 input_B vss vss nfet_03v3 w=2u l=0.28u
+.ends nand2_4_2
+
+.subckt nand2_6_3 vdd vss input_A output input_B
+X_M_XMp1_f0 output input_A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp1_f1 output input_A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f0 output input_B vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f1 output input_B vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1_f0 output input_A net1 vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn1_f1 output input_A net1 vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn2_f0 net1 input_B vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XMn2_f1 net1 input_B vss vss nfet_03v3 w=1.5u l=0.28u
+.ends nand2_6_3
+
+.subckt sar_nor2 A B Y vdd vss
+X_M_XMp1 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.28u
+.ends sar_nor2
+
+.subckt sar_nor2_2_1p2 A B Y vdd vss
+X_M_XMp1 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_nor2_2_1p2
+
+.subckt sar_nor2_4_1p2 A B Y vdd vss
+X_M_XMp1_f0 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp1_f1 mid A vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f0 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp2_f1 Y B mid vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_nor2_4_1p2
+
+.subckt sar_nor2_8_2 A B Y vdd vss
+X_M_XMp1_f0 mid A vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp1_f1 mid A vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp1_f2 mid A vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp2_f0 Y B mid vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp2_f1 Y B mid vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMp2_f2 Y B mid vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=2u l=0.28u
+.ends sar_nor2_8_2
+
+.subckt sar_nor3_6_1p2 A B C Y vdd vss
+X_M_XMp1_f0 p1 A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp1_f1 p1 A vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f0 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp2_f1 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3_f0 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3_f1 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=1.2u l=0.28u
+X_M_XMn3 Y C vss vss nfet_03v3 w=1.2u l=0.28u
+.ends sar_nor3_6_1p2
+
+.subckt sar_nor3_rstn_v2 A B C Y vdd vss
+X_M_XMp1 p1 A vdd vdd pfet_03v3 w=1.5u l=0.28u
+X_M_XMp2 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn3 Y C vss vss nfet_03v3 w=0.5u l=0.28u
+.ends sar_nor3_rstn_v2
+
+.subckt dly_nor_v2 A B Y vdd vss
+X_M_XMp1 mid A vdd vdd pfet_03v3 w=0.5u l=0.55u
+X_M_XMp2 Y B mid vdd pfet_03v3 w=0.5u l=0.55u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.55u
+.ends dly_nor_v2
+
+.subckt async_nor2 A B Y vdd vss
+x1 vdd A A_b vss async_inverter
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b async_nand2
+x4 vdd net1 Y vss async_inverter
+.ends async_nor2
+
+.subckt async_nor2_dq_v2 A B Y vdd vss
+x1 vdd A A_b vss async_inverter
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b nand2_4_2
+x4 vdd net1 Y vss sar_inv_6_3
+.ends async_nor2_dq_v2
+
+.subckt async_nor2_st_v2 A B Y vdd vss
+x1 vdd A A_b vss sar_inv_4_2
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b nand2_6_3
+x4 vdd net1 Y vss sar_inv_8_4_3f
+.ends async_nor2_st_v2
+
+.subckt bit_reg vdd vss bit_out comp_out en rst_n
+x_nand_set vdd vss comp_out set_n en async_nand2
+x_inv_set vdd set_n set vss async_inverter
+x_inv_rst vdd rst_n rst vss async_inverter
+x_nor_q rst bit_out_bar bit_out vdd vss async_nor2
+x_nor_qb set bit_out bit_out_bar vdd vss async_nor2
+.ends bit_reg
+
+.subckt dff_cell_mrst_v2 D clk vdd vss rst_n Q
+X_M_XM1 clk_n clk vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XM2 clk_n clk vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XM3 M clk_n D_int vdd pfet_03v3 w=1u l=0.28u
+X_M_XM4 D_int clk M vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM5 M_bar M vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM6 M_bar M vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM7 M M_bar vdd vdd pfet_03v3 w=0.42u l=2u
+X_M_XM8 M M_bar vss vss nfet_03v3 w=0.42u l=2.4u
+X_M_XM9 S clk M_bar vdd pfet_03v3 w=3u l=0.28u
+X_M_XM10 M_bar clk_n S vss nfet_03v3 w=1.5u l=0.28u
+X_M_XM11_f0 Q_bar S vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM11_f1 Q_bar S vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM12 Q_bar rst_n vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM13 Q_bar S nmid vss nfet_03v3 w=2u l=0.28u
+X_M_XM14 nmid rst_n vss vss nfet_03v3 w=2u l=0.28u
+X_M_XM15_f0 Q Q_bar vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XM15_f1 Q Q_bar vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XM15_f2 Q Q_bar vdd vdd pfet_03v3 w=2.665u l=0.28u
+X_M_XM16_f0 Q Q_bar vss vss nfet_03v3 w=2u l=0.28u
+X_M_XM16_f1 Q Q_bar vss vss nfet_03v3 w=2u l=0.28u
+X_M_XM17 S Q_bar vdd vdd pfet_03v3 w=0.42u l=2u
+X_M_XM18 S Q_bar vss vss nfet_03v3 w=0.42u l=2.4u
+X_M_XM19 D_int D vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM20 D_int D vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM_mrst M rst_n vdd vdd pfet_03v3 w=1u l=0.28u
+.ends dff_cell_mrst_v2
+
+.subckt dff_cell_set_mrst_v2 vdd vss Q D clk rst_n
+x_inv_d vdd D D_b vss async_inverter
+x_inv_q vdd net1 Q vss sar_inv_8_4_3f
+X_M_XM1 clk_n clk vdd vdd pfet_03v3 w=3u l=0.28u
+X_M_XM2 clk_n clk vss vss nfet_03v3 w=1.5u l=0.28u
+X_M_XM3 M clk_n D_int vdd pfet_03v3 w=1u l=0.28u
+X_M_XM4 D_int clk M vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM5 M_bar M vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM6 M_bar M vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM7 M M_bar vdd vdd pfet_03v3 w=0.42u l=2u
+X_M_XM8 M M_bar vss vss nfet_03v3 w=0.42u l=2.4u
+X_M_XM9 S clk M_bar vdd pfet_03v3 w=3u l=0.28u
+X_M_XM10 M_bar clk_n S vss nfet_03v3 w=1.5u l=0.28u
+X_M_XM11_f0 Q_bar S vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM11_f1 Q_bar S vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM12 Q_bar rst_n vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM13 Q_bar S nmid vss nfet_03v3 w=2u l=0.28u
+X_M_XM14 nmid rst_n vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM15_f0 net1 Q_bar vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM15_f1 net1 Q_bar vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XM16 net1 Q_bar vss vss nfet_03v3 w=2u l=0.28u
+X_M_XM17 S Q_bar vdd vdd pfet_03v3 w=0.42u l=2u
+X_M_XM18 S Q_bar vss vss nfet_03v3 w=0.42u l=2.4u
+X_M_XM19 D_int D_b vdd vdd pfet_03v3 w=1u l=0.28u
+X_M_XM20 D_int D_b vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XM_mrst M rst_n vdd vdd pfet_03v3 w=1u l=0.28u
+.ends dff_cell_set_mrst_v2
+
+.subckt shift_reg_8bit vdd vss Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 done serial_in clk rst_n
+x1 vdd vss Q0 serial_in clk rst_n dff_cell_set_mrst_v2
+x2 Q0 clk vdd vss rst_n Q1 dff_cell_mrst_v2
+x3 Q1 clk vdd vss rst_n Q2 dff_cell_mrst_v2
+x4 Q2 clk vdd vss rst_n Q3 dff_cell_mrst_v2
+x5 Q3 clk vdd vss rst_n Q4 dff_cell_mrst_v2
+x6 Q4 clk vdd vss rst_n Q5 dff_cell_mrst_v2
+x7 Q5 clk vdd vss rst_n Q6 dff_cell_mrst_v2
+x8 Q6 clk vdd vss rst_n Q7 dff_cell_mrst_v2
+x9 Q7 clk vdd vss rst_n done dff_cell_mrst_v2
+.ends shift_reg_8bit
+
+.subckt async_start_delay_v3 vdd vss in out
+x1 vdd in sd1 vss dly_inv_asym_odd
+x2 vdd sd1 sd2 vss dly_inv_asym_even
+x3 vdd sd2 sd3 vss dly_inv_asym_odd
+x4 vdd sd3 sd4 vss dly_inv_asym_even
+x5 vdd sd4 out vss dly_inv_asym_odd
+.ends async_start_delay_v3
+
+.subckt async_pulse_settle_v3 vdd vss in start out out_b
+x_sr_qb in out out_b vdd vss sar_nor2_2_1p2
+x_sr_q t_done start out_b out vdd vss sar_nor3_6_1p2
+x_rst_n in start out_b rst_cb vdd vss sar_nor3_rstn_v2
+x_rst_i vdd rst_cb rst_c vss sar_inv_8x
+x_n1 rst_c vss n1 vdd vss dly_nor_v2
+x_i1 vdd n1 i1 vss dly_inv_v2
+x_n2 rst_c i1 n2 vdd vss dly_nor_v2
+x_i2 vdd n2 i2 vss dly_inv_v2
+x_n3 rst_c i2 n3 vdd vss dly_nor_v2
+x_i3 vdd n3 i3 vss dly_inv_v2
+x_n4 rst_c i3 t_done vdd vss dly_nor_v2
+.ends async_pulse_settle_v3
+
+.subckt async_sar start comp_out_p comp_done vdd vss sample_en rst_latch done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0] dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0]
+x_srclk_b1 vdd comp_done cd_buf_b vss sar_inv_2_1p2
+x_srclk_b2 vdd cd_buf_b comp_done_buf vss sar_inv_16_8_6f
+x_sr8 vdd vss Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 sr_done vss comp_done_buf rst_n_int shift_reg_8bit
+x_inv_se1 vdd start start_inv vss sar_inv_2x
+x_inv_se2 vdd start_inv sample_en vss sar_inv_8x
+x_inv_rst_n_int vdd start rst_n_int vss sar_inv_2x
+x_dac_blk_nor sample_en start dac_blk_b vdd vss sar_nor2
+x_dac_blk_inv vdd dac_blk_b dac_blk vss sar_inv_4_2
+x_bit0 vdd vss dout0_int comp_out_p Q7 rst_n_int bit_reg
+x_nor_dq0 dout0_int Q7 dac_n0 vdd vss async_nor2_dq_v2
+x_dout0_buf1 vdd dout0_int dout0_buf_b vss sar_inv_4_2
+x_dout0_buf2 vdd dout0_buf_b dout[0] vss sar_inv_16_8_6f
+x_nor_st0 dac_n0 dac_blk dac_in[0] vdd vss async_nor2_st_v2
+x_bit1 vdd vss dout[1] comp_out_p Q6 rst_n_int bit_reg
+x_nor_dq1 dout[1] Q6 dac_n1 vdd vss async_nor2_dq_v2
+x_nor_st1 dac_n1 dac_blk dac_in[1] vdd vss async_nor2_st_v2
+x_bit2 vdd vss dout[2] comp_out_p Q5 rst_n_int bit_reg
+x_nor_dq2 dout[2] Q5 dac_n2 vdd vss async_nor2_dq_v2
+x_nor_st2 dac_n2 dac_blk dac_in[2] vdd vss async_nor2_st_v2
+x_bit3 vdd vss dout[3] comp_out_p Q4 rst_n_int bit_reg
+x_nor_dq3 dout[3] Q4 dac_n3 vdd vss async_nor2_dq_v2
+x_nor_st3 dac_n3 dac_blk dac_in[3] vdd vss async_nor2_st_v2
+x_bit4 vdd vss dout[4] comp_out_p Q3 rst_n_int bit_reg
+x_nor_dq4 dout[4] Q3 dac_n4 vdd vss async_nor2_dq_v2
+x_nor_st4 dac_n4 dac_blk dac_in[4] vdd vss async_nor2_st_v2
+x_bit5 vdd vss dout[5] comp_out_p Q2 rst_n_int bit_reg
+x_nor_dq5 dout[5] Q2 dac_n5 vdd vss async_nor2_dq_v2
+x_nor_st5 dac_n5 dac_blk dac_in[5] vdd vss async_nor2_st_v2
+x_bit6 vdd vss dout[6] comp_out_p Q1 rst_n_int bit_reg
+x_nor_dq6 dout[6] Q1 dac_n6 vdd vss async_nor2_dq_v2
+x_nor_st6 dac_n6 dac_blk dac_in[6] vdd vss async_nor2_st_v2
+x_bit7 vdd vss dout[7] comp_out_p Q0 rst_n_int bit_reg
+x_nor_dq7 dout[7] Q0 dac_n7 vdd vss async_nor2_dq_v2
+x_nor_st7 dac_n7 dac_blk dac_in[7] vdd vss async_nor2_st_v2
+x_psettle vdd vss comp_done start gate_settle gate_settle_b async_pulse_settle_v3
+x_start_del vdd vss start start_n async_start_delay_v3
+x_done_nor_qb sr_done done_lat done_lat_b vdd vss sar_nor2_2_1p2
+x_done_nor_q start done_lat_b done_lat vdd vss sar_nor2_4_1p2
+x_done_buf1 vdd done_lat done_buf_b vss sar_inv_2_1p2
+x_done_buf2 vdd done_buf_b done vss sar_inv_4_2
+x_nand_ctrl vdd vss start_n gate_ctrl done_lat_b nand2_2_1p2
+x_nor_rstl gate_settle gate_ctrl rst_pre vdd vss sar_nor2_8_2
+x_rstl_inv1 vdd rst_pre rst_pre_b vss sar_inv_8_4_3f
+x_rstl_inv2 vdd rst_pre_b rst_latch vss sar_inv_16_8_6f
+.ends async_sar

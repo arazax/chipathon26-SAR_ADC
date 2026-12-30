@@ -1,0 +1,9 @@
+* sar_nor3_rstn_v2 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt sar_nor3_rstn_v2 A B C Y vdd vss
+X_M_XMp1 p1 A vdd vdd pfet_03v3 w=1.5u l=0.28u
+X_M_XMp2 p2 B p1 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMp3 Y C p2 vdd pfet_03v3 w=3u l=0.28u
+X_M_XMn1 Y A vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn2 Y B vss vss nfet_03v3 w=0.5u l=0.28u
+X_M_XMn3 Y C vss vss nfet_03v3 w=0.5u l=0.28u
+.ends sar_nor3_rstn_v2

@@ -1,0 +1,6 @@
+* dly_inv_asym_even generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt dly_inv_asym_even vdd input out vss
+X_M_XMp_f0 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMp_f1 out input vdd vdd pfet_03v3 w=2u l=0.28u
+X_M_XMn out input vss vss nfet_03v3 w=0.42u l=1.1u
+.ends dly_inv_asym_even

@@ -5,253 +5,304 @@ V {}
 S {}
 F {}
 E {}
-C {ipin.sym} -1400 -220 0 0 {name=p_st lab=start}
-C {ipin.sym} -1400 -180 0 0 {name=p_cop lab=comp_out_p}
-C {ipin.sym} -1400 -140 0 0 {name=p_cd lab=comp_done}
-C {iopin.sym} -1400 -100 0 0 {name=p_vdd lab=vdd}
-C {iopin.sym} -1400 -60 0 0 {name=p_vss lab=vss}
-C {opin.sym} 1550 -300 0 0 {name=p_se lab=sample_en}
-C {opin.sym} 1550 -260 0 0 {name=p_rstl lab=rst_latch}
-C {opin.sym} 1550 -220 0 0 {name=p_dn lab=done}
-C {opin.sym} 1550 -180 0 0 {name=p_do7 lab=dout[7]}
-C {opin.sym} 1550 -160 0 0 {name=p_do6 lab=dout[6]}
-C {opin.sym} 1550 -140 0 0 {name=p_do5 lab=dout[5]}
-C {opin.sym} 1550 -120 0 0 {name=p_do4 lab=dout[4]}
-C {opin.sym} 1550 -100 0 0 {name=p_do3 lab=dout[3]}
-C {opin.sym} 1550 -80 0 0 {name=p_do2 lab=dout[2]}
-C {opin.sym} 1550 -60 0 0 {name=p_do1 lab=dout[1]}
-C {opin.sym} 1550 -40 0 0 {name=p_do0 lab=dout[0]}
-C {opin.sym} 1550 20 0 0 {name=p_daci7 lab=dac_in[7]}
-C {opin.sym} 1550 40 0 0 {name=p_daci6 lab=dac_in[6]}
-C {opin.sym} 1550 60 0 0 {name=p_daci5 lab=dac_in[5]}
-C {opin.sym} 1550 80 0 0 {name=p_daci4 lab=dac_in[4]}
-C {opin.sym} 1550 100 0 0 {name=p_daci3 lab=dac_in[3]}
-C {opin.sym} 1550 120 0 0 {name=p_daci2 lab=dac_in[2]}
-C {opin.sym} 1550 140 0 0 {name=p_daci1 lab=dac_in[1]}
-C {opin.sym} 1550 160 0 0 {name=p_daci0 lab=dac_in[0]}
-C {sar_adc/blocks/async_sar/async_inverter.sym} -850 -170 0 0 {name=x_inv_srclk}
-C {lab_wire.sym} -1000 -190 0 0 {name=l_isrc_in lab=comp_done}
-C {lab_wire.sym} -700 -190 2 0 {name=l_isrc_vdd lab=vdd}
-C {lab_wire.sym} -700 -170 2 0 {name=l_isrc_out lab=comp_done_b}
-C {lab_wire.sym} -700 -150 2 0 {name=l_isrc_vss lab=vss}
-C {sar_adc/blocks/async_sar/shift_reg_8bit.sym} -850 0 0 0 {name=x_sr8}
-C {lab_wire.sym} -1000 -100 0 0 {name=l_sr_si lab=vss}
-C {lab_wire.sym} -1000 -80 0 0 {name=l_sr_clk lab=comp_done_b}
-C {lab_wire.sym} -1000 -60 0 0 {name=l_sr_rst lab=rst_n_int}
-C {lab_wire.sym} -700 -100 2 0 {name=l_sr_vdd lab=vdd}
-C {lab_wire.sym} -700 -80 2 0 {name=l_sr_vss lab=vss}
-C {lab_wire.sym} -700 -60 2 0 {name=l_sr_q0 lab=Q0}
-C {lab_wire.sym} -700 -40 2 0 {name=l_sr_q1 lab=Q1}
-C {lab_wire.sym} -700 -20 2 0 {name=l_sr_q2 lab=Q2}
-C {lab_wire.sym} -700 0 2 0 {name=l_sr_q3 lab=Q3}
-C {lab_wire.sym} -700 20 2 0 {name=l_sr_q4 lab=Q4}
-C {lab_wire.sym} -700 40 2 0 {name=l_sr_q5 lab=Q5}
-C {lab_wire.sym} -700 60 2 0 {name=l_sr_q6 lab=Q6}
-C {lab_wire.sym} -700 80 2 0 {name=l_sr_q7 lab=Q7}
-C {lab_wire.sym} -700 100 2 0 {name=l_sr_done lab=sr_done}
-C {sar_adc/blocks/async_sar/async_inverter.sym} -850 190 0 0 {name=x_inv_se1}
-C {lab_wire.sym} -1000 170 0 0 {name=l_se1_in lab=start}
-C {lab_wire.sym} -700 170 2 0 {name=l_se1_vdd lab=vdd}
-C {lab_wire.sym} -700 190 2 0 {name=l_se1_out lab=start_inv}
-C {lab_wire.sym} -700 210 2 0 {name=l_se1_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_inverter.sym} -850 280 0 0 {name=x_inv_se2}
-C {lab_wire.sym} -1000 260 0 0 {name=l_se2_in lab=start_inv}
-C {lab_wire.sym} -700 260 2 0 {name=l_se2_vdd lab=vdd}
-C {lab_wire.sym} -700 280 2 0 {name=l_se2_out lab=sample_en}
-C {lab_wire.sym} -700 300 2 0 {name=l_se2_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_inverter.sym} -850 370 0 0 {name=x_inv_rst_n_int}
-C {lab_wire.sym} -1000 350 0 0 {name=l_ir_in lab=start}
-C {lab_wire.sym} -700 350 2 0 {name=l_ir_vdd lab=vdd}
-C {lab_wire.sym} -700 370 2 0 {name=l_ir_out lab=rst_n_int}
-C {lab_wire.sym} -700 390 2 0 {name=l_ir_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 630 0 0 {name=x_bit0}
-C {lab_wire.sym} -150 600 0 0 {name=l_br0_co lab=comp_out_p}
-C {lab_wire.sym} -150 620 0 0 {name=l_br0_en lab=Q7}
-C {lab_wire.sym} -150 660 0 0 {name=l_br0_rst lab=rst_n_int}
-C {lab_wire.sym} 150 600 2 0 {name=l_br0_vdd lab=vdd}
-C {lab_wire.sym} 150 620 2 0 {name=l_br0_vss lab=vss}
-C {lab_wire.sym} 150 640 2 0 {name=l_br0_bo lab=dout[0]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 630 0 0 {name=x_nor_dq0}
-C {lab_wire.sym} 350 610 0 0 {name=l_ndq0_a lab=dout[0]}
-C {lab_wire.sym} 350 650 0 0 {name=l_ndq0_b lab=Q7}
-C {lab_wire.sym} 650 610 2 0 {name=l_ndq0_vdd lab=vdd}
-C {lab_wire.sym} 650 630 2 0 {name=l_ndq0_out lab=dac_n0}
-C {lab_wire.sym} 650 650 2 0 {name=l_ndq0_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 630 0 0 {name=x_nor_st0}
-C {lab_wire.sym} 800 610 0 0 {name=l_nst0_a lab=dac_n0}
-C {lab_wire.sym} 800 650 0 0 {name=l_nst0_b lab=start}
-C {lab_wire.sym} 1100 610 2 0 {name=l_nst0_vdd lab=vdd}
-C {lab_wire.sym} 1100 630 2 0 {name=l_nst0_out lab=dac_in[0]}
-C {lab_wire.sym} 1100 650 2 0 {name=l_nst0_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 450 0 0 {name=x_bit1}
-C {lab_wire.sym} -150 420 0 0 {name=l_br1_co lab=comp_out_p}
-C {lab_wire.sym} -150 440 0 0 {name=l_br1_en lab=Q6}
-C {lab_wire.sym} -150 480 0 0 {name=l_br1_rst lab=rst_n_int}
-C {lab_wire.sym} 150 420 2 0 {name=l_br1_vdd lab=vdd}
-C {lab_wire.sym} 150 440 2 0 {name=l_br1_vss lab=vss}
-C {lab_wire.sym} 150 460 2 0 {name=l_br1_bo lab=dout[1]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 450 0 0 {name=x_nor_dq1}
-C {lab_wire.sym} 350 430 0 0 {name=l_ndq1_a lab=dout[1]}
-C {lab_wire.sym} 350 470 0 0 {name=l_ndq1_b lab=Q6}
-C {lab_wire.sym} 650 430 2 0 {name=l_ndq1_vdd lab=vdd}
-C {lab_wire.sym} 650 450 2 0 {name=l_ndq1_out lab=dac_n1}
-C {lab_wire.sym} 650 470 2 0 {name=l_ndq1_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 450 0 0 {name=x_nor_st1}
-C {lab_wire.sym} 800 430 0 0 {name=l_nst1_a lab=dac_n1}
-C {lab_wire.sym} 800 470 0 0 {name=l_nst1_b lab=start}
-C {lab_wire.sym} 1100 430 2 0 {name=l_nst1_vdd lab=vdd}
-C {lab_wire.sym} 1100 450 2 0 {name=l_nst1_out lab=dac_in[1]}
-C {lab_wire.sym} 1100 470 2 0 {name=l_nst1_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 270 0 0 {name=x_bit2}
-C {lab_wire.sym} -150 240 0 0 {name=l_br2_co lab=comp_out_p}
-C {lab_wire.sym} -150 260 0 0 {name=l_br2_en lab=Q5}
-C {lab_wire.sym} -150 300 0 0 {name=l_br2_rst lab=rst_n_int}
-C {lab_wire.sym} 150 240 2 0 {name=l_br2_vdd lab=vdd}
-C {lab_wire.sym} 150 260 2 0 {name=l_br2_vss lab=vss}
-C {lab_wire.sym} 150 280 2 0 {name=l_br2_bo lab=dout[2]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 270 0 0 {name=x_nor_dq2}
-C {lab_wire.sym} 350 250 0 0 {name=l_ndq2_a lab=dout[2]}
-C {lab_wire.sym} 350 290 0 0 {name=l_ndq2_b lab=Q5}
-C {lab_wire.sym} 650 250 2 0 {name=l_ndq2_vdd lab=vdd}
-C {lab_wire.sym} 650 270 2 0 {name=l_ndq2_out lab=dac_n2}
-C {lab_wire.sym} 650 290 2 0 {name=l_ndq2_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 270 0 0 {name=x_nor_st2}
-C {lab_wire.sym} 800 250 0 0 {name=l_nst2_a lab=dac_n2}
-C {lab_wire.sym} 800 290 0 0 {name=l_nst2_b lab=start}
-C {lab_wire.sym} 1100 250 2 0 {name=l_nst2_vdd lab=vdd}
-C {lab_wire.sym} 1100 270 2 0 {name=l_nst2_out lab=dac_in[2]}
-C {lab_wire.sym} 1100 290 2 0 {name=l_nst2_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 90 0 0 {name=x_bit3}
-C {lab_wire.sym} -150 60 0 0 {name=l_br3_co lab=comp_out_p}
-C {lab_wire.sym} -150 80 0 0 {name=l_br3_en lab=Q4}
-C {lab_wire.sym} -150 120 0 0 {name=l_br3_rst lab=rst_n_int}
-C {lab_wire.sym} 150 60 2 0 {name=l_br3_vdd lab=vdd}
-C {lab_wire.sym} 150 80 2 0 {name=l_br3_vss lab=vss}
-C {lab_wire.sym} 150 100 2 0 {name=l_br3_bo lab=dout[3]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 90 0 0 {name=x_nor_dq3}
-C {lab_wire.sym} 350 70 0 0 {name=l_ndq3_a lab=dout[3]}
-C {lab_wire.sym} 350 110 0 0 {name=l_ndq3_b lab=Q4}
-C {lab_wire.sym} 650 70 2 0 {name=l_ndq3_vdd lab=vdd}
-C {lab_wire.sym} 650 90 2 0 {name=l_ndq3_out lab=dac_n3}
-C {lab_wire.sym} 650 110 2 0 {name=l_ndq3_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 90 0 0 {name=x_nor_st3}
-C {lab_wire.sym} 800 70 0 0 {name=l_nst3_a lab=dac_n3}
-C {lab_wire.sym} 800 110 0 0 {name=l_nst3_b lab=start}
-C {lab_wire.sym} 1100 70 2 0 {name=l_nst3_vdd lab=vdd}
-C {lab_wire.sym} 1100 90 2 0 {name=l_nst3_out lab=dac_in[3]}
-C {lab_wire.sym} 1100 110 2 0 {name=l_nst3_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 -90 0 0 {name=x_bit4}
-C {lab_wire.sym} -150 -120 0 0 {name=l_br4_co lab=comp_out_p}
-C {lab_wire.sym} -150 -100 0 0 {name=l_br4_en lab=Q3}
-C {lab_wire.sym} -150 -60 0 0 {name=l_br4_rst lab=rst_n_int}
-C {lab_wire.sym} 150 -120 2 0 {name=l_br4_vdd lab=vdd}
-C {lab_wire.sym} 150 -100 2 0 {name=l_br4_vss lab=vss}
-C {lab_wire.sym} 150 -80 2 0 {name=l_br4_bo lab=dout[4]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 -90 0 0 {name=x_nor_dq4}
-C {lab_wire.sym} 350 -110 0 0 {name=l_ndq4_a lab=dout[4]}
-C {lab_wire.sym} 350 -70 0 0 {name=l_ndq4_b lab=Q3}
-C {lab_wire.sym} 650 -110 2 0 {name=l_ndq4_vdd lab=vdd}
-C {lab_wire.sym} 650 -90 2 0 {name=l_ndq4_out lab=dac_n4}
-C {lab_wire.sym} 650 -70 2 0 {name=l_ndq4_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 -90 0 0 {name=x_nor_st4}
-C {lab_wire.sym} 800 -110 0 0 {name=l_nst4_a lab=dac_n4}
-C {lab_wire.sym} 800 -70 0 0 {name=l_nst4_b lab=start}
-C {lab_wire.sym} 1100 -110 2 0 {name=l_nst4_vdd lab=vdd}
-C {lab_wire.sym} 1100 -90 2 0 {name=l_nst4_out lab=dac_in[4]}
-C {lab_wire.sym} 1100 -70 2 0 {name=l_nst4_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 -270 0 0 {name=x_bit5}
-C {lab_wire.sym} -150 -300 0 0 {name=l_br5_co lab=comp_out_p}
-C {lab_wire.sym} -150 -280 0 0 {name=l_br5_en lab=Q2}
-C {lab_wire.sym} -150 -240 0 0 {name=l_br5_rst lab=rst_n_int}
-C {lab_wire.sym} 150 -300 2 0 {name=l_br5_vdd lab=vdd}
-C {lab_wire.sym} 150 -280 2 0 {name=l_br5_vss lab=vss}
-C {lab_wire.sym} 150 -260 2 0 {name=l_br5_bo lab=dout[5]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 -270 0 0 {name=x_nor_dq5}
-C {lab_wire.sym} 350 -290 0 0 {name=l_ndq5_a lab=dout[5]}
-C {lab_wire.sym} 350 -250 0 0 {name=l_ndq5_b lab=Q2}
-C {lab_wire.sym} 650 -290 2 0 {name=l_ndq5_vdd lab=vdd}
-C {lab_wire.sym} 650 -270 2 0 {name=l_ndq5_out lab=dac_n5}
-C {lab_wire.sym} 650 -250 2 0 {name=l_ndq5_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 -270 0 0 {name=x_nor_st5}
-C {lab_wire.sym} 800 -290 0 0 {name=l_nst5_a lab=dac_n5}
-C {lab_wire.sym} 800 -250 0 0 {name=l_nst5_b lab=start}
-C {lab_wire.sym} 1100 -290 2 0 {name=l_nst5_vdd lab=vdd}
-C {lab_wire.sym} 1100 -270 2 0 {name=l_nst5_out lab=dac_in[5]}
-C {lab_wire.sym} 1100 -250 2 0 {name=l_nst5_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 -450 0 0 {name=x_bit6}
-C {lab_wire.sym} -150 -480 0 0 {name=l_br6_co lab=comp_out_p}
-C {lab_wire.sym} -150 -460 0 0 {name=l_br6_en lab=Q1}
-C {lab_wire.sym} -150 -420 0 0 {name=l_br6_rst lab=rst_n_int}
-C {lab_wire.sym} 150 -480 2 0 {name=l_br6_vdd lab=vdd}
-C {lab_wire.sym} 150 -460 2 0 {name=l_br6_vss lab=vss}
-C {lab_wire.sym} 150 -440 2 0 {name=l_br6_bo lab=dout[6]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 -450 0 0 {name=x_nor_dq6}
-C {lab_wire.sym} 350 -470 0 0 {name=l_ndq6_a lab=dout[6]}
-C {lab_wire.sym} 350 -430 0 0 {name=l_ndq6_b lab=Q1}
-C {lab_wire.sym} 650 -470 2 0 {name=l_ndq6_vdd lab=vdd}
-C {lab_wire.sym} 650 -450 2 0 {name=l_ndq6_out lab=dac_n6}
-C {lab_wire.sym} 650 -430 2 0 {name=l_ndq6_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 -450 0 0 {name=x_nor_st6}
-C {lab_wire.sym} 800 -470 0 0 {name=l_nst6_a lab=dac_n6}
-C {lab_wire.sym} 800 -430 0 0 {name=l_nst6_b lab=start}
-C {lab_wire.sym} 1100 -470 2 0 {name=l_nst6_vdd lab=vdd}
-C {lab_wire.sym} 1100 -450 2 0 {name=l_nst6_out lab=dac_in[6]}
-C {lab_wire.sym} 1100 -430 2 0 {name=l_nst6_vss lab=vss}
-C {sar_adc/blocks/async_sar/bit_reg.sym} 0 -630 0 0 {name=x_bit7}
-C {lab_wire.sym} -150 -660 0 0 {name=l_br7_co lab=comp_out_p}
-C {lab_wire.sym} -150 -640 0 0 {name=l_br7_en lab=Q0}
-C {lab_wire.sym} -150 -600 0 0 {name=l_br7_rst lab=rst_n_int}
-C {lab_wire.sym} 150 -660 2 0 {name=l_br7_vdd lab=vdd}
-C {lab_wire.sym} 150 -640 2 0 {name=l_br7_vss lab=vss}
-C {lab_wire.sym} 150 -620 2 0 {name=l_br7_bo lab=dout[7]}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 500 -630 0 0 {name=x_nor_dq7}
-C {lab_wire.sym} 350 -650 0 0 {name=l_ndq7_a lab=dout[7]}
-C {lab_wire.sym} 350 -610 0 0 {name=l_ndq7_b lab=Q0}
-C {lab_wire.sym} 650 -650 2 0 {name=l_ndq7_vdd lab=vdd}
-C {lab_wire.sym} 650 -630 2 0 {name=l_ndq7_out lab=dac_n7}
-C {lab_wire.sym} 650 -610 2 0 {name=l_ndq7_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 950 -630 0 0 {name=x_nor_st7}
-C {lab_wire.sym} 800 -650 0 0 {name=l_nst7_a lab=dac_n7}
-C {lab_wire.sym} 800 -610 0 0 {name=l_nst7_b lab=start}
-C {lab_wire.sym} 1100 -650 2 0 {name=l_nst7_vdd lab=vdd}
-C {lab_wire.sym} 1100 -630 2 0 {name=l_nst7_out lab=dac_in[7]}
-C {lab_wire.sym} 1100 -610 2 0 {name=l_nst7_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_pulse_settle.sym} -450 700 0 0 {name=x_psettle}
-C {lab_wire.sym} -600 680 0 0 {name=l_ps_in lab=comp_done}
-C {lab_wire.sym} -300 680 2 0 {name=l_ps_vd lab=vdd}
-C {lab_wire.sym} -300 700 2 0 {name=l_ps_vs lab=vss}
-C {lab_wire.sym} -300 720 2 0 {name=l_ps_out lab=gate_settle}
-C {sar_adc/blocks/async_sar/async_start_delay.sym} -840 850 0 0 {name=x_start_del}
-C {lab_wire.sym} -990 830 0 0 {name=l_ist_in lab=start}
-C {lab_wire.sym} -690 830 2 0 {name=l_ist_vdd lab=vdd}
-C {lab_wire.sym} -690 850 2 0 {name=l_ist_vss lab=vss}
-C {lab_wire.sym} -690 870 2 0 {name=l_ist_out lab=start_n}
-C {sar_adc/blocks/async_sar/async_inverter.sym} -850 570 0 0 {name=x_inv_dn}
-C {lab_wire.sym} -1000 550 0 0 {name=l_idn_in lab=done}
-C {lab_wire.sym} -700 550 2 0 {name=l_idn_vdd lab=vdd}
-C {lab_wire.sym} -700 570 2 0 {name=l_idn_out lab=done_n}
-C {lab_wire.sym} -700 590 2 0 {name=l_idn_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nand2.sym} -150 1060 0 0 {name=x_nand_ctrl}
-C {lab_wire.sym} -300 1040 0 0 {name=l_nc_a lab=start_n}
-C {lab_wire.sym} -300 1060 0 0 {name=l_nc_b lab=done_n}
-C {lab_wire.sym} 0 1040 2 0 {name=l_nctrl_vdd lab=vdd}
-C {lab_wire.sym} 0 1060 2 0 {name=l_nctrl_vss lab=vss}
-C {lab_wire.sym} 0 1080 2 0 {name=l_nc_out lab=gate_ctrl}
-C {sar_adc/blocks/async_sar/async_nor2.sym} 360 1030 0 0 {name=x_nor_rstl}
-C {lab_wire.sym} 210 1010 0 0 {name=l_nr_a lab=gate_settle}
-C {lab_wire.sym} 210 1050 0 0 {name=l_nr_b lab=gate_ctrl}
-C {lab_wire.sym} 510 1010 2 0 {name=l_nr_vdd lab=vdd}
-C {lab_wire.sym} 510 1030 2 0 {name=l_nr_out lab=rst_latch}
-C {lab_wire.sym} 510 1050 2 0 {name=l_nr_vss lab=vss}
-C {sar_adc/blocks/async_sar/async_nand2.sym} 810 1030 0 0 {name=x_nand_done}
-C {lab_wire.sym} 660 1010 0 0 {name=l_nd_a lab=Q7}
-C {lab_wire.sym} 660 1030 0 0 {name=l_nd_b lab=comp_done}
-C {lab_wire.sym} 960 1010 2 0 {name=l_nd_vdd lab=vdd}
-C {lab_wire.sym} 960 1030 2 0 {name=l_nd_vss lab=vss}
-C {lab_wire.sym} 960 1050 2 0 {name=l_nd_out lab=done_nand}
-C {sar_adc/blocks/async_sar/async_inverter.sym} 1260 1030 0 0 {name=x_inv_done}
-C {lab_wire.sym} 1110 1010 0 0 {name=l_id_in lab=done_nand}
-C {lab_wire.sym} 1410 1010 2 0 {name=l_id_vdd lab=vdd}
-C {lab_wire.sym} 1410 1030 2 0 {name=l_id_out lab=done}
-C {lab_wire.sym} 1410 1050 2 0 {name=l_id_vss lab=vss}
-C {title.sym} 100 1200 0 0 {name=l_title author="Berkah Saluyu"}
+L 4 0 -30 600 -30 {}
+T {async_sar} 0 0 0 0 0.6 0.6 {}
+T {GF180MCU D   /   24 ports   /   44 instances} 0 60 0 0 0.32 0.32 {layer=7}
+C {ipin.sym} 160 160 0 0 {name=p0 lab=start}
+C {ipin.sym} 160 200 0 0 {name=p1 lab=comp_out_p}
+C {ipin.sym} 160 240 0 0 {name=p2 lab=comp_done}
+C {iopin.sym} 160 280 0 0 {name=p3 lab=vdd}
+C {iopin.sym} 160 320 0 0 {name=p4 lab=vss}
+C {opin.sym} 160 360 0 0 {name=p5 lab=sample_en}
+C {opin.sym} 160 400 0 0 {name=p6 lab=rst_latch}
+C {opin.sym} 160 440 0 0 {name=p7 lab=done}
+C {opin.sym} 160 480 0 0 {name=p8 lab=dout[7]}
+C {opin.sym} 160 520 0 0 {name=p9 lab=dout[6]}
+C {opin.sym} 480 160 0 0 {name=p10 lab=dout[5]}
+C {opin.sym} 480 200 0 0 {name=p11 lab=dout[4]}
+C {opin.sym} 480 240 0 0 {name=p12 lab=dout[3]}
+C {opin.sym} 480 280 0 0 {name=p13 lab=dout[2]}
+C {opin.sym} 480 320 0 0 {name=p14 lab=dout[1]}
+C {opin.sym} 480 360 0 0 {name=p15 lab=dout[0]}
+C {opin.sym} 480 400 0 0 {name=p16 lab=dac_in[7]}
+C {opin.sym} 480 440 0 0 {name=p17 lab=dac_in[6]}
+C {opin.sym} 480 480 0 0 {name=p18 lab=dac_in[5]}
+C {opin.sym} 480 520 0 0 {name=p19 lab=dac_in[4]}
+C {opin.sym} 800 160 0 0 {name=p20 lab=dac_in[3]}
+C {opin.sym} 800 200 0 0 {name=p21 lab=dac_in[2]}
+C {opin.sym} 800 240 0 0 {name=p22 lab=dac_in[1]}
+C {opin.sym} 800 280 0 0 {name=p23 lab=dac_in[0]}
+T {Clock, reset, timing and output drivers} 0 620 0 0 0.4 0.4 {layer=7}
+L 4 0 660 3200 660 {}
+C {sar_adc/blocks/async_sar/sar_inv_2_1p2.sym} 320 1000 0 0 {name=x_srclk_b1}
+C {lab_wire.sym} 480 960 2 0 {name=l1 lab=vdd}
+C {lab_wire.sym} 160 1000 0 0 {name=l2 lab=comp_done}
+C {lab_wire.sym} 480 1000 2 0 {name=l3 lab=cd_buf_b}
+C {lab_wire.sym} 480 1040 2 0 {name=l4 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_16_8_6f.sym} 960 1000 0 0 {name=x_srclk_b2}
+C {lab_wire.sym} 1120 960 2 0 {name=l5 lab=vdd}
+C {lab_wire.sym} 800 1000 0 0 {name=l6 lab=cd_buf_b}
+C {lab_wire.sym} 1120 1000 2 0 {name=l7 lab=comp_done_buf}
+C {lab_wire.sym} 1120 1040 2 0 {name=l8 lab=vss}
+C {sar_adc/blocks/async_sar/shift_reg_8bit.sym} 1600 1000 0 0 {name=x_sr8}
+C {lab_wire.sym} 1760 800 2 0 {name=l9 lab=vdd}
+C {lab_wire.sym} 1760 840 2 0 {name=l10 lab=vss}
+C {lab_wire.sym} 1760 880 2 0 {name=l11 lab=Q0}
+C {lab_wire.sym} 1760 920 2 0 {name=l12 lab=Q1}
+C {lab_wire.sym} 1760 960 2 0 {name=l13 lab=Q2}
+C {lab_wire.sym} 1760 1000 2 0 {name=l14 lab=Q3}
+C {lab_wire.sym} 1760 1040 2 0 {name=l15 lab=Q4}
+C {lab_wire.sym} 1760 1080 2 0 {name=l16 lab=Q5}
+C {lab_wire.sym} 1760 1120 2 0 {name=l17 lab=Q6}
+C {lab_wire.sym} 1760 1160 2 0 {name=l18 lab=Q7}
+C {lab_wire.sym} 1760 1200 2 0 {name=l19 lab=sr_done}
+C {lab_wire.sym} 1440 960 0 0 {name=l20 lab=vss}
+C {lab_wire.sym} 1440 1000 0 0 {name=l21 lab=comp_done_buf}
+C {lab_wire.sym} 1440 1040 0 0 {name=l22 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/sar_inv_2x.sym} 2240 1000 0 0 {name=x_inv_se1}
+C {lab_wire.sym} 2400 960 2 0 {name=l23 lab=vdd}
+C {lab_wire.sym} 2080 1000 0 0 {name=l24 lab=start}
+C {lab_wire.sym} 2400 1000 2 0 {name=l25 lab=start_inv}
+C {lab_wire.sym} 2400 1040 2 0 {name=l26 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_8x.sym} 2880 1000 0 0 {name=x_inv_se2}
+C {lab_wire.sym} 3040 960 2 0 {name=l27 lab=vdd}
+C {lab_wire.sym} 2720 1000 0 0 {name=l28 lab=start_inv}
+C {lab_wire.sym} 3040 1000 2 0 {name=l29 lab=sample_en}
+C {lab_wire.sym} 3040 1040 2 0 {name=l30 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_2x.sym} 320 1440 0 0 {name=x_inv_rst_n_int}
+C {lab_wire.sym} 480 1400 2 0 {name=l31 lab=vdd}
+C {lab_wire.sym} 160 1440 0 0 {name=l32 lab=start}
+C {lab_wire.sym} 480 1440 2 0 {name=l33 lab=rst_n_int}
+C {lab_wire.sym} 480 1480 2 0 {name=l34 lab=vss}
+C {sar_adc/blocks/async_sar/sar_nor2.sym} 960 1440 0 0 {name=x_dac_blk_nor}
+C {lab_wire.sym} 800 1420 0 0 {name=l35 lab=sample_en}
+C {lab_wire.sym} 800 1460 0 0 {name=l36 lab=start}
+C {lab_wire.sym} 1120 1400 2 0 {name=l37 lab=dac_blk_b}
+C {lab_wire.sym} 1120 1440 2 0 {name=l38 lab=vdd}
+C {lab_wire.sym} 1120 1480 2 0 {name=l39 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_4_2.sym} 1600 1440 0 0 {name=x_dac_blk_inv}
+C {lab_wire.sym} 1760 1400 2 0 {name=l40 lab=vdd}
+C {lab_wire.sym} 1440 1440 0 0 {name=l41 lab=dac_blk_b}
+C {lab_wire.sym} 1760 1440 2 0 {name=l42 lab=dac_blk}
+C {lab_wire.sym} 1760 1480 2 0 {name=l43 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_4_2.sym} 2240 1440 0 0 {name=x_dout0_buf1}
+C {lab_wire.sym} 2400 1400 2 0 {name=l44 lab=vdd}
+C {lab_wire.sym} 2080 1440 0 0 {name=l45 lab=dout0_int}
+C {lab_wire.sym} 2400 1440 2 0 {name=l46 lab=dout0_buf_b}
+C {lab_wire.sym} 2400 1480 2 0 {name=l47 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_16_8_6f.sym} 2880 1440 0 0 {name=x_dout0_buf2}
+C {lab_wire.sym} 3040 1400 2 0 {name=l48 lab=vdd}
+C {lab_wire.sym} 2720 1440 0 0 {name=l49 lab=dout0_buf_b}
+C {lab_wire.sym} 3040 1440 2 0 {name=l50 lab=dout[0]}
+C {lab_wire.sym} 3040 1480 2 0 {name=l51 lab=vss}
+C {sar_adc/blocks/async_sar/async_pulse_settle.sym} 320 1740 0 0 {name=x_psettle}
+C {lab_wire.sym} 480 1680 2 0 {name=l52 lab=vdd}
+C {lab_wire.sym} 480 1720 2 0 {name=l53 lab=vss}
+C {lab_wire.sym} 160 1720 0 0 {name=l54 lab=comp_done}
+C {lab_wire.sym} 160 1760 0 0 {name=l55 lab=start}
+C {lab_wire.sym} 480 1760 2 0 {name=l56 lab=gate_settle}
+C {lab_wire.sym} 480 1800 2 0 {name=l57 lab=gate_settle_b}
+C {sar_adc/blocks/async_sar/async_start_delay.sym} 960 1740 0 0 {name=x_start_del}
+C {lab_wire.sym} 1120 1700 2 0 {name=l58 lab=vdd}
+C {lab_wire.sym} 1120 1740 2 0 {name=l59 lab=vss}
+C {lab_wire.sym} 800 1740 0 0 {name=l60 lab=start}
+C {lab_wire.sym} 1120 1780 2 0 {name=l61 lab=start_n}
+C {sar_adc/blocks/async_sar/sar_nor2_2_1p2.sym} 1600 1740 0 0 {name=x_done_nor_qb}
+C {lab_wire.sym} 1440 1720 0 0 {name=l62 lab=sr_done}
+C {lab_wire.sym} 1440 1760 0 0 {name=l63 lab=done_lat}
+C {lab_wire.sym} 1760 1700 2 0 {name=l64 lab=done_lat_b}
+C {lab_wire.sym} 1760 1740 2 0 {name=l65 lab=vdd}
+C {lab_wire.sym} 1760 1780 2 0 {name=l66 lab=vss}
+C {sar_adc/blocks/async_sar/sar_nor2_4_1p2.sym} 2240 1740 0 0 {name=x_done_nor_q}
+C {lab_wire.sym} 2080 1720 0 0 {name=l67 lab=start}
+C {lab_wire.sym} 2080 1760 0 0 {name=l68 lab=done_lat_b}
+C {lab_wire.sym} 2400 1700 2 0 {name=l69 lab=done_lat}
+C {lab_wire.sym} 2400 1740 2 0 {name=l70 lab=vdd}
+C {lab_wire.sym} 2400 1780 2 0 {name=l71 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_2_1p2.sym} 2880 1740 0 0 {name=x_done_buf1}
+C {lab_wire.sym} 3040 1700 2 0 {name=l72 lab=vdd}
+C {lab_wire.sym} 2720 1740 0 0 {name=l73 lab=done_lat}
+C {lab_wire.sym} 3040 1740 2 0 {name=l74 lab=done_buf_b}
+C {lab_wire.sym} 3040 1780 2 0 {name=l75 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_4_2.sym} 320 2040 0 0 {name=x_done_buf2}
+C {lab_wire.sym} 480 2000 2 0 {name=l76 lab=vdd}
+C {lab_wire.sym} 160 2040 0 0 {name=l77 lab=done_buf_b}
+C {lab_wire.sym} 480 2040 2 0 {name=l78 lab=done}
+C {lab_wire.sym} 480 2080 2 0 {name=l79 lab=vss}
+C {sar_adc/blocks/async_sar/nand2_2_1p2.sym} 960 2040 0 0 {name=x_nand_ctrl}
+C {lab_wire.sym} 1120 2000 2 0 {name=l80 lab=vdd}
+C {lab_wire.sym} 1120 2040 2 0 {name=l81 lab=vss}
+C {lab_wire.sym} 800 2020 0 0 {name=l82 lab=start_n}
+C {lab_wire.sym} 1120 2080 2 0 {name=l83 lab=gate_ctrl}
+C {lab_wire.sym} 800 2060 0 0 {name=l84 lab=done_lat_b}
+C {sar_adc/blocks/async_sar/sar_nor2_8_2.sym} 1600 2040 0 0 {name=x_nor_rstl}
+C {lab_wire.sym} 1440 2020 0 0 {name=l85 lab=gate_settle}
+C {lab_wire.sym} 1440 2060 0 0 {name=l86 lab=gate_ctrl}
+C {lab_wire.sym} 1760 2000 2 0 {name=l87 lab=rst_pre}
+C {lab_wire.sym} 1760 2040 2 0 {name=l88 lab=vdd}
+C {lab_wire.sym} 1760 2080 2 0 {name=l89 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_8_4_3f.sym} 2240 2040 0 0 {name=x_rstl_inv1}
+C {lab_wire.sym} 2400 2000 2 0 {name=l90 lab=vdd}
+C {lab_wire.sym} 2080 2040 0 0 {name=l91 lab=rst_pre}
+C {lab_wire.sym} 2400 2040 2 0 {name=l92 lab=rst_pre_b}
+C {lab_wire.sym} 2400 2080 2 0 {name=l93 lab=vss}
+C {sar_adc/blocks/async_sar/sar_inv_16_8_6f.sym} 2880 2040 0 0 {name=x_rstl_inv2}
+C {lab_wire.sym} 3040 2000 2 0 {name=l94 lab=vdd}
+C {lab_wire.sym} 2720 2040 0 0 {name=l95 lab=rst_pre_b}
+C {lab_wire.sym} 3040 2040 2 0 {name=l96 lab=rst_latch}
+C {lab_wire.sym} 3040 2080 2 0 {name=l97 lab=vss}
+T {Bit registers and DAC control} 0 2220 0 0 0.4 0.4 {layer=7}
+L 4 0 2260 3840 2260 {}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 320 2440 0 0 {name=x_bit0}
+C {lab_wire.sym} 480 2400 2 0 {name=l98 lab=vdd}
+C {lab_wire.sym} 480 2440 2 0 {name=l99 lab=vss}
+C {lab_wire.sym} 480 2480 2 0 {name=l100 lab=dout0_int}
+C {lab_wire.sym} 160 2400 0 0 {name=l101 lab=comp_out_p}
+C {lab_wire.sym} 160 2440 0 0 {name=l102 lab=Q7}
+C {lab_wire.sym} 160 2480 0 0 {name=l103 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 960 2440 0 0 {name=x_nor_dq0}
+C {lab_wire.sym} 800 2420 0 0 {name=l104 lab=dout0_int}
+C {lab_wire.sym} 800 2460 0 0 {name=l105 lab=Q7}
+C {lab_wire.sym} 1120 2400 2 0 {name=l106 lab=dac_n0}
+C {lab_wire.sym} 1120 2440 2 0 {name=l107 lab=vdd}
+C {lab_wire.sym} 1120 2480 2 0 {name=l108 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 1600 2440 0 0 {name=x_nor_st0}
+C {lab_wire.sym} 1440 2420 0 0 {name=l109 lab=dac_n0}
+C {lab_wire.sym} 1440 2460 0 0 {name=l110 lab=dac_blk}
+C {lab_wire.sym} 1760 2400 2 0 {name=l111 lab=dac_in[0]}
+C {lab_wire.sym} 1760 2440 2 0 {name=l112 lab=vdd}
+C {lab_wire.sym} 1760 2480 2 0 {name=l113 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 2240 2440 0 0 {name=x_bit1}
+C {lab_wire.sym} 2400 2400 2 0 {name=l114 lab=vdd}
+C {lab_wire.sym} 2400 2440 2 0 {name=l115 lab=vss}
+C {lab_wire.sym} 2400 2480 2 0 {name=l116 lab=dout[1]}
+C {lab_wire.sym} 2080 2400 0 0 {name=l117 lab=comp_out_p}
+C {lab_wire.sym} 2080 2440 0 0 {name=l118 lab=Q6}
+C {lab_wire.sym} 2080 2480 0 0 {name=l119 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 2880 2440 0 0 {name=x_nor_dq1}
+C {lab_wire.sym} 2720 2420 0 0 {name=l120 lab=dout[1]}
+C {lab_wire.sym} 2720 2460 0 0 {name=l121 lab=Q6}
+C {lab_wire.sym} 3040 2400 2 0 {name=l122 lab=dac_n1}
+C {lab_wire.sym} 3040 2440 2 0 {name=l123 lab=vdd}
+C {lab_wire.sym} 3040 2480 2 0 {name=l124 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 3520 2440 0 0 {name=x_nor_st1}
+C {lab_wire.sym} 3360 2420 0 0 {name=l125 lab=dac_n1}
+C {lab_wire.sym} 3360 2460 0 0 {name=l126 lab=dac_blk}
+C {lab_wire.sym} 3680 2400 2 0 {name=l127 lab=dac_in[1]}
+C {lab_wire.sym} 3680 2440 2 0 {name=l128 lab=vdd}
+C {lab_wire.sym} 3680 2480 2 0 {name=l129 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 320 2720 0 0 {name=x_bit2}
+C {lab_wire.sym} 480 2680 2 0 {name=l130 lab=vdd}
+C {lab_wire.sym} 480 2720 2 0 {name=l131 lab=vss}
+C {lab_wire.sym} 480 2760 2 0 {name=l132 lab=dout[2]}
+C {lab_wire.sym} 160 2680 0 0 {name=l133 lab=comp_out_p}
+C {lab_wire.sym} 160 2720 0 0 {name=l134 lab=Q5}
+C {lab_wire.sym} 160 2760 0 0 {name=l135 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 960 2720 0 0 {name=x_nor_dq2}
+C {lab_wire.sym} 800 2700 0 0 {name=l136 lab=dout[2]}
+C {lab_wire.sym} 800 2740 0 0 {name=l137 lab=Q5}
+C {lab_wire.sym} 1120 2680 2 0 {name=l138 lab=dac_n2}
+C {lab_wire.sym} 1120 2720 2 0 {name=l139 lab=vdd}
+C {lab_wire.sym} 1120 2760 2 0 {name=l140 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 1600 2720 0 0 {name=x_nor_st2}
+C {lab_wire.sym} 1440 2700 0 0 {name=l141 lab=dac_n2}
+C {lab_wire.sym} 1440 2740 0 0 {name=l142 lab=dac_blk}
+C {lab_wire.sym} 1760 2680 2 0 {name=l143 lab=dac_in[2]}
+C {lab_wire.sym} 1760 2720 2 0 {name=l144 lab=vdd}
+C {lab_wire.sym} 1760 2760 2 0 {name=l145 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 2240 2720 0 0 {name=x_bit3}
+C {lab_wire.sym} 2400 2680 2 0 {name=l146 lab=vdd}
+C {lab_wire.sym} 2400 2720 2 0 {name=l147 lab=vss}
+C {lab_wire.sym} 2400 2760 2 0 {name=l148 lab=dout[3]}
+C {lab_wire.sym} 2080 2680 0 0 {name=l149 lab=comp_out_p}
+C {lab_wire.sym} 2080 2720 0 0 {name=l150 lab=Q4}
+C {lab_wire.sym} 2080 2760 0 0 {name=l151 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 2880 2720 0 0 {name=x_nor_dq3}
+C {lab_wire.sym} 2720 2700 0 0 {name=l152 lab=dout[3]}
+C {lab_wire.sym} 2720 2740 0 0 {name=l153 lab=Q4}
+C {lab_wire.sym} 3040 2680 2 0 {name=l154 lab=dac_n3}
+C {lab_wire.sym} 3040 2720 2 0 {name=l155 lab=vdd}
+C {lab_wire.sym} 3040 2760 2 0 {name=l156 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 3520 2720 0 0 {name=x_nor_st3}
+C {lab_wire.sym} 3360 2700 0 0 {name=l157 lab=dac_n3}
+C {lab_wire.sym} 3360 2740 0 0 {name=l158 lab=dac_blk}
+C {lab_wire.sym} 3680 2680 2 0 {name=l159 lab=dac_in[3]}
+C {lab_wire.sym} 3680 2720 2 0 {name=l160 lab=vdd}
+C {lab_wire.sym} 3680 2760 2 0 {name=l161 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 320 3000 0 0 {name=x_bit4}
+C {lab_wire.sym} 480 2960 2 0 {name=l162 lab=vdd}
+C {lab_wire.sym} 480 3000 2 0 {name=l163 lab=vss}
+C {lab_wire.sym} 480 3040 2 0 {name=l164 lab=dout[4]}
+C {lab_wire.sym} 160 2960 0 0 {name=l165 lab=comp_out_p}
+C {lab_wire.sym} 160 3000 0 0 {name=l166 lab=Q3}
+C {lab_wire.sym} 160 3040 0 0 {name=l167 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 960 3000 0 0 {name=x_nor_dq4}
+C {lab_wire.sym} 800 2980 0 0 {name=l168 lab=dout[4]}
+C {lab_wire.sym} 800 3020 0 0 {name=l169 lab=Q3}
+C {lab_wire.sym} 1120 2960 2 0 {name=l170 lab=dac_n4}
+C {lab_wire.sym} 1120 3000 2 0 {name=l171 lab=vdd}
+C {lab_wire.sym} 1120 3040 2 0 {name=l172 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 1600 3000 0 0 {name=x_nor_st4}
+C {lab_wire.sym} 1440 2980 0 0 {name=l173 lab=dac_n4}
+C {lab_wire.sym} 1440 3020 0 0 {name=l174 lab=dac_blk}
+C {lab_wire.sym} 1760 2960 2 0 {name=l175 lab=dac_in[4]}
+C {lab_wire.sym} 1760 3000 2 0 {name=l176 lab=vdd}
+C {lab_wire.sym} 1760 3040 2 0 {name=l177 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 2240 3000 0 0 {name=x_bit5}
+C {lab_wire.sym} 2400 2960 2 0 {name=l178 lab=vdd}
+C {lab_wire.sym} 2400 3000 2 0 {name=l179 lab=vss}
+C {lab_wire.sym} 2400 3040 2 0 {name=l180 lab=dout[5]}
+C {lab_wire.sym} 2080 2960 0 0 {name=l181 lab=comp_out_p}
+C {lab_wire.sym} 2080 3000 0 0 {name=l182 lab=Q2}
+C {lab_wire.sym} 2080 3040 0 0 {name=l183 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 2880 3000 0 0 {name=x_nor_dq5}
+C {lab_wire.sym} 2720 2980 0 0 {name=l184 lab=dout[5]}
+C {lab_wire.sym} 2720 3020 0 0 {name=l185 lab=Q2}
+C {lab_wire.sym} 3040 2960 2 0 {name=l186 lab=dac_n5}
+C {lab_wire.sym} 3040 3000 2 0 {name=l187 lab=vdd}
+C {lab_wire.sym} 3040 3040 2 0 {name=l188 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 3520 3000 0 0 {name=x_nor_st5}
+C {lab_wire.sym} 3360 2980 0 0 {name=l189 lab=dac_n5}
+C {lab_wire.sym} 3360 3020 0 0 {name=l190 lab=dac_blk}
+C {lab_wire.sym} 3680 2960 2 0 {name=l191 lab=dac_in[5]}
+C {lab_wire.sym} 3680 3000 2 0 {name=l192 lab=vdd}
+C {lab_wire.sym} 3680 3040 2 0 {name=l193 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 320 3280 0 0 {name=x_bit6}
+C {lab_wire.sym} 480 3240 2 0 {name=l194 lab=vdd}
+C {lab_wire.sym} 480 3280 2 0 {name=l195 lab=vss}
+C {lab_wire.sym} 480 3320 2 0 {name=l196 lab=dout[6]}
+C {lab_wire.sym} 160 3240 0 0 {name=l197 lab=comp_out_p}
+C {lab_wire.sym} 160 3280 0 0 {name=l198 lab=Q1}
+C {lab_wire.sym} 160 3320 0 0 {name=l199 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 960 3280 0 0 {name=x_nor_dq6}
+C {lab_wire.sym} 800 3260 0 0 {name=l200 lab=dout[6]}
+C {lab_wire.sym} 800 3300 0 0 {name=l201 lab=Q1}
+C {lab_wire.sym} 1120 3240 2 0 {name=l202 lab=dac_n6}
+C {lab_wire.sym} 1120 3280 2 0 {name=l203 lab=vdd}
+C {lab_wire.sym} 1120 3320 2 0 {name=l204 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 1600 3280 0 0 {name=x_nor_st6}
+C {lab_wire.sym} 1440 3260 0 0 {name=l205 lab=dac_n6}
+C {lab_wire.sym} 1440 3300 0 0 {name=l206 lab=dac_blk}
+C {lab_wire.sym} 1760 3240 2 0 {name=l207 lab=dac_in[6]}
+C {lab_wire.sym} 1760 3280 2 0 {name=l208 lab=vdd}
+C {lab_wire.sym} 1760 3320 2 0 {name=l209 lab=vss}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 2240 3280 0 0 {name=x_bit7}
+C {lab_wire.sym} 2400 3240 2 0 {name=l210 lab=vdd}
+C {lab_wire.sym} 2400 3280 2 0 {name=l211 lab=vss}
+C {lab_wire.sym} 2400 3320 2 0 {name=l212 lab=dout[7]}
+C {lab_wire.sym} 2080 3240 0 0 {name=l213 lab=comp_out_p}
+C {lab_wire.sym} 2080 3280 0 0 {name=l214 lab=Q0}
+C {lab_wire.sym} 2080 3320 0 0 {name=l215 lab=rst_n_int}
+C {sar_adc/blocks/async_sar/async_nor2_dq.sym} 2880 3280 0 0 {name=x_nor_dq7}
+C {lab_wire.sym} 2720 3260 0 0 {name=l216 lab=dout[7]}
+C {lab_wire.sym} 2720 3300 0 0 {name=l217 lab=Q0}
+C {lab_wire.sym} 3040 3240 2 0 {name=l218 lab=dac_n7}
+C {lab_wire.sym} 3040 3280 2 0 {name=l219 lab=vdd}
+C {lab_wire.sym} 3040 3320 2 0 {name=l220 lab=vss}
+C {sar_adc/blocks/async_sar/async_nor2_st.sym} 3520 3280 0 0 {name=x_nor_st7}
+C {lab_wire.sym} 3360 3260 0 0 {name=l221 lab=dac_n7}
+C {lab_wire.sym} 3360 3300 0 0 {name=l222 lab=dac_blk}
+C {lab_wire.sym} 3680 3240 2 0 {name=l223 lab=dac_in[7]}
+C {lab_wire.sym} 3680 3280 2 0 {name=l224 lab=vdd}
+C {lab_wire.sym} 3680 3320 2 0 {name=l225 lab=vss}
+L 4 0 3460 400 3460 {}

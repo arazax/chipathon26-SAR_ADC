@@ -1,0 +1,23 @@
+* cdac_switch_1b generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt cdac_switch_1b bit vref vdd vss bot
+X_M_XM1_f0 bit_b bit vdd vdd pfet_03v3 w=4u l=0.28u
+X_M_XM1_f1 bit_b bit vdd vdd pfet_03v3 w=4u l=0.28u
+X_M_XM1_f2 bit_b bit vdd vdd pfet_03v3 w=4u l=0.28u
+X_M_XM1_f3 bit_b bit vdd vdd pfet_03v3 w=4u l=0.28u
+X_M_XM2_f0 bit_b bit vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM2_f1 bit_b bit vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM3_f0 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f1 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f2 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f3 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f4 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f5 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f6 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM3_f7 bot bit_b vref vdd pfet_03v3 w=4u l=0.28u
+X_M_XM6_f0 bot bit_b vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM6_f1 bot bit_b vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM6_f2 bot bit_b vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM6_f3 bot bit_b vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM6_f4 bot bit_b vss vss nfet_03v3 w=4u l=0.28u
+X_M_XM6_f5 bot bit_b vss vss nfet_03v3 w=4u l=0.28u
+.ends cdac_switch_1b

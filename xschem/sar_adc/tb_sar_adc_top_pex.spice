@@ -1,3 +1,5 @@
+* HISTORICAL ONLY. The old 14-pin fixture is incompatible with the local 12-pin extraction.
+* This file is excluded from verification of the 97-pin design.
 * Post-Layout PEX Transient Simulation Testbench for sar_adc_top
 * Target: GF180MCU 8-bit Asynchronous SAR ADC
 * PDK: GF180MCU 3.3V, 5LM, MIM-B (2.0 fF/um2)

@@ -1,0 +1,5 @@
+* dly_inv_v2 generated from cdl/sar_adc_top.spice by scripts/sync_block_cdl.py
+.subckt dly_inv_v2 vdd input out vss
+X_M_XMp out input vdd vdd pfet_03v3 w=0.42u l=0.55u
+X_M_XMn out input vss vss nfet_03v3 w=0.42u l=0.55u
+.ends dly_inv_v2

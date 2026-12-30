@@ -1,13 +1,15 @@
 # Reproducing - Docker (hpretl/iic-osic-tools)
 
+> **Scope note:** This guide covers the inherited upstream `workshop` LibreLane digital/padring template (`final/gds/chip_top.gds`, `2935 × 2935 µm`). To verify Team A49's full-custom analog `A49_BV` SAR ADC macro (`layout/sar_adc/sar_adc_top.gds`, `605 × 1110 µm`), follow [`docs/VERIFICATION.md`](VERIFICATION.md) and [`docs/chipathon_tools_guide.md`](chipathon_tools_guide.md) instead.
+
 This path uses the [iic-osic-tools](https://github.com/iic-jku/iic-osic-tools)
 Docker image, which ships KLayout, Magic, Netgen, OpenROAD, Yosys and
 LibreLane in one container. It is the path most chipathon participants
 already have set up for interactive PDK work.
 
-## Scope and honest caveat
+## Scope and limitations
 
-The **recommended build path is the Nix flake** (see
+The recommended build path for the upstream `workshop` template is the Nix flake (see
 `docs/reproducing-native.md`). The flake pins LibreLane 3.0.0 with a
 specific nix-eda / nixpkgs revision, and OpenROAD is built against
 those pins. The stock `hpretl/iic-osic-tools` image does ship
@@ -16,11 +18,11 @@ reproducibility is therefore weaker.
 
 The Docker path is recommended for:
 
-1. **Inspecting a pre-built GDS** (open `final/gds/chip_top.gds` in
+1. Inspecting a pre-built GDS (open `final/gds/chip_top.gds` in
    KLayout, run ad-hoc Magic DRC, render PNGs).
-2. **Running cocotb simulations** against the RTL (upstream's `make sim`
+2. Running cocotb simulations against the RTL (upstream's `make sim`
    target).
-3. **Experimenting with the flow** when Nix install is a hard blocker,
+3. Experimenting with the flow when Nix install is a hard blocker,
    accepting that version drift may change results.
 
 For signoff-grade runs, use the Nix path.

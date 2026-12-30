@@ -1,0 +1,542 @@
+* Top-level 8-bit full-rail asynchronous SAR ADC (sar_adc_top)
+* Golden 97-port SPICE reference for KLayout native gf180mcu.lvs (GF180MCU Variant D)
+* Includes parallel MSB/MSB-1 CDAC switches, buffered dout[0], and secondary ESD
+* (io_secondary_5p0) on vin and vref. For Magic + Netgen LVS, use cdl/sar_adc_top.spice.
+
+.subckt sample_hold vin sample_en vhold vdd vss
+M_XM_i0p se_b sample_en vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM_i0n se_b sample_en vss vss nfet_03v3 L=0.28u W=1u nf=1 ad=0.1800p as=0.1800p pd=2.3600u ps=2.3600u nrd=0.180000 nrs=0.180000 sa=0 sb=0 sd=0
+M_XM_i1p clk_int se_b vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM_i1n clk_int se_b vss vss nfet_03v3 L=0.28u W=1.5u nf=1 ad=0.2700p as=0.2700p pd=3.3600u ps=3.3600u nrd=0.120000 nrs=0.120000 sa=0 sb=0 sd=0
+M_XM_tgp clkb_int vss se_b vdd pfet_03v3 L=0.28u W=2u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM_tgn clkb_int vdd se_b vss nfet_03v3 L=0.28u W=1u nf=1 ad=0.1800p as=0.1800p pd=2.3600u ps=2.3600u nrd=0.180000 nrs=0.180000 sa=0 sb=0 sd=0
+M_XM1 vhold clk_int vin vss nfet_03v3 L=0.28u W=4u nf=2 ad=0.3600p as=0.7200p pd=4.3600u ps=8.7200u nrd=0.045000 nrs=0.045000 sa=0 sb=0 sd=0
+M_XM2 vin clkb_int vhold vdd pfet_03v3 L=0.28u W=8u nf=4 ad=0.7200p as=1.0800p pd=8.7200u ps=13.0800u nrd=0.022500 nrs=0.022500 sa=0 sb=0 sd=0
+M_XM1d vhold clkb_int vhold vss nfet_03v3 L=0.28u W=2u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM2d vhold clk_int vhold vdd pfet_03v3 L=0.28u W=4u nf=2 ad=0.3600p as=0.7200p pd=4.3600u ps=8.7200u nrd=0.045000 nrs=0.045000 sa=0 sb=0 sd=0
+C_XC2 vhold vss cap_mim_2f0_m4m5_noshield W=30.0e-6 L=25.0e-6 M=1
+.ends sample_hold
+
+.subckt cdac_switch_1b bit vref vdd vss bot
+M_XM1 bit_b bit vdd vdd pfet_03v3 L=0.28u W=16.0u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM2 bit_b bit vss vss nfet_03v3 L=0.28u W=8.0u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM3 bot bit_b vref vdd pfet_03v3 L=0.28u W=32.0u nf=8 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM6 bot bit_b vss vss nfet_03v3 L=0.28u W=24.0u nf=6 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends cdac_switch_1b
+
+.subckt cdac_8bit vref dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0] vdac vdd vss
+X0 dac_in[0] vref vdd vss bot0 cdac_switch_1b
+C_XC0 vdac bot0 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=1
+X1 dac_in[1] vref vdd vss bot1 cdac_switch_1b
+C_XC1 vdac bot1 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=2
+X2 dac_in[2] vref vdd vss bot2 cdac_switch_1b
+C_XC2 vdac bot2 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=4
+X3 dac_in[3] vref vdd vss bot3 cdac_switch_1b
+C_XC3 vdac bot3 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=8
+X4 dac_in[4] vref vdd vss bot4 cdac_switch_1b
+C_XC4 vdac bot4 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=16
+X5 dac_in[5] vref vdd vss bot5 cdac_switch_1b
+C_XC5 vdac bot5 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=32
+X6 dac_in[6] vref vdd vss bot6 cdac_switch_1b
+X6b dac_in[6] vref vdd vss bot6 cdac_switch_1b
+C_XC6 vdac bot6 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=64
+X7 dac_in[7] vref vdd vss bot7 cdac_switch_1b
+X7b dac_in[7] vref vdd vss bot7 cdac_switch_1b
+C_XC7 vdac bot7 cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=128
+C_XC8 vss vss cap_mim_2f0_m4m5_noshield W=5e-6 L=5e-6 M=1
+.ends cdac_8bit
+
+.subckt strongarm_comp_core vin_p vin_n rst_latch vdd vss out_p out_n
+M_XMclk_p rst_b rst_latch vdd vdd pfet_03v3 L=0.280u W=2.000u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XMclk_n rst_b rst_latch vss vss nfet_03v3 L=0.280u W=1.000u nf=1 ad=0.1800p as=0.1800p pd=2.3600u ps=2.3600u nrd=0.180000 nrs=0.180000 sa=0 sb=0 sd=0
+M_XMtail_n net_tail_n rst_latch vss vss nfet_03v3 L=0.400u W=2.000u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM1_n fn_p vin_p net_tail_n vss nfet_03v3 L=0.400u W=3.300u nf=2 ad=0.2970p as=0.5940p pd=3.6600u ps=7.3200u nrd=0.054545 nrs=0.054545 sa=0 sb=0 sd=0
+M_XM2_n fn_n vin_n net_tail_n vss nfet_03v3 L=0.400u W=3.300u nf=2 ad=0.2970p as=0.5940p pd=3.6600u ps=7.3200u nrd=0.054545 nrs=0.054545 sa=0 sb=0 sd=0
+M_XM3 out_p out_n fn_p vss nfet_03v3 L=0.480u W=7.500u nf=2 ad=0.6750p as=1.3500p pd=7.8600u ps=15.7200u nrd=0.024000 nrs=0.024000 sa=0 sb=0 sd=0
+M_XM4 out_n out_p fn_n vss nfet_03v3 L=0.480u W=7.500u nf=2 ad=0.6750p as=1.3500p pd=7.8600u ps=15.7200u nrd=0.024000 nrs=0.024000 sa=0 sb=0 sd=0
+M_XM5 out_p out_n vdd vdd pfet_03v3 L=0.400u W=6.000u nf=2 ad=0.5400p as=1.0800p pd=6.3600u ps=12.7200u nrd=0.030000 nrs=0.030000 sa=0 sb=0 sd=0
+M_XM6 out_n out_p vdd vdd pfet_03v3 L=0.400u W=6.000u nf=2 ad=0.5400p as=1.0800p pd=6.3600u ps=12.7200u nrd=0.030000 nrs=0.030000 sa=0 sb=0 sd=0
+M_XM7 out_p rst_latch vdd vdd pfet_03v3 L=0.280u W=2.000u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM8 out_n rst_latch vdd vdd pfet_03v3 L=0.280u W=2.000u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM9 fn_p rst_latch vdd vdd pfet_03v3 L=0.280u W=2.000u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XM10 fn_n rst_latch vdd vdd pfet_03v3 L=0.280u W=2.000u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XMtail_p net_tail_p rst_b vdd vdd pfet_03v3 L=0.280u W=5.000u nf=2 ad=0.4500p as=0.9000p pd=5.3600u ps=10.7200u nrd=0.036000 nrs=0.036000 sa=0 sb=0 sd=0
+M_XM1_p mp_p vin_p net_tail_p vdd pfet_03v3 L=0.400u W=3.730u nf=2 ad=0.3357p as=0.6714p pd=4.0900u ps=8.1800u nrd=0.048257 nrs=0.048257 sa=0 sb=0 sd=0
+M_XM2_p mp_n vin_n net_tail_p vdd pfet_03v3 L=0.400u W=3.730u nf=2 ad=0.3357p as=0.6714p pd=4.0900u ps=8.1800u nrd=0.048257 nrs=0.048257 sa=0 sb=0 sd=0
+M_XM_rp mp_p rst_b vss vss nfet_03v3 L=0.280u W=1.200u nf=1 ad=0.2160p as=0.2160p pd=2.7600u ps=2.7600u nrd=0.150000 nrs=0.150000 sa=0 sb=0 sd=0
+M_XM_rn mp_n rst_b vss vss nfet_03v3 L=0.280u W=1.200u nf=1 ad=0.2160p as=0.2160p pd=2.7600u ps=2.7600u nrd=0.150000 nrs=0.150000 sa=0 sb=0 sd=0
+M_XMm_p fn_p mp_n vss vss nfet_03v3 L=0.480u W=6.850u nf=2 ad=0.6165p as=1.2330p pd=7.2100u ps=14.4200u nrd=0.026277 nrs=0.026277 sa=0 sb=0 sd=0
+M_XMm_n fn_n mp_p vss vss nfet_03v3 L=0.480u W=6.850u nf=2 ad=0.6165p as=1.2330p pd=7.2100u ps=14.4200u nrd=0.026277 nrs=0.026277 sa=0 sb=0 sd=0
+M_XM_cn_p rst_latch vin_p rst_latch vss nfet_03v3 L=0.400u W=1.200u nf=1 ad=0.2160p as=0.2160p pd=2.7600u ps=2.7600u nrd=0.150000 nrs=0.150000 sa=0 sb=0 sd=0
+M_XM_cn_n rst_latch vin_n rst_latch vss nfet_03v3 L=0.400u W=1.200u nf=1 ad=0.2160p as=0.2160p pd=2.7600u ps=2.7600u nrd=0.150000 nrs=0.150000 sa=0 sb=0 sd=0
+M_XM_cp_p rst_b vin_p rst_b vdd pfet_03v3 L=0.400u W=1.680u nf=1 ad=0.3024p as=0.3024p pd=3.7200u ps=3.7200u nrd=0.107143 nrs=0.107143 sa=0 sb=0 sd=0
+M_XM_cp_n rst_b vin_n rst_b vdd pfet_03v3 L=0.400u W=1.680u nf=1 ad=0.3024p as=0.3024p pd=3.7200u ps=3.7200u nrd=0.107143 nrs=0.107143 sa=0 sb=0 sd=0
+.ends strongarm_comp_core
+
+.subckt comp_inv_3v3 vi vo vdd vss
+M_XM2 vo vi vdd vdd pfet_03v3 L=0.28u W=4.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM1 vo vi vss vss nfet_03v3 L=0.28u W=1.60u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends comp_inv_3v3
+
+.subckt comp_async_nand2 vdd vss input_A output input_B
+M_XM2 net1 input_B vss vss nfet_03v3 L=0.28u W=0.50u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM3 output input_A vdd vdd pfet_03v3 L=0.28u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM1 output input_B vdd vdd pfet_03v3 L=0.28u W=1.0u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM4 output input_A net1 vss nfet_03v3 L=0.28u W=0.50u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends comp_async_nand2
+
+.subckt async_nand2_s2 vdd vss input_A output input_B
+M_XM2 net1 input_B vss vss nfet_03v3 L=0.28u W=1.0u nf=1 ad=0.26p as=0.44p pd=1.52u ps=2.88u nrd=0.18 nrs=0.18 sa=0 sb=0 sd=0
+M_XM3 output input_A vdd vdd pfet_03v3 L=0.28u W=2.0u nf=1 ad=0.52p as=0.88p pd=2.52u ps=4.88u nrd=0.09 nrs=0.09 sa=0 sb=0 sd=0
+M_XM1 output input_B vdd vdd pfet_03v3 L=0.28u W=2.0u nf=1 ad=0.52p as=0.88p pd=2.52u ps=4.88u nrd=0.09 nrs=0.09 sa=0 sb=0 sd=0
+M_XM4 output input_A net1 vss nfet_03v3 L=0.28u W=1.0u nf=1 ad=0.44p as=0.26p pd=2.88u ps=1.52u nrd=0.18 nrs=0.18 sa=0 sb=0 sd=0
+.ends async_nand2_s2
+
+.subckt async_nand2_s4_nf2 vdd vss input_A output input_B
+M_XM2 net1 input_B vss vss nfet_03v3 L=0.28u W=2.0u nf=2 ad=0.52p as=0.88p pd=3.04u ps=5.76u nrd=0.09 nrs=0.09 sa=0 sb=0 sd=0
+M_XM3 output input_A vdd vdd pfet_03v3 L=0.28u W=4.0u nf=2 ad=1.04p as=1.04p pd=5.04u ps=5.04u nrd=0.045 nrs=0.045 sa=0 sb=0 sd=0
+M_XM1 output input_B vdd vdd pfet_03v3 L=0.28u W=4.0u nf=2 ad=1.04p as=1.76p pd=5.04u ps=9.76u nrd=0.045 nrs=0.045 sa=0 sb=0 sd=0
+M_XM4 output input_A net1 vss nfet_03v3 L=0.28u W=2.0u nf=2 ad=0.52p as=0.52p pd=3.04u ps=3.04u nrd=0.09 nrs=0.09 sa=0 sb=0 sd=0
+.ends async_nand2_s4_nf2
+
+.subckt comp_xor_fast a b y vdd vss
+x1 vdd vss a nab b comp_async_nand2
+x2 vdd vss a a_nab nab async_nand2_s2
+x3 vdd vss b b_nab nab async_nand2_s2
+x4 vdd vss a_nab y b_nab async_nand2_s4_nf2
+.ends comp_xor_fast
+
+.subckt strongarm_comp vin_p vin_n rst_latch vdd vss out_p out_n comp_done
+x_core vin_p vin_n rst_latch vdd vss raw_p raw_n strongarm_comp_core
+x_inv_p raw_p out_p vdd vss comp_inv_3v3
+x_inv_n raw_n out_n vdd vss comp_inv_3v3
+x_done_xor out_p out_n comp_done vdd vss comp_xor_fast
+.ends strongarm_comp
+
+.subckt dr_async_inverter vdd input out vss
+M_XM5 out input vdd vdd pfet_03v3 L=0.28u W=1.00u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+M_XM6 out input vss vss nfet_03v3 L=0.28u W=0.50u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)' ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends dr_async_inverter
+
+.subckt dr_sar_nor2 A B Y vdd vss
+M_XMp1 mid A vdd vdd pfet_03v3 L=0.28u W=2.00u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XMp2 Y B mid vdd pfet_03v3 L=0.28u W=2.00u nf=1 ad=0.3600p as=0.3600p pd=4.3600u ps=4.3600u nrd=0.090000 nrs=0.090000 sa=0 sb=0 sd=0
+M_XMn1 Y A vss vss nfet_03v3 L=0.28u W=0.50u nf=1 ad=0.0900p as=0.0900p pd=1.3600u ps=1.3600u nrd=0.360000 nrs=0.360000 sa=0 sb=0 sd=0
+M_XMn2 Y B vss vss nfet_03v3 L=0.28u W=0.50u nf=1 ad=0.0900p as=0.0900p pd=1.3600u ps=1.3600u nrd=0.360000 nrs=0.360000 sa=0 sb=0 sd=0
+.ends dr_sar_nor2
+
+.subckt dac_rst vdac sample_en vdd vss
+x_se_inv vdd sample_en se_b vss dr_async_inverter
+M_XM_dp1 d1 sample_en vdd vdd pfet_03v3 L=1.50u W=0.42u nf=1 ad=0.0756p as=0.0756p pd=1.2000u ps=1.2000u nrd=0.428571 nrs=0.428571 sa=0 sb=0 sd=0
+M_XM_dn1 d1 sample_en vss vss nfet_03v3 L=1.50u W=0.42u nf=1 ad=0.0756p as=0.0756p pd=1.2000u ps=1.2000u nrd=0.428571 nrs=0.428571 sa=0 sb=0 sd=0
+M_XM_dp2 d2 d1 vdd vdd pfet_03v3 L=1.50u W=0.42u nf=1 ad=0.0756p as=0.0756p pd=1.2000u ps=1.2000u nrd=0.428571 nrs=0.428571 sa=0 sb=0 sd=0
+M_XM_dn2 d2 d1 vss vss nfet_03v3 L=1.50u W=0.42u nf=1 ad=0.0756p as=0.0756p pd=1.2000u ps=1.2000u nrd=0.428571 nrs=0.428571 sa=0 sb=0 sd=0
+M_XM_dp3 se_dly_b d2 vdd vdd pfet_03v3 L=1.50u W=0.42u nf=1 ad=0.0756p as=0.0756p pd=1.2000u ps=1.2000u nrd=0.428571 nrs=0.428571 sa=0 sb=0 sd=0
+M_XM_dn3 se_dly_b d2 vss vss nfet_03v3 L=1.50u W=0.42u nf=1 ad=0.0756p as=0.0756p pd=1.2000u ps=1.2000u nrd=0.428571 nrs=0.428571 sa=0 sb=0 sd=0
+x_en_nor se_b se_dly_b rst_dac_en vdd vss dr_sar_nor2
+M_XM1 vdac rst_dac_en vss vss nfet_03v3 L=0.28u W=6u nf=2 m=1 ad=0.5400p as=1.0800p pd=6.3600u ps=12.7200u nrd=0.030000 nrs=0.030000 sa=0 sb=0 sd=0
+.ends dac_rst
+
+.subckt async_inverter vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XMn out input vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+.ends async_inverter
+
+.subckt sar_inv_2x vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn out input vss vss nfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+.ends sar_inv_2x
+
+.subckt sar_inv_8x vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=8.000u L=0.280u nf=4 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn out input vss vss nfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends sar_inv_8x
+
+.subckt sar_inv_2_1p2 vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn out input vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+.ends sar_inv_2_1p2
+
+.subckt sar_inv_4_2 vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn out input vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends sar_inv_4_2
+
+.subckt sar_inv_6_3 vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=6.000u L=0.280u nf=2 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMn out input vss vss nfet_03v3 W=3.000u L=0.280u nf=2 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+.ends sar_inv_6_3
+
+.subckt sar_inv_8_4_3f vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=7.995u L=0.280u nf=3 ad=1.4924p as=1.4924p pd=6.4500u ps=6.4500u
+M_XMn out input vss vss nfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends sar_inv_8_4_3f
+
+.subckt sar_inv_16_8_6f vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=15.990u L=0.280u nf=6 ad=1.4924p as=1.4924p pd=6.4500u ps=6.4500u
+M_XMn out input vss vss nfet_03v3 W=8.000u L=0.280u nf=4 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends sar_inv_16_8_6f
+
+.subckt dly_inv_v2 vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=0.420u L=0.550u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XMn out input vss vss nfet_03v3 W=0.420u L=0.550u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+.ends dly_inv_v2
+
+.subckt dly_inv_asym_odd vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=0.420u L=1.100u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XMn out input vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends dly_inv_asym_odd
+
+.subckt dly_inv_asym_even vdd input out vss
+M_XMp out input vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn out input vss vss nfet_03v3 W=0.420u L=1.100u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+.ends dly_inv_asym_even
+
+.subckt async_nand2 vdd vss input_A output input_B
+M_XMp1 output input_A vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XMp2 output input_B vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XMn1 output input_A net1 vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMn2 net1 input_B vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+.ends async_nand2
+
+.subckt nand2_2_1p2 vdd vss input_A output input_B
+M_XMp1 output input_A vdd vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMp2 output input_B vdd vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn1 output input_A net1 vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+M_XMn2 net1 input_B vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+.ends nand2_2_1p2
+
+.subckt nand2_4_2 vdd vss input_A output input_B
+M_XMp1 output input_A vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMp2 output input_B vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn1 output input_A net1 vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn2 net1 input_B vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends nand2_4_2
+
+.subckt nand2_6_3 vdd vss input_A output input_B
+M_XMp1 output input_A vdd vdd pfet_03v3 W=6.000u L=0.280u nf=2 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMp2 output input_B vdd vdd pfet_03v3 W=6.000u L=0.280u nf=2 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMn1 output input_A net1 vss nfet_03v3 W=3.000u L=0.280u nf=2 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+M_XMn2 net1 input_B vss vss nfet_03v3 W=3.000u L=0.280u nf=2 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+.ends nand2_6_3
+
+.subckt sar_nor2 A B Y vdd vss
+M_XMp1 mid A vdd vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMp2 Y B mid vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn1 Y A vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMn2 Y B vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+.ends sar_nor2
+
+.subckt sar_nor2_2_1p2 A B Y vdd vss
+M_XMp1 mid A vdd vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMp2 Y B mid vdd pfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn1 Y A vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+M_XMn2 Y B vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+.ends sar_nor2_2_1p2
+
+.subckt sar_nor2_4_1p2 A B Y vdd vss
+M_XMp1 mid A vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMp2 Y B mid vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn1 Y A vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+M_XMn2 Y B vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+.ends sar_nor2_4_1p2
+
+.subckt sar_nor2_8_2 A B Y vdd vss
+M_XMp1 mid A vdd vdd pfet_03v3 W=7.995u L=0.280u nf=3 ad=1.4924p as=1.4924p pd=6.4500u ps=6.4500u
+M_XMp2 Y B mid vdd pfet_03v3 W=7.995u L=0.280u nf=3 ad=1.4924p as=1.4924p pd=6.4500u ps=6.4500u
+M_XMn1 Y A vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XMn2 Y B vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+.ends sar_nor2_8_2
+
+.subckt sar_nor3_6_1p2 A B C Y vdd vss
+M_XMp1 p1 A vdd vdd pfet_03v3 W=6.000u L=0.280u nf=2 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMp2 p2 B p1 vdd pfet_03v3 W=6.000u L=0.280u nf=2 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMp3 Y C p2 vdd pfet_03v3 W=6.000u L=0.280u nf=2 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMn1 Y A vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+M_XMn2 Y B vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+M_XMn3 Y C vss vss nfet_03v3 W=1.200u L=0.280u nf=1 ad=0.6720p as=0.6720p pd=3.5200u ps=3.5200u
+.ends sar_nor3_6_1p2
+
+.subckt sar_nor3_rstn_v2 A B C Y vdd vss
+M_XMp1 p1 A vdd vdd pfet_03v3 W=1.500u L=0.280u nf=1 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+M_XMp2 p2 B p1 vdd pfet_03v3 W=3.000u L=0.280u nf=1 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMp3 Y C p2 vdd pfet_03v3 W=3.000u L=0.280u nf=1 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XMn1 Y A vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMn2 Y B vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMn3 Y C vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+.ends sar_nor3_rstn_v2
+
+.subckt dly_nor_v2 A B Y vdd vss
+M_XMp1 mid A vdd vdd pfet_03v3 W=0.500u L=0.550u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMp2 Y B mid vdd pfet_03v3 W=0.500u L=0.550u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMn1 Y A vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XMn2 Y B vss vss nfet_03v3 W=0.500u L=0.550u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+.ends dly_nor_v2
+
+.subckt async_nor2 A B Y vdd vss
+x1 vdd A A_b vss async_inverter
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b async_nand2
+x4 vdd net1 Y vss async_inverter
+.ends async_nor2
+
+.subckt async_nor2_dq_v2 A B Y vdd vss
+x1 vdd A A_b vss async_inverter
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b nand2_4_2
+x4 vdd net1 Y vss sar_inv_6_3
+.ends async_nor2_dq_v2
+
+.subckt async_nor2_st_v2 A B Y vdd vss
+x1 vdd A A_b vss sar_inv_4_2
+x2 vdd B B_b vss async_inverter
+x3 vdd vss A_b net1 B_b nand2_6_3
+x4 vdd net1 Y vss sar_inv_8_4_3f
+.ends async_nor2_st_v2
+
+.subckt bit_reg vdd vss bit_out comp_out en rst_n
+x_nand_set vdd vss comp_out set_n en async_nand2
+x_inv_set vdd set_n set vss async_inverter
+x_inv_rst vdd rst_n rst vss async_inverter
+x_nor_q rst bit_out_bar bit_out vdd vss async_nor2
+x_nor_qb set bit_out bit_out_bar vdd vss async_nor2
+.ends bit_reg
+
+.subckt dff_cell_mrst_v2 D clk vdd vss rst_n Q
+M_XM1 clk_n clk vdd vdd pfet_03v3 W=3.000u L=0.280u nf=1 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XM2 clk_n clk vss vss nfet_03v3 W=1.500u L=0.280u nf=1 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+M_XM3 M clk_n D_int vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM4 D_int clk M vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM5 M_bar M vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM6 M_bar M vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM7 M M_bar vdd vdd pfet_03v3 W=0.420u L=2.000u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM8 M M_bar vss vss nfet_03v3 W=0.420u L=2.400u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM9 S clk M_bar vdd pfet_03v3 W=3.000u L=0.280u nf=1 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XM10 M_bar clk_n S vss nfet_03v3 W=1.500u L=0.280u nf=1 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+M_XM11 Q_bar S vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM12 Q_bar rst_n vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM13 Q_bar S nmid vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM14 nmid rst_n vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM15 Q Q_bar vdd vdd pfet_03v3 W=7.995u L=0.280u nf=3 ad=1.4924p as=1.4924p pd=6.4500u ps=6.4500u
+M_XM16 Q Q_bar vss vss nfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM17 S Q_bar vdd vdd pfet_03v3 W=0.420u L=2.000u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM18 S Q_bar vss vss nfet_03v3 W=0.420u L=2.400u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM19 D_int D vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM20 D_int D vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM_mrst M rst_n vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+.ends dff_cell_mrst_v2
+
+.subckt dff_cell_set_mrst_v2 vdd vss Q D clk rst_n
+x_inv_d vdd D D_b vss async_inverter
+x_inv_q vdd net1 Q vss sar_inv_8_4_3f
+M_XM1 clk_n clk vdd vdd pfet_03v3 W=3.000u L=0.280u nf=1 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XM2 clk_n clk vss vss nfet_03v3 W=1.500u L=0.280u nf=1 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+M_XM3 M clk_n D_int vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM4 D_int clk M vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM5 M_bar M vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM6 M_bar M vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM7 M M_bar vdd vdd pfet_03v3 W=0.420u L=2.000u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM8 M M_bar vss vss nfet_03v3 W=0.420u L=2.400u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM9 S clk M_bar vdd pfet_03v3 W=3.000u L=0.280u nf=1 ad=1.6800p as=1.6800p pd=7.1200u ps=7.1200u
+M_XM10 M_bar clk_n S vss nfet_03v3 W=1.500u L=0.280u nf=1 ad=0.8400p as=0.8400p pd=4.1200u ps=4.1200u
+M_XM11 Q_bar S vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM12 Q_bar rst_n vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM13 Q_bar S nmid vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM14 nmid rst_n vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM15 net1 Q_bar vdd vdd pfet_03v3 W=4.000u L=0.280u nf=2 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM16 net1 Q_bar vss vss nfet_03v3 W=2.000u L=0.280u nf=1 ad=1.1200p as=1.1200p pd=5.1200u ps=5.1200u
+M_XM17 S Q_bar vdd vdd pfet_03v3 W=0.420u L=2.000u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM18 S Q_bar vss vss nfet_03v3 W=0.420u L=2.400u nf=1 ad=0.2352p as=0.2352p pd=1.9600u ps=1.9600u
+M_XM19 D_int D_b vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+M_XM20 D_int D_b vss vss nfet_03v3 W=0.500u L=0.280u nf=1 ad=0.2800p as=0.2800p pd=2.1200u ps=2.1200u
+M_XM_mrst M rst_n vdd vdd pfet_03v3 W=1.000u L=0.280u nf=1 ad=0.5600p as=0.5600p pd=3.1200u ps=3.1200u
+.ends dff_cell_set_mrst_v2
+
+.subckt shift_reg_8bit vdd vss Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 done serial_in clk rst_n
+x1 vdd vss Q0 serial_in clk rst_n dff_cell_set_mrst_v2
+x2 Q0 clk vdd vss rst_n Q1 dff_cell_mrst_v2
+x3 Q1 clk vdd vss rst_n Q2 dff_cell_mrst_v2
+x4 Q2 clk vdd vss rst_n Q3 dff_cell_mrst_v2
+x5 Q3 clk vdd vss rst_n Q4 dff_cell_mrst_v2
+x6 Q4 clk vdd vss rst_n Q5 dff_cell_mrst_v2
+x7 Q5 clk vdd vss rst_n Q6 dff_cell_mrst_v2
+x8 Q6 clk vdd vss rst_n Q7 dff_cell_mrst_v2
+x9 Q7 clk vdd vss rst_n done dff_cell_mrst_v2
+.ends shift_reg_8bit
+
+.subckt async_start_delay_v3 vdd vss in out
+x1 vdd in sd1 vss dly_inv_asym_odd
+x2 vdd sd1 sd2 vss dly_inv_asym_even
+x3 vdd sd2 sd3 vss dly_inv_asym_odd
+x4 vdd sd3 sd4 vss dly_inv_asym_even
+x5 vdd sd4 out vss dly_inv_asym_odd
+.ends async_start_delay_v3
+
+.subckt async_pulse_settle_v3 vdd vss in start out out_b
+x_sr_qb in out out_b vdd vss sar_nor2_2_1p2
+x_sr_q t_done start out_b out vdd vss sar_nor3_6_1p2
+x_rst_n in start out_b rst_cb vdd vss sar_nor3_rstn_v2
+x_rst_i vdd rst_cb rst_c vss sar_inv_8x
+x_n1 rst_c vss n1 vdd vss dly_nor_v2
+x_i1 vdd n1 i1 vss dly_inv_v2
+x_n2 rst_c i1 n2 vdd vss dly_nor_v2
+x_i2 vdd n2 i2 vss dly_inv_v2
+x_n3 rst_c i2 n3 vdd vss dly_nor_v2
+x_i3 vdd n3 i3 vss dly_inv_v2
+x_n4 rst_c i3 t_done vdd vss dly_nor_v2
+.ends async_pulse_settle_v3
+
+.subckt async_sar start comp_out_p comp_done vdd vss sample_en rst_latch done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0] dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0]
+x_srclk_b1 vdd comp_done cd_buf_b vss sar_inv_2_1p2
+x_srclk_b2 vdd cd_buf_b comp_done_buf vss sar_inv_16_8_6f
+x_sr8 vdd vss Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 sr_done vss comp_done_buf rst_n_int shift_reg_8bit
+x_inv_se1 vdd start start_inv vss sar_inv_2x
+x_inv_se2 vdd start_inv sample_en vss sar_inv_8x
+x_inv_rst_n_int vdd start rst_n_int vss sar_inv_2x
+x_dac_blk_nor sample_en start dac_blk_b vdd vss sar_nor2
+x_dac_blk_inv vdd dac_blk_b dac_blk vss sar_inv_4_2
+x_bit0 vdd vss dout0_int comp_out_p Q7 rst_n_int bit_reg
+x_nor_dq0 dout0_int Q7 dac_n0 vdd vss async_nor2_dq_v2
+x_dout0_buf1 vdd dout0_int dout0_buf_b vss sar_inv_4_2
+x_dout0_buf2 vdd dout0_buf_b dout[0] vss sar_inv_16_8_6f
+x_nor_st0 dac_n0 dac_blk dac_in[0] vdd vss async_nor2_st_v2
+x_bit1 vdd vss dout[1] comp_out_p Q6 rst_n_int bit_reg
+x_nor_dq1 dout[1] Q6 dac_n1 vdd vss async_nor2_dq_v2
+x_nor_st1 dac_n1 dac_blk dac_in[1] vdd vss async_nor2_st_v2
+x_bit2 vdd vss dout[2] comp_out_p Q5 rst_n_int bit_reg
+x_nor_dq2 dout[2] Q5 dac_n2 vdd vss async_nor2_dq_v2
+x_nor_st2 dac_n2 dac_blk dac_in[2] vdd vss async_nor2_st_v2
+x_bit3 vdd vss dout[3] comp_out_p Q4 rst_n_int bit_reg
+x_nor_dq3 dout[3] Q4 dac_n3 vdd vss async_nor2_dq_v2
+x_nor_st3 dac_n3 dac_blk dac_in[3] vdd vss async_nor2_st_v2
+x_bit4 vdd vss dout[4] comp_out_p Q3 rst_n_int bit_reg
+x_nor_dq4 dout[4] Q3 dac_n4 vdd vss async_nor2_dq_v2
+x_nor_st4 dac_n4 dac_blk dac_in[4] vdd vss async_nor2_st_v2
+x_bit5 vdd vss dout[5] comp_out_p Q2 rst_n_int bit_reg
+x_nor_dq5 dout[5] Q2 dac_n5 vdd vss async_nor2_dq_v2
+x_nor_st5 dac_n5 dac_blk dac_in[5] vdd vss async_nor2_st_v2
+x_bit6 vdd vss dout[6] comp_out_p Q1 rst_n_int bit_reg
+x_nor_dq6 dout[6] Q1 dac_n6 vdd vss async_nor2_dq_v2
+x_nor_st6 dac_n6 dac_blk dac_in[6] vdd vss async_nor2_st_v2
+x_bit7 vdd vss dout[7] comp_out_p Q0 rst_n_int bit_reg
+x_nor_dq7 dout[7] Q0 dac_n7 vdd vss async_nor2_dq_v2
+x_nor_st7 dac_n7 dac_blk dac_in[7] vdd vss async_nor2_st_v2
+x_psettle vdd vss comp_done start gate_settle gate_settle_b async_pulse_settle_v3
+x_start_del vdd vss start start_n async_start_delay_v3
+x_done_nor_qb sr_done done_lat done_lat_b vdd vss sar_nor2_2_1p2
+x_done_nor_q start done_lat_b done_lat vdd vss sar_nor2_4_1p2
+x_done_buf1 vdd done_lat done_buf_b vss sar_inv_2_1p2
+x_done_buf2 vdd done_buf_b done vss sar_inv_4_2
+x_nand_ctrl vdd vss start_n gate_ctrl done_lat_b nand2_2_1p2
+x_nor_rstl gate_settle gate_ctrl rst_pre vdd vss sar_nor2_8_2
+x_rstl_inv1 vdd rst_pre rst_pre_b vss sar_inv_8_4_3f
+x_rstl_inv2 vdd rst_pre_b rst_latch vss sar_inv_16_8_6f
+.ends async_sar
+
+.subckt dec_vref vref vss
+C_XC1 vref vss cap_mim_2f0_m4m5_noshield W=10e-6 L=10e-6 M=20
+.ends dec_vref
+
+* Secondary ESD cell (io_secondary_5p0) on analog inputs vin and vref.
+* Uses vss (sub) bulk on ppolyf_u to match KLayout gf180mcu.lvs resistor extraction.
+.subckt io_secondary_5p0 ASIG5V to_gate VDD VSS sub
+D_ND VSS to_gate diode_nd2ps_06v0 A=400P P=160U
+D_PD to_gate VDD diode_pd2nw_06v0 A=400P P=160U
+R_R1 to_gate ASIG5V sub ppolyf_u W=40U L=10U
+.ends io_secondary_5p0
+
+.subckt sar_adc_top done done_CS done_IE done_IN done_OE done_PD done_PDRV0 done_PDRV1 done_PU done_SL dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0] dout_CS[7] dout_CS[6] dout_CS[5] dout_CS[4] dout_CS[3] dout_CS[2] dout_CS[1] dout_CS[0] dout_IE[7] dout_IE[6] dout_IE[5] dout_IE[4] dout_IE[3] dout_IE[2] dout_IE[1] dout_IE[0] dout_IN[7] dout_IN[6] dout_IN[5] dout_IN[4] dout_IN[3] dout_IN[2] dout_IN[1] dout_IN[0] dout_OE[7] dout_OE[6] dout_OE[5] dout_OE[4] dout_OE[3] dout_OE[2] dout_OE[1] dout_OE[0] dout_PD[7] dout_PD[6] dout_PD[5] dout_PD[4] dout_PD[3] dout_PD[2] dout_PD[1] dout_PD[0] dout_PDRV0[7] dout_PDRV0[6] dout_PDRV0[5] dout_PDRV0[4] dout_PDRV0[3] dout_PDRV0[2] dout_PDRV0[1] dout_PDRV0[0] dout_PDRV1[7] dout_PDRV1[6] dout_PDRV1[5] dout_PDRV1[4] dout_PDRV1[3] dout_PDRV1[2] dout_PDRV1[1] dout_PDRV1[0] dout_PU[7] dout_PU[6] dout_PU[5] dout_PU[4] dout_PU[3] dout_PU[2] dout_PU[1] dout_PU[0] dout_SL[7] dout_SL[6] dout_SL[5] dout_SL[4] dout_SL[3] dout_SL[2] dout_SL[1] dout_SL[0] start start_PD start_PU vdd vin vref vss
+x_sh vin_int sample_en vhold vdd vss sample_hold
+x_cdac vref_int dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0] vdac vdd vss cdac_8bit
+x_comp vhold vdac rst_latch vdd vss comp_out_p comp_out_n comp_done strongarm_comp
+x_sar start comp_out_p comp_done vdd vss sample_en rst_latch done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0] dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0] async_sar
+x_dac_rst vdac sample_en vdd vss dac_rst
+x_dec_vref vref_int vss dec_vref
+x_esd_vin vin vin_int vdd vss vss io_secondary_5p0
+x_esd_vref vref vref_int vdd vss vss io_secondary_5p0
+R_X_tie_done_OE done_OE vdd rm2 W=0.38u L=0.60u
+R_X_tie_done_PDRV0 done_PDRV0 vdd rm2 W=0.38u L=0.60u
+R_X_tie_done_PDRV1 done_PDRV1 vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_0 dout_OE[0] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_1 dout_OE[1] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_2 dout_OE[2] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_3 dout_OE[3] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_4 dout_OE[4] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_5 dout_OE[5] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_6 dout_OE[6] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_OE_7 dout_OE[7] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_0 dout_PDRV0[0] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_1 dout_PDRV0[1] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_2 dout_PDRV0[2] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_3 dout_PDRV0[3] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_4 dout_PDRV0[4] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_5 dout_PDRV0[5] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_6 dout_PDRV0[6] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV0_7 dout_PDRV0[7] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_0 dout_PDRV1[0] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_1 dout_PDRV1[1] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_2 dout_PDRV1[2] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_3 dout_PDRV1[3] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_4 dout_PDRV1[4] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_5 dout_PDRV1[5] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_6 dout_PDRV1[6] vdd rm2 W=0.38u L=0.60u
+R_X_tie_dout_PDRV1_7 dout_PDRV1[7] vdd rm2 W=0.38u L=0.60u
+R_X_tie_done_CS done_CS vss rm2 W=0.38u L=0.60u
+R_X_tie_done_IE done_IE vss rm2 W=0.38u L=0.60u
+R_X_tie_done_IN done_IN vss rm2 W=0.38u L=0.60u
+R_X_tie_done_PD done_PD vss rm2 W=0.38u L=0.60u
+R_X_tie_done_PU done_PU vss rm2 W=0.38u L=0.60u
+R_X_tie_done_SL done_SL vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_0 dout_CS[0] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_1 dout_CS[1] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_2 dout_CS[2] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_3 dout_CS[3] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_4 dout_CS[4] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_5 dout_CS[5] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_6 dout_CS[6] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_CS_7 dout_CS[7] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_0 dout_IE[0] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_1 dout_IE[1] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_2 dout_IE[2] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_3 dout_IE[3] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_4 dout_IE[4] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_5 dout_IE[5] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_6 dout_IE[6] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IE_7 dout_IE[7] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_0 dout_IN[0] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_1 dout_IN[1] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_2 dout_IN[2] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_3 dout_IN[3] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_4 dout_IN[4] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_5 dout_IN[5] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_6 dout_IN[6] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_IN_7 dout_IN[7] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_0 dout_PD[0] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_1 dout_PD[1] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_2 dout_PD[2] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_3 dout_PD[3] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_4 dout_PD[4] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_5 dout_PD[5] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_6 dout_PD[6] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PD_7 dout_PD[7] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_0 dout_PU[0] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_1 dout_PU[1] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_2 dout_PU[2] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_3 dout_PU[3] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_4 dout_PU[4] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_5 dout_PU[5] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_6 dout_PU[6] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_PU_7 dout_PU[7] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_0 dout_SL[0] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_1 dout_SL[1] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_2 dout_SL[2] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_3 dout_SL[3] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_4 dout_SL[4] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_5 dout_SL[5] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_6 dout_SL[6] vss rm2 W=0.38u L=0.60u
+R_X_tie_dout_SL_7 dout_SL[7] vss rm2 W=0.38u L=0.60u
+R_X_tie_start_PD start_PD vss rm2 W=0.38u L=0.60u
+R_X_tie_start_PU start_PU vss rm2 W=0.38u L=0.60u
+.ends sar_adc_top
+
+.end

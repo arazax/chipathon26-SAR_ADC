@@ -5,34 +5,36 @@ V {}
 S {}
 F {}
 E {}
-N -280 190 -230 190 {lab=reset}
-N -330 170 -230 170 {lab=clk}
-N -370 150 -230 150 {lab=en}
-N -410 130 -230 130 {lab=comp_out}
-C {sar_adc/blocks/async_sar/bit_reg.sym} -80 160 0 0 {name=x1}
-C {vsource.sym} -200 340 0 0 {name=V1 value=5 savecurrent=false}
-C {lab_wire.sym} -200 370 0 0 {name=l1 lab=VSS}
-C {lab_wire.sym} -200 310 0 0 {name=l2 lab=VDD}
-C {vsource.sym} -410 160 0 0 {name=V2 value="PULSE(0 5 50ns 1ns 1ns 150ns 300ns)" savecurrent=false}
-C {lab_wire.sym} -410 190 0 0 {name=l3 lab=VSS}
-C {vsource.sym} -370 180 0 0 {name=V3 value="PULSE(5 0 100ns 1ns 1ns 300ns 2us)" savecurrent=false}
-C {lab_wire.sym} -370 210 0 0 {name=l4 lab=VSS}
-C {vsource.sym} -330 200 0 0 {name=V4 value="PULSE(0 5 0 1ns 1ns 50ns 100ns)" savecurrent=false}
-C {lab_wire.sym} -330 230 0 0 {name=l5 lab=VSS}
-C {vsource.sym} -280 220 0 0 {name=V5 value="PULSE(5 0 0 1ns 1ns 40ns 2us)" savecurrent=false}
-C {lab_wire.sym} -280 250 0 0 {name=l6 lab=VSS}
-C {lab_wire.sym} -380 130 0 0 {name=p1 sig_type=std_logic lab=comp_out}
-C {lab_wire.sym} -350 150 0 0 {name=p2 sig_type=std_logic lab=en}
-C {lab_wire.sym} -310 170 0 0 {name=p3 sig_type=std_logic lab=clk}
-C {lab_wire.sym} -260 190 0 0 {name=p4 sig_type=std_logic lab=reset}
-C {code_shown.sym} -260 470 0 0 {name=s1 only_toplevel=false value=".param fnoicor=0
+C {vsource.sym} -780 -120 0 0 {name=V1 value="3.3"}
+C {lab_wire.sym} -780 -150 0 0 {name=lp1 lab=vdd}
+C {lab_wire.sym} -780 -90 0 0 {name=lm1 lab=0}
+C {vsource.sym} -780 -10 0 0 {name=V2 value="PULSE(0 3.3 50ns 1ns 1ns 150ns 300ns)"}
+C {lab_wire.sym} -780 -40 0 0 {name=lp2 lab=comp_out}
+C {lab_wire.sym} -780 20 0 0 {name=lm2 lab=0}
+C {vsource.sym} -780 100 0 0 {name=V3 value="PULSE(3.3 0 100ns 1ns 1ns 300ns 2us)"}
+C {lab_wire.sym} -780 70 0 0 {name=lp3 lab=en}
+C {lab_wire.sym} -780 130 0 0 {name=lm3 lab=0}
+C {vsource.sym} -780 210 0 0 {name=V4 value="PULSE(3.3 0 0 1ns 1ns 40ns 2us)"}
+C {lab_wire.sym} -780 180 0 0 {name=lp4 lab=rst_n}
+C {lab_wire.sym} -780 240 0 0 {name=lm4 lab=0}
+C {sar_adc/blocks/async_sar/bit_reg.sym} 0 0 0 0 {name=x1}
+C {lab_wire.sym} 160 -40 2 0 {name=l_dut_0 lab=vdd}
+C {lab_wire.sym} 160 0 2 0 {name=l_dut_1 lab=0}
+C {lab_wire.sym} 160 40 2 0 {name=l_dut_2 lab=bit_out}
+C {lab_wire.sym} -160 -40 0 0 {name=l_dut_3 lab=comp_out}
+C {lab_wire.sym} -160 0 0 0 {name=l_dut_4 lab=en}
+C {lab_wire.sym} -160 40 0 0 {name=l_dut_5 lab=rst_n}
+C {code_shown.sym} 440 -200 0 0 {name=MODELS value="
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0 sw_stat_global=0
 .param sw_stat_mismatch=0
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
-.tran 0.1n 500n
+.options method=gear reltol=1e-3
 .save all
-
+.tran 0.1n 500n
 .control
 run
-plot v(clk) v(en) v(reset) v(comp_out) v(bit_out)
-.endc
-"}
+write tb_bit_reg.raw
+plot v(en) v(rst_n) v(comp_out) v(bit_out)
+.endc"}
+C {title.sym} 0 540 0 0 {name=l_title author="Berkah Saluyu"}

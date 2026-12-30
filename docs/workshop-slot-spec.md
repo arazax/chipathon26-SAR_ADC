@@ -1,5 +1,7 @@
 # Workshop slot - pad layout specification
 
+> **Scope note:** This specification documents the inherited upstream `workshop` LibreLane template slot (`2935 × 2935 µm`, 92 signal/power pads). Team A49's SAR ADC submission targets the `A49_BV` project slot (`605 × 1110 µm`, 14 functional pads / 97 DEF ports); see [`info.yaml`](../info.yaml) and [`docs/TEST_PLAN.md`](TEST_PLAN.md).
+
 This document is the authoritative pad-by-pad mapping for the
 `workshop` slot. Everything in it is implemented by
 `librelane/slots/slot_workshop.yaml` + `src/slot_defines.svh`. The
@@ -9,8 +11,8 @@ required to fit LibreLane's slot model and the wafer-space template.
 
 ## Die and core
 
-- **Die**: `[0, 0, 2935, 2935]` um (same as Juan Moya).
-- **Core**: `[442, 442, 2493, 2493]` um (padring/sealring halo of 442 um).
+- Die: `[0, 0, 2935, 2935]` µm (same as Juan Moya).
+- Core: `[442, 442, 2493, 2493]` µm (padring/sealring halo of 442 µm).
 - `FP_SIZING: absolute` (fixed die, not computed from cell counts).
 - `VERILOG_DEFINES: ["SLOT_WORKSHOP"]` activates the block in
   `src/slot_defines.svh`.
@@ -111,7 +113,7 @@ analog[57..48]                 # reverse
 A build of this slot was validated DRC/LVS/antenna/STA-clean on
 2026-04-23 with LibreLane 3.0 + wafer-space PDK 1.8.0:
 
-- Die: 2935 x 2935 um (as specified).
+- Die: 2935 × 2935 µm (as specified).
 - Final: 84 922 instances (28 563 stdcells + fillers/taps + 2 macros).
 - Macros: `chip_id` (wafer.space QR) + `wafer_space_logo` (stock).
 - Runtime: 2h 15m.

@@ -1,22 +1,13 @@
-* Fully Verified Schematic Simulation for 8-bit SAR ADC Top
-
-.param fnoicor=0
+* Schematic Simulation for 8-bit SAR ADC Top
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0 sw_stat_global=0
 .param sw_stat_mismatch=0
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice diode_typical
 .lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
-
-.include ../../xschem/sar_adc/blocks/sample_hold/sample_hold.spice
-.include ../../xschem/sar_adc/blocks/cdac/cdac_8bit.spice
-.include ../../xschem/sar_adc/blocks/comparator/strongarm_comp.spice
-.include ../../xschem/sar_adc/blocks/async_sar/async_sar.spice
-
-.subckt sar_adc_top vin vref start vdd vss done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0]
-x1 vin sample_en vhold vdd vss sample_hold
-x2 vref dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0] vdac vdd vss cdac_8bit
-x3 vhold vdac rst_latch vdd vss comp_out_p comp_out_n comp_done strongarm_comp
-x4 start comp_out_p comp_done vdd vss sample_en rst_latch done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0] dac_in[7] dac_in[6] dac_in[5] dac_in[4] dac_in[3] dac_in[2] dac_in[1] dac_in[0] async_sar
-.ends
+.include "sar_adc_top.spice"
 
 V1 vdd 0 3.3
 V2 vref 0 3.3
@@ -24,21 +15,32 @@ V3 vin 0 1.65
 V4 start 0 PULSE(3.3 0 5n 0.1n 0.1n 95n 100n)
 V_vss vss 0 0
 
-x1 vin vref start vdd vss done dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0] sar_adc_top
+X1 done done_CS done_IE done_IN done_OE done_PD done_PDRV0 done_PDRV1 done_PU done_SL
++ dout[7] dout[6] dout[5] dout[4] dout[3] dout[2] dout[1] dout[0]
++ dout_CS[7] dout_CS[6] dout_CS[5] dout_CS[4] dout_CS[3] dout_CS[2] dout_CS[1] dout_CS[0]
++ dout_IE[7] dout_IE[6] dout_IE[5] dout_IE[4] dout_IE[3] dout_IE[2] dout_IE[1] dout_IE[0]
++ dout_IN[7] dout_IN[6] dout_IN[5] dout_IN[4] dout_IN[3] dout_IN[2] dout_IN[1] dout_IN[0]
++ dout_OE[7] dout_OE[6] dout_OE[5] dout_OE[4] dout_OE[3] dout_OE[2] dout_OE[1] dout_OE[0]
++ dout_PD[7] dout_PD[6] dout_PD[5] dout_PD[4] dout_PD[3] dout_PD[2] dout_PD[1] dout_PD[0]
++ dout_PDRV0[7] dout_PDRV0[6] dout_PDRV0[5] dout_PDRV0[4] dout_PDRV0[3] dout_PDRV0[2] dout_PDRV0[1] dout_PDRV0[0]
++ dout_PDRV1[7] dout_PDRV1[6] dout_PDRV1[5] dout_PDRV1[4] dout_PDRV1[3] dout_PDRV1[2] dout_PDRV1[1] dout_PDRV1[0]
++ dout_PU[7] dout_PU[6] dout_PU[5] dout_PU[4] dout_PU[3] dout_PU[2] dout_PU[1] dout_PU[0]
++ dout_SL[7] dout_SL[6] dout_SL[5] dout_SL[4] dout_SL[3] dout_SL[2] dout_SL[1] dout_SL[0]
++ start start_PD start_PU vdd vin vref vss sar_adc_top
 
-.options method=gear reltol=1e-3 vntol=1e-4 abstol=1e-12
+.options klu method=gear reltol=1e-3 vntol=1e-4 abstol=1e-12
 .control
 set filetype=ascii
 tran 0.1n 60n
 echo "=== SIMULATION RESULTS FOR VIN = 1.65 V ==="
-let v_d7 = v(dout[7])[length(v(dout[7]))-1]
-let v_d6 = v(dout[6])[length(v(dout[6]))-1]
-let v_d5 = v(dout[5])[length(v(dout[5]))-1]
-let v_d4 = v(dout[4])[length(v(dout[4]))-1]
-let v_d3 = v(dout[3])[length(v(dout[3]))-1]
-let v_d2 = v(dout[2])[length(v(dout[2]))-1]
-let v_d1 = v(dout[1])[length(v(dout[1]))-1]
-let v_d0 = v(dout[0])[length(v(dout[0]))-1]
+meas tran v_d7 FIND v(dout[7]) AT=60n
+meas tran v_d6 FIND v(dout[6]) AT=60n
+meas tran v_d5 FIND v(dout[5]) AT=60n
+meas tran v_d4 FIND v(dout[4]) AT=60n
+meas tran v_d3 FIND v(dout[3]) AT=60n
+meas tran v_d2 FIND v(dout[2]) AT=60n
+meas tran v_d1 FIND v(dout[1]) AT=60n
+meas tran v_d0 FIND v(dout[0]) AT=60n
 let v_done = v(done)[length(v(done))-1]
 print v_d7 v_d6 v_d5 v_d4 v_d3 v_d2 v_d1 v_d0 v_done
 quit

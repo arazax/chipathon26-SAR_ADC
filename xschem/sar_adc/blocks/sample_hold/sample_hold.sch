@@ -5,58 +5,96 @@ V {}
 S {}
 F {}
 E {}
-N -550 -40 -550 40 {lab=sample_en}
-N -510 -10 -510 10 {lab=clkb}
-N -510 -70 -510 -40 {lab=vdd}
-N -510 40 -510 70 {lab=vss}
-C {ipin.sym} -800 -80 0 0 {name=p_vin lab=vin}
-C {ipin.sym} -800 -40 0 0 {name=p_se lab=sample_en}
-C {opin.sym} -800 0 0 0 {name=p_vh lab=vhold}
-C {iopin.sym} -800 40 0 0 {name=p_vdd lab=vdd}
-C {iopin.sym} -800 80 0 0 {name=p_vss lab=vss}
-C {lab_wire.sym} -550 0 0 0 {name=l_inv_vi lab=sample_en}
-C {lab_wire.sym} -510 -70 2 0 {name=l_inv_vd lab=vdd}
-C {lab_wire.sym} -510 0 2 0 {name=l_inv_vo lab=clkb}
-C {lab_wire.sym} -510 70 2 0 {name=l_inv_vs lab=vss}
-C {symbols/nfet_03v3.sym} 0 -100 0 0 {name=M1 L=0.28u W=8.00u nf=4 m=1 model=nfet_03v3 spiceprefix=X}
-C {lab_wire.sym} -20 -100 0 0 {name=l_m1_g lab=sample_en}
-C {lab_wire.sym} 20 -130 2 0 {name=l_m1_d lab=vhold}
-C {lab_wire.sym} 20 -100 2 0 {name=l_m1_b lab=vss}
-C {lab_wire.sym} 20 -70 0 0 {name=l_m1_s lab=vin}
-C {symbols/pfet_03v3.sym} 0 -250 0 0 {name=M2 L=0.28u W=16.00u nf=4 m=1 model=pfet_03v3 spiceprefix=X}
-C {lab_wire.sym} -20 -250 0 0 {name=l_m2_g lab=clkb}
-C {lab_wire.sym} 20 -280 0 0 {name=l_m2_s lab=vhold}
-C {lab_wire.sym} 20 -250 2 0 {name=l_m2_b lab=vdd}
-C {lab_wire.sym} 20 -220 2 0 {name=l_m2_d lab=vin}
-C {symbols/cap_mim_2f0fF.sym} 250 100 0 0 {name=C2 W=15e-6 L=10e-6 model=cap_mim_2f0fF spiceprefix=X m=1}
-C {lab_wire.sym} 250 70 2 0 {name=l_c2_top lab=vhold}
-C {lab_wire.sym} 250 130 0 0 {name=l_c2_bot lab=vss}
-C {title.sym} -430 400 0 0 {name=l_title author="Berkah Saluyu"}
-C {symbols/pfet_03v3.sym} -530 -40 0 0 {name=M3
-L=0.28u
-W=4.00u
-nf=2
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=pfet_03v3
-spiceprefix=X
-}
-C {symbols/nfet_03v3.sym} -530 40 0 0 {name=M4
-L=0.28u
-W=2.00u
-nf=1
-m=1
-ad="'int((nf+1)/2) * W/nf * 0.18u'"
-pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
-as="'int((nf+2)/2) * W/nf * 0.18u'"
-ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
-nrd="'0.18u / W'" nrs="'0.18u / W'"
-sa=0 sb=0 sd=0
-model=nfet_03v3
-spiceprefix=X
-}
+L 4 0 -30 600 -30 {}
+T {sample_hold} 0 0 0 0 0.6 0.6 {}
+T {GF180MCU D   /   5 ports   /   16 instances} 0 60 0 0 0.32 0.32 {layer=7}
+C {ipin.sym} 160 160 0 0 {name=p0 lab=vin}
+C {ipin.sym} 160 200 0 0 {name=p1 lab=sample_en}
+C {opin.sym} 160 240 0 0 {name=p2 lab=vhold}
+C {iopin.sym} 160 280 0 0 {name=p3 lab=vdd}
+C {iopin.sym} 160 320 0 0 {name=p4 lab=vss}
+T {PMOS} 0 420 0 0 0.4 0.4 {layer=7}
+L 4 0 460 1200 460 {}
+C {sar_adc/devices/pfet_03v3.sym} 200 640 0 0 {name=X_M_XM_i0p w=2u l=0.28u}
+C {lab_wire.sym} 240 680 2 0 {name=l1 lab=se_b}
+C {lab_wire.sym} 160 640 0 0 {name=l2 lab=sample_en}
+C {lab_wire.sym} 240 600 2 0 {name=l3 lab=vdd}
+C {lab_wire.sym} 240 640 2 0 {name=l4 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 600 640 0 0 {name=X_M_XM_i1p w=2u l=0.28u}
+C {lab_wire.sym} 640 680 2 0 {name=l5 lab=clk_int}
+C {lab_wire.sym} 560 640 0 0 {name=l6 lab=se_b}
+C {lab_wire.sym} 640 600 2 0 {name=l7 lab=vdd}
+C {lab_wire.sym} 640 640 2 0 {name=l8 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 1000 640 0 0 {name=X_M_XM_tgp w=2u l=0.28u}
+C {lab_wire.sym} 1040 680 2 0 {name=l9 lab=clkb_int}
+C {lab_wire.sym} 960 640 0 0 {name=l10 lab=vss}
+C {lab_wire.sym} 1040 600 2 0 {name=l11 lab=se_b}
+C {lab_wire.sym} 1040 640 2 0 {name=l12 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 200 920 0 0 {name=X_M_XM2_f0 w=2u l=0.28u}
+C {lab_wire.sym} 240 960 2 0 {name=l13 lab=vin}
+C {lab_wire.sym} 160 920 0 0 {name=l14 lab=clkb_int}
+C {lab_wire.sym} 240 880 2 0 {name=l15 lab=vhold}
+C {lab_wire.sym} 240 920 2 0 {name=l16 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 600 920 0 0 {name=X_M_XM2_f1 w=2u l=0.28u}
+C {lab_wire.sym} 640 960 2 0 {name=l17 lab=vin}
+C {lab_wire.sym} 560 920 0 0 {name=l18 lab=clkb_int}
+C {lab_wire.sym} 640 880 2 0 {name=l19 lab=vhold}
+C {lab_wire.sym} 640 920 2 0 {name=l20 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 1000 920 0 0 {name=X_M_XM2_f2 w=2u l=0.28u}
+C {lab_wire.sym} 1040 960 2 0 {name=l21 lab=vin}
+C {lab_wire.sym} 960 920 0 0 {name=l22 lab=clkb_int}
+C {lab_wire.sym} 1040 880 2 0 {name=l23 lab=vhold}
+C {lab_wire.sym} 1040 920 2 0 {name=l24 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 200 1200 0 0 {name=X_M_XM2_f3 w=2u l=0.28u}
+C {lab_wire.sym} 240 1240 2 0 {name=l25 lab=vin}
+C {lab_wire.sym} 160 1200 0 0 {name=l26 lab=clkb_int}
+C {lab_wire.sym} 240 1160 2 0 {name=l27 lab=vhold}
+C {lab_wire.sym} 240 1200 2 0 {name=l28 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 600 1200 0 0 {name=X_M_XM2d_f0 w=2u l=0.28u}
+C {lab_wire.sym} 640 1240 2 0 {name=l29 lab=vhold}
+C {lab_wire.sym} 560 1200 0 0 {name=l30 lab=clk_int}
+C {lab_wire.sym} 640 1160 2 0 {name=l31 lab=vhold}
+C {lab_wire.sym} 640 1200 2 0 {name=l32 lab=vdd}
+C {sar_adc/devices/pfet_03v3.sym} 1000 1200 0 0 {name=X_M_XM2d_f1 w=2u l=0.28u}
+C {lab_wire.sym} 1040 1240 2 0 {name=l33 lab=vhold}
+C {lab_wire.sym} 960 1200 0 0 {name=l34 lab=clk_int}
+C {lab_wire.sym} 1040 1160 2 0 {name=l35 lab=vhold}
+C {lab_wire.sym} 1040 1200 2 0 {name=l36 lab=vdd}
+T {NMOS} 0 1380 0 0 0.4 0.4 {layer=7}
+L 4 0 1420 1200 1420 {}
+C {sar_adc/devices/nfet_03v3.sym} 200 1600 0 0 {name=X_M_XM_i0n w=1u l=0.28u}
+C {lab_wire.sym} 240 1560 2 0 {name=l37 lab=se_b}
+C {lab_wire.sym} 160 1600 0 0 {name=l38 lab=sample_en}
+C {lab_wire.sym} 240 1640 2 0 {name=l39 lab=vss}
+C {lab_wire.sym} 240 1600 2 0 {name=l40 lab=vss}
+C {sar_adc/devices/nfet_03v3.sym} 600 1600 0 0 {name=X_M_XM_i1n w=1.5u l=0.28u}
+C {lab_wire.sym} 640 1560 2 0 {name=l41 lab=clk_int}
+C {lab_wire.sym} 560 1600 0 0 {name=l42 lab=se_b}
+C {lab_wire.sym} 640 1640 2 0 {name=l43 lab=vss}
+C {lab_wire.sym} 640 1600 2 0 {name=l44 lab=vss}
+C {sar_adc/devices/nfet_03v3.sym} 1000 1600 0 0 {name=X_M_XM_tgn w=1u l=0.28u}
+C {lab_wire.sym} 1040 1560 2 0 {name=l45 lab=clkb_int}
+C {lab_wire.sym} 960 1600 0 0 {name=l46 lab=vdd}
+C {lab_wire.sym} 1040 1640 2 0 {name=l47 lab=se_b}
+C {lab_wire.sym} 1040 1600 2 0 {name=l48 lab=vss}
+C {sar_adc/devices/nfet_03v3.sym} 200 1880 0 0 {name=X_M_XM1_f0 w=2u l=0.28u}
+C {lab_wire.sym} 240 1840 2 0 {name=l49 lab=vhold}
+C {lab_wire.sym} 160 1880 0 0 {name=l50 lab=clk_int}
+C {lab_wire.sym} 240 1920 2 0 {name=l51 lab=vin}
+C {lab_wire.sym} 240 1880 2 0 {name=l52 lab=vss}
+C {sar_adc/devices/nfet_03v3.sym} 600 1880 0 0 {name=X_M_XM1_f1 w=2u l=0.28u}
+C {lab_wire.sym} 640 1840 2 0 {name=l53 lab=vhold}
+C {lab_wire.sym} 560 1880 0 0 {name=l54 lab=clk_int}
+C {lab_wire.sym} 640 1920 2 0 {name=l55 lab=vin}
+C {lab_wire.sym} 640 1880 2 0 {name=l56 lab=vss}
+C {sar_adc/devices/nfet_03v3.sym} 1000 1880 0 0 {name=X_M_XM1d w=2u l=0.28u}
+C {lab_wire.sym} 1040 1840 2 0 {name=l57 lab=vhold}
+C {lab_wire.sym} 960 1880 0 0 {name=l58 lab=clkb_int}
+C {lab_wire.sym} 1040 1920 2 0 {name=l59 lab=vhold}
+C {lab_wire.sym} 1040 1880 2 0 {name=l60 lab=vss}
+T {Capacitors} 0 2060 0 0 0.4 0.4 {layer=7}
+L 4 0 2100 400 2100 {}
+C {sar_adc/devices/cap_mim_2f0_m4m5_noshield.sym} 200 2240 0 0 {name=X_C_XC2 c_width=30u c_length=25u}
+C {lab_wire.sym} 150 2240 0 0 {name=l61 lab=vhold}
+C {lab_wire.sym} 250 2240 2 0 {name=l62 lab=vss}
+L 4 0 2380 400 2380 {}
